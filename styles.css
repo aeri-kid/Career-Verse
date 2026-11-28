@@ -865,7 +865,7 @@ input:focus, select:focus {
 .career-mark { color: #b7c5aa; font-size: 20px; }
 .career-card h2, .comparison-card h2 { margin: 10px 0 8px; font: 800 20px "Manrope", sans-serif; letter-spacing: -.6px; }
 .career-card > p, .comparison-card > p { color: #74786f; font-size: 12px; line-height: 1.55; }
-.salary-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 17px 0; padding: 13px 10px; border-radius: 12px; background: #f4f6f0; }
+.salary-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 17px 0; padding: 13px 10px; border-radius: 12px; background: #f4f6f0; }
 .salary-tiers div { display: grid; gap: 5px; }
 .salary-tiers small, .career-path small, .comparison-detail small { color: #788071; font-size: 9px; font-weight: 700; }
 .salary-tiers strong { font-size: 12px; }
