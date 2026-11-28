@@ -671,7 +671,7 @@ input:focus, select:focus {
 .welcome-banner {
     min-height: 300px;
     display: grid;
-    grid-template-columns: 1fr minmax(270px, .7fr);
+    grid-template-columns: minmax(270px, .7fr) 1fr;
     align-items: center;
     gap: 26px;
     overflow: hidden;
@@ -683,6 +683,10 @@ input:focus, select:focus {
 
 .welcome-banner h1 { margin-bottom: 12px; }
 .welcome-banner > div:first-child > p:not(.eyebrow) { max-width: 440px; color: #6c7468; line-height: 1.65; }
+.welcome-copy { text-align: right; }
+.welcome-copy h1 { font-family: "Manrope", sans-serif; }
+.welcome-copy > p { max-width: 440px; margin-left: auto; color: #6c7468; line-height: 1.65; }
+.welcome-copy .primary-action { margin-top: 6px; }
 
 .primary-action {
     min-height: 48px;
@@ -723,8 +727,8 @@ input:focus, select:focus {
 .home-profile-avatar { width: 43px; height: 43px; font-size: 14px; }
 .home-profile-identity { display: grid; min-width: 0; flex: 1; gap: 3px; }
 .home-profile-identity p { margin: 0; color: #74816d; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
-.home-profile-identity strong { overflow: hidden; color: #343a30; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.home-profile-identity small { color: #778071; font-size: 10px; }
+.home-profile-identity strong { overflow: hidden; color: #343a30; font-family: "Manrope", sans-serif; font-size: 17px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.home-profile-identity small { color: #778071; font-family: "Manrope", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .4px; }
 .profile-edit-link { padding: 5px 0; border: 0; background: transparent; color: var(--green); font: 700 11px "DM Sans", sans-serif; cursor: pointer; }
 .profile-edit-link:hover, .home-match-career:hover { text-decoration: underline; }
 
@@ -958,6 +962,8 @@ input:focus, select:focus {
     .page-view { padding-top: 25px; }
     .welcome-banner { grid-template-columns: 1fr; gap: 15px; padding: 25px 20px; }
     .welcome-banner h1 { font-size: 33px; }
+    .welcome-copy { text-align: left; }
+    .welcome-copy > p { margin-left: 0; }
     .home-profile-panel { min-height: 0; padding: 17px; }
     .home-cards, .career-grid, .comparison-results { grid-template-columns: 1fr; }
     .matches-section { padding: 17px; }

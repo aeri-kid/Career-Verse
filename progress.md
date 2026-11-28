@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Updated the Home dashboard layout: moved the profile/MBTI panel to the left, aligned the Discover with purpose hero and Explore careers action to the right, removed the next-chapter copy and career-suggestion summary, and added the active MBTI to the three-match heading
 - [x] Updated the CareerVerse light and dark colour schemes to the purple design tokens in AGENTS.md
 - [x] Defined CareerVerse concept, tagline, and $0–$20 hackathon budget strategy
 - [x] Created wireframes for Sign In/Log In, Dashboard, Day-in-the-Life Simulator, Career Explorer/Pathway/Salary, and Career Comparison
