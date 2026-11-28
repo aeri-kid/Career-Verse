@@ -671,7 +671,7 @@ input:focus, select:focus {
 .welcome-banner {
     min-height: 300px;
     display: grid;
-    grid-template-columns: minmax(270px, .7fr) 1fr;
+    grid-template-columns: minmax(320px, 1.5fr) 1fr;
     align-items: center;
     gap: 26px;
     overflow: hidden;
@@ -684,9 +684,9 @@ input:focus, select:focus {
 .welcome-banner h1 { margin-bottom: 12px; }
 .welcome-banner > div:first-child > p:not(.eyebrow) { max-width: 440px; color: #6c7468; line-height: 1.65; }
 .welcome-copy { text-align: right; }
-.welcome-copy h1 { font-family: "Manrope", sans-serif; font-size: 38px; }
+.welcome-copy h1 { font-family: "Manrope", sans-serif; font-size: 34px; }
 .welcome-copy > p { max-width: 440px; margin-left: auto; color: #6c7468; line-height: 1.65; }
-.welcome-copy .primary-action { min-height: 56px; margin-top: 6px; padding: 0 24px; font-size: 18px; }
+.welcome-copy .primary-action { min-height: 56px; margin-top: 6px; padding: 0 24px; font-size: 17px; }
 
 .primary-action {
     min-height: 48px;
@@ -724,15 +724,15 @@ input:focus, select:focus {
     gap: 11px;
 }
 
-.home-profile-avatar { width: 48px; height: 48px; font-size: 17px; }
+.home-profile-avatar { width: 52px; height: 52px; font-size: 19px; }
 .home-profile-identity { display: grid; min-width: 0; flex: 1; gap: 3px; }
-.home-profile-identity p { margin: 0; color: #74816d; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
-.home-profile-identity strong { overflow: hidden; color: #343a30; font-family: "Manrope", sans-serif; font-size: 22px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
-.home-profile-identity small { color: #778071; font-family: "Manrope", sans-serif; font-size: 16px; font-weight: 800; letter-spacing: .4px; }
-.profile-edit-link { padding: 5px 0; border: 0; background: transparent; color: var(--green); font: 700 14px "DM Sans", sans-serif; cursor: pointer; }
+.home-profile-identity p { margin: 0; color: #74816d; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; }
+.home-profile-identity strong { overflow: hidden; color: #343a30; font-family: "Manrope", sans-serif; font-size: 24px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.home-profile-identity small { color: #778071; font-family: "Manrope", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .4px; }
+.profile-edit-link { padding: 5px 0; border: 0; background: transparent; color: var(--green); font: 700 15px "DM Sans", sans-serif; cursor: pointer; }
 .profile-edit-link:hover, .home-match-career:hover { text-decoration: underline; }
 
-.home-top-careers-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #4f594a; font-size: 16px; }
+.home-top-careers-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #4f594a; font-size: 18px; }
 .home-top-careers-heading > span { color: #b59c4e; }
 .home-match-summary { margin: -12px 0 -7px; color: #7a7f75; font-size: 10px; line-height: 1.4; }
 .home-top-careers { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -961,7 +961,7 @@ input:focus, select:focus {
     .topbar { height: 58px; }
     .page-view { padding-top: 25px; }
     .welcome-banner { grid-template-columns: 1fr; gap: 15px; padding: 25px 20px; }
-    .welcome-banner h1 { font-size: 30px; }
+    .welcome-banner h1 { font-size: 28px; }
     .welcome-copy { text-align: left; }
     .welcome-copy > p { margin-left: 0; }
     .welcome-copy .primary-action { min-height: 52px; font-size: 16px; }
