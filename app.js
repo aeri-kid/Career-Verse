@@ -201,7 +201,7 @@ const burmeseTranslations = {
     "Sort by": "စီရန်",
     "Sort careers": "အလုပ်အကိုင်များ စီရန်",
     "Best match": "အကိုက်ညီဆုံး",
-    "Highest senior salary": "အတွေ့အကြုံမြင့် လစာအများဆုံး",
+    "Highest income": "အမြင့်ဆုံးဝင်ငွေ",
     "Career name": "အလုပ်အကိုင်အမည်",
     "No careers match that search. Try another keyword.": "ရှာဖွေမှုနှင့် ကိုက်ညီသောအလုပ် မတွေ့ပါ။ အခြားစကားလုံးဖြင့် ရှာကြည့်ပါ။",
     "MAKE AN INFORMED CHOICE": "အချက်အလက်အပေါ် အခြေခံ၍ ရွေးချယ်ပါ",
@@ -227,9 +227,7 @@ const burmeseTranslations = {
     "Explore this career →": "ဤအလုပ်အကိုင်ကို ကြည့်ရန် →",
     "Explore this career and see how it fits your interests.": "ဤအလုပ်အကိုင်ကို လေ့လာပြီး သင့်စိတ်ဝင်စားမှုနှင့် ကိုက်ညီမှုကို ကြည့်ပါ။",
     "Not listed": "ဖော်ပြမထားပါ",
-    Entry: "စတင်အဆင့်",
-    "Mid-level": "အလယ်အလတ်အဆင့်",
-    "Senior / Lead": "အကြီးတန်း / ဦးဆောင်",
+    "Lowest income": "အနိမ့်ဆုံးဝင်ငွေ",
     Strengths: "အားသာချက်များ",
     PATHWAY: "လမ်းကြောင်း",
     "Education pathway not listed yet.": "ပညာရေးလမ်းကြောင်းကို မဖော်ပြရသေးပါ။",
@@ -1023,9 +1021,8 @@ function renderCareers() {
             <div class="career-card-top"><span class="career-category">${escapeHTML(career.category)}</span><span class="career-mark" aria-hidden="true">✦</span></div>
             <h2>${escapeHTML(career.name)}</h2><p>${escapeHTML(description)}</p>
             <div class="salary-tiers">
-                <div><small>${escapeHTML(t("Entry"))}</small><strong>${formatSalary(salary?.entry, region)}</strong></div>
-                <div><small>${escapeHTML(t("Mid-level"))}</small><strong>${formatSalary(salary?.mid, region)}</strong></div>
-                <div><small>${escapeHTML(t("Senior / Lead"))}</small><strong>${formatSalary(salary?.senior, region)}</strong></div>
+                <div><small>${escapeHTML(t("Lowest income"))}</small><strong>${formatSalary(salary?.entry, region)}</strong></div>
+                <div><small>${escapeHTML(t("Highest income"))}</small><strong>${formatSalary(salary?.senior, region)}</strong></div>
             </div>
             ${career.skills ? `<p class="career-skills"><strong>${escapeHTML(t("Strengths"))}:</strong> ${escapeHTML(career.skills)}</p>` : ""}
             <div class="career-path"><small>${escapeHTML(t("PATHWAY"))}</small><p>${escapeHTML(career.path)}</p></div>
