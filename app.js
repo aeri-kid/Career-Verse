@@ -151,7 +151,6 @@ const burmeseTranslations = {
     "Log Out": "ထွက်ရန်",
     "Your CareerVerse": "သင့် CareerVerse",
     "Go to profile": "ပရိုဖိုင်သို့သွားရန်",
-    "YOUR NEXT CHAPTER STARTS HERE": "သင့်ရဲ့နောက်အခန်းကဏ္ဍ ဒီမှာစတင်ပါပြီ",
     "Explore your strengths, find careers that fit, and take your next step with confidence.": "သင့်အားသာချက်များကို ရှာဖွေ၊ ကိုက်ညီသည့်အလုပ်များကို တွေ့ရှိပြီး ယုံကြည်မှုရှိရှိ ရှေ့တစ်လှမ်းတက်ပါ။",
     "Explore careers": "အလုပ်အကိုင်များ ရှာဖွေရန်",
     "Your career journey": "သင့်အလုပ်အကိုင်ခရီးစဉ်",
@@ -165,13 +164,12 @@ const burmeseTranslations = {
     "YOUR PROFILE": "သင့်ပရိုဖိုင်",
     "Your profile and top career matches": "သင့်ပရိုဖိုင်နှင့် အကိုက်ညီဆုံး အလုပ်များ",
     "Your 3 most compatible careers": "သင့်နှင့် အကိုက်ညီဆုံး အလုပ်အကိုင် ၃ ခု",
+    "3 most compatible careers for %mbti%": "%mbti% အတွက် အကိုက်ညီဆုံး အလုပ်အကိုင် ၃ ခု",
     "Edit profile": "ပရိုဖိုင်ပြင်ရန်",
     "Set up your profile →": "ပရိုဖိုင်ဖြည့်ရန် →",
     "No matches yet": "ကိုက်ညီမှုများ မရှိသေးပါ",
     "MBTI not set": "MBTI မသတ်မှတ်ရသေးပါ",
     "MBTI · %mbti%": "MBTI · %mbti%",
-    "Choose your MBTI type on your profile to see career suggestions.": "အလုပ်အကိုင်အကြံပြုချက်များကြည့်ရန် ပရိုဖိုင်တွင် သင့် MBTI ကို ရွေးပါ။",
-    "Career suggestions based on your MBTI type.": "သင့် MBTI အပေါ် အခြေခံထားသော အလုပ်အကိုင်အကြံပြုချက်များ။",
     "Profile name": "ပရိုဖိုင်အမည်",
     "Update your profile name and MBTI type to refresh your career matches.": "အလုပ်အကိုင်ကိုက်ညီမှုများကို ပြန်လည်ရယူရန် ပရိုဖိုင်အမည်နှင့် MBTI ကို ပြင်ဆင်ပါ။",
     "Save profile": "ပရိုဖိုင်သိမ်းဆည်းရန်",
@@ -442,6 +440,9 @@ function applyLanguage(language) {
         document.querySelector("#home-profile-mbti").textContent = mbti
             ? t("MBTI · %mbti%", { mbti })
             : t("MBTI not set");
+        document.querySelector("#home-top-careers-heading").textContent = mbti
+            ? t("3 most compatible careers for %mbti%", { mbti })
+            : t("Your 3 most compatible careers");
         document.querySelector("#sidebar-name").textContent = displayName;
         document.querySelector("#sidebar-mbti").textContent = mbti || t("Add your MBTI");
         document.querySelector("#user-avatar").textContent = initials;
@@ -709,6 +710,9 @@ function showWorkspace(user) {
     document.querySelector("#home-profile-mbti").textContent = mbti
         ? t("MBTI · %mbti%", { mbti })
         : t("MBTI not set");
+    document.querySelector("#home-top-careers-heading").textContent = mbti
+        ? t("3 most compatible careers for %mbti%", { mbti })
+        : t("Your 3 most compatible careers");
     document.querySelector("#profile-name").value = displayName;
     document.querySelector("#profile-mbti").value = mbti;
     document.querySelector("#matches-summary").textContent = mbti
@@ -759,16 +763,13 @@ function renderTopMatches(matches, status) {
     const matchContainer = document.querySelector("#top-matches");
     const matchStatus = document.querySelector("#matches-summary");
     const homeMatchList = document.querySelector("#home-top-careers");
-    const homeMatchSummary = document.querySelector("#home-match-summary");
     matchStatus.textContent = status;
     if (!matches.length) {
         matchContainer.innerHTML = `<p class="match-state">${escapeHTML(t("Choose an MBTI type above to see your career matches."))}</p>`;
-        homeMatchSummary.textContent = t("Choose your MBTI type on your profile to see career suggestions.");
         homeMatchList.innerHTML = `<li class="home-match-empty"><span>${escapeHTML(t("No matches yet"))}</span><button type="button" class="text-action" data-profile-link>${escapeHTML(t("Set up your profile →"))}</button></li>`;
         return;
     }
 
-    homeMatchSummary.textContent = t("Career suggestions based on your MBTI type.");
     homeMatchList.innerHTML = matches.slice(0, 3).map(({ career, rank }, index) => `
         <li>
             <span class="home-match-rank">${escapeHTML(String(rank || index + 1).padStart(2, "0"))}</span>
