@@ -296,6 +296,7 @@ const burmeseTranslations = {
     "You're signed in. Welcome back!": "ဝင်ရောက်ပြီးပါပြီ။ ပြန်လည်ကြိုဆိုပါတယ်။",
     "Unable to log in. Please try again.": "ဝင်ရောက်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
     "Unable to connect with Google. Please try again.": "Google နှင့် ချိတ်ဆက်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
+    "Google sign-in took too long. Please try again.": "Google ဖြင့် ဝင်ရောက်ရန် ကြာမြင့်နေပါသည်။ ထပ်မံကြိုးစားပါ။",
     "Choose an MBTI type before updating your matches.": "ကိုက်ညီမှုများ မပြင်ဆင်မီ MBTI အမျိုးအစားကို ရွေးပါ။",
     "Your MBTI profile and career matches are updated.": "သင့် MBTI ပရိုဖိုင်နှင့် အလုပ်အကိုင်ကိုက်ညီမှုများကို ပြင်ဆင်ပြီးပါပြီ။",
     "Unable to update your MBTI profile.": "သင့် MBTI ပရိုဖိုင်ကို ပြင်ဆင်၍ မရပါ။",
@@ -922,17 +923,28 @@ document.querySelectorAll("[data-google-signin]").forEach((button) => {
         setButtonBusy(button, true, "Connecting to Google...");
         toast.classList.remove("show", "error");
 
+        let timeoutId;
         try {
-            const { error } = await getSupabaseClient().auth.signInWithOAuth({
+            const redirect = getSupabaseClient().auth.signInWithOAuth({
                 provider: "google",
                 options: {
-                    redirectTo: `${window.location.origin}${window.location.pathname}`
+                    redirectTo: `${window.location.origin}${window.location.pathname}`,
+                    skipBrowserRedirect: true
                 }
             });
-
+            const timeout = new Promise((_, reject) => {
+                timeoutId = window.setTimeout(() => {
+                    reject(new Error(t("Google sign-in took too long. Please try again.")));
+                }, 10000);
+            });
+            const { data, error } = await Promise.race([redirect, timeout]);
             if (error) throw error;
+            if (!data?.url) throw new Error(t("Unable to connect with Google. Please try again."));
+            window.location.assign(data.url);
         } catch (error) {
             showToast(error instanceof Error ? error.message : t("Unable to connect with Google. Please try again."), true);
+        } finally {
+            window.clearTimeout(timeoutId);
             setButtonBusy(button, false, "Connecting to Google...");
         }
     });
@@ -1188,35 +1200,31 @@ function finishLoading() {
     }, 400);
 }
 
+loadingScreen.hidden = false;
 requestAnimationFrame(updateLoadingPercent);
 
 if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((event, session) => {
-        if (event === "INITIAL_SESSION" || event === "SIGNED_IN") initialSessionResolved = true;
-        if (["INITIAL_SESSION", "SIGNED_IN", "USER_UPDATED"].includes(event) && session?.user) {
-            showWorkspace(session.user);
-        } else if (event === "INITIAL_SESSION" || event === "SIGNED_OUT") {
-            showAuth();
-        }
+        // Dashboard queries can use Auth internally. Run them after this callback returns.
+        window.setTimeout(() => {
+            if (event === "INITIAL_SESSION" || event === "SIGNED_IN") initialSessionResolved = true;
+            if (["INITIAL_SESSION", "SIGNED_IN", "USER_UPDATED"].includes(event) && session?.user) {
+                if (event === "USER_UPDATED" || activeUser?.id !== session.user.id) {
+                    showWorkspace(session.user);
+                }
+            } else if (event === "INITIAL_SESSION" || event === "SIGNED_OUT") {
+                showAuth();
+            }
+        }, 0);
     });
 }
 
 if (supabaseClient) {
-    supabaseClient.auth.getSession()
-        .then(({ data, error }) => {
-            initialSessionResolved = true;
-            if (error) {
-                showAuth();
-                showToast(error.message, true);
-            } else if (data.session?.user) {
-                showWorkspace(data.session.user);
-            } else {
-                showAuth();
-            }
+    supabaseClient.auth.initialize()
+        .then(({ error }) => {
+            if (error && !authError) showToast(error.message, true);
         })
         .catch((error) => {
-            initialSessionResolved = true;
-            showAuth();
             showToast(error instanceof Error ? error.message : "Unable to check your sign-in. Please try again.", true);
         });
 } else {
@@ -1224,6 +1232,6 @@ if (supabaseClient) {
 }
 
 window.setTimeout(() => {
-    if (!initialSessionResolved) showAuth();
     finishLoading();
+    if (!initialSessionResolved) showAuth();
 }, minimumLoadingDuration);

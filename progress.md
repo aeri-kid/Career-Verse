@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added recovery for stalled Google sign-in and deferred dashboard queries until after Supabase auth callbacks return
 - [x] Added a 16Personalities test link below the MBTI selector in the user profile
 - [x] Updated Career Explorer to show only the lowest and highest listed income for the selected country, with sorting by highest income
 - [x] Updated the Home dashboard layout: moved the profile/MBTI panel to the left and widened it to 1.5 times the hero column, aligned the Discover with purpose hero and Explore careers action to the right, removed the next-chapter copy and career-suggestion summary, added the active MBTI to the three-match heading, and adjusted typography proportionally
