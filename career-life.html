@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Career Life – Live the job before you choose it</title>
+<style>
+:root{--card:#111c33;--tx:#f1f5f9;--mu:#9fb0c8;--ac:#22d3ee;--ac2:#a78bfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#0b1226;color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+#c{touch-action:none;position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;gap:6px;flex-wrap:wrap;padding:8px;font-size:13px;pointer-events:none}
+#hud span,#hud button{background:#0b1226b3;backdrop-filter:blur(8px);border:1px solid #ffffff22;border-radius:12px;padding:6px 10px;pointer-events:auto;color:var(--tx);font:inherit}
+#loc{font-size:12px}
+#act{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);padding:16px 20px;border-radius:18px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f;font-weight:800;font-size:16px;display:none;box-shadow:0 8px 24px #0008}
+#pad{touch-action:none;position:fixed;left:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);width:120px;height:120px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff33}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#ffffffcc}
+#m{position:fixed;inset:0;background:#030712bb;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:14px}
+#mb{background:linear-gradient(160deg,#16233f,var(--card));border:1px solid #ffffff22;border-radius:22px;padding:18px;max-width:460px;width:100%;max-height:88%;overflow:auto;touch-action:pan-y;box-shadow:0 20px 60px #000a}
+#mb h3{margin:0 0 6px;font-size:20px}#mb p{color:var(--mu);line-height:1.45;margin:6px 0}#mb .q{color:var(--tx);font-weight:600}
+.b{display:block;width:100%;text-align:left;margin:7px 0;padding:13px;border-radius:14px;border:1px solid #334766;background:#0b1226;color:var(--tx);font:inherit;font-size:15px}
+.b.go{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f;font-weight:800;border:0;text-align:center}
+.b.sel{border-color:var(--ac);background:#0e3a4a}.b.bad{border-color:#f87171;background:#3b1219}.b.ok{border-color:#4ade80;background:#0f3320}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bar{height:6px;border-radius:4px;background:#ffffff1f;margin:8px 0}.bar i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="hd"></span><span id="hm"></span><span id="hh"></span><button id="hc">Switch career</button><span id="loc"></span></div>
+<div id="pad"><div id="knob"></div></div><button id="act"></button>
+<div id="m"><div id="mb"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CAR=[
+{n:"Data Engineer",e:"🛠️",co:"DataFlow Inc.",col:0x3b82f6,fl:0x1e293b,pay:140,deg:"Computer Science, IT, Math or Statistics",boss:"Hi! I’m Priya, head of data. Our pipelines feed every dashboard in the company. Today you’ll fix a broken pipeline, hunt a SQL bug and write a real query. Head to your workstation!",real:"Lots of debugging and meetings, mostly desk work, strong pay. Sometimes you’re on call at night.",npc:["Pipeline’s down again 😅","Coffee first, SQL later ☕"],t:[
+["o","The nightly pipeline is broken. Put the steps in the right order:",["Extract data","Clean data","Transform data","Load to warehouse"],"ETL: extract, clean, transform, load."],
+["b","This query double-counts revenue. Tap the buggy line:",["SELECT c.id, SUM(o.amount)","FROM orders o","JOIN customers c ON o.id = c.id","GROUP BY c.id"],2,"Join keys must match: o.customer_id = c.id."],
+["o","Write the query: total sales per country, biggest first.",["SELECT country, SUM(sales)","FROM orders","GROUP BY country","ORDER BY 2 DESC"],"SQL clauses have a fixed order."]]},
+{n:"Doctor",e:"🩺",co:"CityCare Hospital",col:0xef4444,fl:0xe2e8f0,pay:220,deg:"Medical school (many years), then residency",boss:"I’m Dr. Rao. The ER is busy today. You’ll triage, review a chart and decide on urgent tests. Go to the patient desk when you’re ready.",real:"Very long training and shifts, high responsibility. Deeply meaningful if you like helping people.",npc:["Bed 4 needs a nurse!","Another long shift 🥱"],t:[
+["o","ER triage. Put your steps in order:",["Check airway and vitals","Take history","Order tests","Start treatment"],"Stabilize first, then investigate."],
+["b","Review the chart. Tap the dangerous line:",["Patient: Sam, 34","Allergy: penicillin","Prescribed: penicillin 500mg","BP: 120/80"],2,"Always cross-check allergies before prescribing."],
+["p","Chest pain, sweating, age 58. Most urgent test?",["ECG","X-ray of the knee","Eye test"],0,"An ECG helps clinicians quickly check for signs of a heart attack."]]},
+{n:"Game Developer",e:"🎮",co:"PixelForge Studios",col:0xa855f7,fl:0x2e1065,pay:120,deg:"CS, Game Design, or a self-taught portfolio",boss:"Yo! I’m Kai, lead dev. Launch is close. Fix the player bug, build the game loop and tune level 3. Hit your computer!",real:"Creative, but crunch time before releases is real. Your portfolio matters more than your degree.",npc:["Who broke the build?!","Ship it! 🚀"],t:[
+["o","Build the game loop in order:",["Read input","Update physics","Check collisions","Render frame"],"Every frame follows this loop."],
+["b","The player falls through the floor. Tap the buggy line:",["player.vy += gravity","player.y += player.vy","// collision check disabled","if (hit) player.vy = 0"],2,"Collision code must run each frame."],
+["p","Level 3 has a 90% quit rate. Best move?",["Lower difficulty, then retest","Add more enemies","Remove the menu"],0,"Use player data to iterate."]]},
+{n:"Teacher",e:"📚",co:"Sunrise School",col:0x22c55e,fl:0xfef3c7,pay:90,deg:"Education degree, or a subject degree + certification",boss:"Welcome! I’m Ms. Okafor, the principal. Plan today’s lesson, review a lesson plan and handle a confused class. Go to the classroom desk.",real:"Moderate pay, but the work is emotionally rewarding and tiring. Summers are often off.",npc:["Papers to grade… 📝","The kids were loud today"],t:[
+["o","Plan a lesson in the right order:",["Set learning goal","Plan activities","Teach the lesson","Check understanding"],"Start from the goal."],
+["b","Spot the weak spot in this lesson plan:",["Goal: students learn fractions","Activity: 40-min lecture, no questions","Homework: 5 problems","Quiz on Friday"],1,"Active learning beats a long lecture."],
+["p","Half the class is lost. You…",["Reteach with a new example","Move on","Blame them"],0,"Adapt your explanation."]]}];
+const SH=[["#ef4444",0],["#3b82f6",0],["#22c55e",40],["#a855f7",60],["#111827",80],["#f59e0b",100]];
+const HT=[["No hat",0],["Cap",50],["Top hat",120],["Crown",300]];
+const FUN=[["🍕 Pizza",15,5],["🎮 Game night",60,15],["✈️ Weekend trip",250,40]];
+const DS={money:0,day:1,car:-1,shirt:0,hat:0,own:["s0","s1","h0"],joy:0};let S=Object.assign({},DS);
+try{const x=localStorage.getItem("cl2");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("cl2",JSON.stringify(S))}catch(e){}};
+let gm=420,modal=false,inside=false,worked=false;const $=i=>document.getElementById(i);
+const fmt=()=>{const h=Math.floor(gm/60)%24,m=gm%60;return(h<10?"0":"")+h+":"+(m<10?"0":"")+m};
+const cur=()=>CAR[S.car<0?0:S.car];
+function hud(){$("hd").textContent="Day "+S.day+" · "+fmt();$("hm").textContent="💰 $"+S.money;$("hh").textContent=(S.car>=0?cur().e+" "+cur().n:"No job")+" · ❤️ "+S.joy;$("loc").textContent=inside?"📍 Inside "+cur().co:"📍 Town"}
+function ui(h,fn){$("mb").innerHTML=h;$("m").style.display="flex";modal=true;if(fn)fn()}
+const close=()=>{$("m").style.display="none";modal=false};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=s=>document.querySelectorAll(s);
+/* 3D */
+function createRenderer() {
+    try {
+        return new THREE.WebGLRenderer({canvas: $("c"), antialias: true});
+    } catch (error) {
+        $("hud").hidden = true;
+        $("pad").hidden = true;
+        ui('<h3>Career Life could not load</h3><p>Check your connection and use a browser with WebGL enabled.</p>');
+        return null;
+    }
+}
+
+addEventListener("keydown", (event) => {
+    if (event.key === "Escape") window.frameElement?.closest("dialog")?.close();
+});
+
+function startGame(R) {
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,300);
+const hl=new THREE.HemisphereLight(0xffffff,0x557766,.85),dl=new THREE.DirectionalLight(0xfff1d6,.8);dl.position.set(14,26,10);dl.castShadow=true;dl.shadow.camera.left=-40;dl.shadow.camera.right=40;dl.shadow.camera.top=40;dl.shadow.camera.bottom=-40;dl.shadow.camera.far=80;dl.shadow.mapSize.set(1024,1024);sc.add(hl,dl);
+const mat=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0});
+function box(p,w,h,d,c,x,y,z,e){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,e));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+function label(t,sz){const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");x.fillStyle="#0b1226e6";x.beginPath();x.roundRect(4,4,504,88,24);x.fill();x.fillStyle="#fff";x.font="bold "+(sz||40)+"px sans-serif";x.textAlign="center";x.fillText(t,256,62);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(9,1.7,1);return s}
+function fig(p,col,x,z,rot){const g=new THREE.Group();box(g,1,1.3,.6,col,0,1.2,0);box(g,.9,.8,.5,0x1e3a8a,0,.4,0);const h=new THREE.Mesh(new THREE.SphereGeometry(.45,14,14),mat(0xfcd5b0));h.position.y=2.2;h.castShadow=true;g.add(h);g.position.set(x,0,z);g.rotation.y=rot||0;p.add(g);return g}
+const T=new THREE.Group(),O=new THREE.Group();sc.add(T,O);O.visible=false;
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x5fd38d));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;T.add(gr);
+const rd=new THREE.Mesh(new THREE.PlaneGeometry(90,5),mat(0x475569));rd.rotation.x=-Math.PI/2;rd.position.set(0,.02,4);T.add(rd);
+for(let i=-40;i<40;i+=6)box(T,3,.02,.3,0xfde047,i,.04,4);
+function house(x,z,w,h,c,roof,name,door){const g=new THREE.Group();box(g,w,h,w,c,x,h/2,z);const r=new THREE.Mesh(new THREE.ConeGeometry(w*.78,2.2,4),mat(roof));r.position.set(x,h+1.1,z);r.rotation.y=Math.PI/4;r.castShadow=true;g.add(r);
+for(let i=-1;i<=1;i+=2)for(let j=1;j<=Math.floor(h/3);j++)box(g,1.2,1.2,.1,0xbfe9ff,x+i*w*.28,j*2.6,z+w/2+.02,0x1d4f6e);
+box(g,1.6,2.4,.12,door,x,1.2,z+w/2+.04);T.add(g);const l=label(name);l.position.set(x,h+4,z);T.add(l);return l}
+house(-16,-6,6,4,0xfde68a,0xb45309,"🏠 Home",0x7c2d12);house(0,-12,6,4,0xf9a8d4,0x9d174d,"🛍️ Shop",0x831843);
+const cb=new THREE.Mesh(new THREE.BoxGeometry(9,10,9),mat(0x3b82f6));cb.position.set(16,5,-8);cb.castShadow=true;T.add(cb);
+for(let j=0;j<3;j++)for(let i=-1;i<=1;i++)box(T,1.6,1.4,.1,0xbfe9ff,16+i*2.6,2.4+j*2.8,-3.46,0x1d4f6e);
+box(T,2.4,2.4,.12,0x0f172a,16,1.2,-3.44,0x0e7490);let coL=null;
+for(let i=0;i<34;i++){const x=(Math.random()-.5)*100,z=(Math.random()-.5)*100;if(Math.abs(z-4)<4||Math.hypot(x-16,z+8)<10||Math.hypot(x+16,z+6)<8||Math.hypot(x,z+12)<7)continue;const t=new THREE.Group();box(t,.5,1.5,.5,0x7c4a1e,x,.75,z);const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,4,7),mat(0x15803d));c.position.set(x,3.4,z);c.castShadow=true;t.add(c);T.add(t)}
+for(let i=0;i<4;i++){const f=fig(T,[0xf97316,0x06b6d4,0xe11d48,0x84cc16][i],-30+i*20,6+(i%2)*2,i);f.userData.w=i}
+const P=new THREE.Group();P.position.set(-14,0,-1);sc.add(P);let parts=[];
+function avatar(){parts.forEach(p=>P.remove(p));parts=[];const a=(m)=>{P.add(m);parts.push(m)};a(box(new THREE.Group(),1,1.3,.6,+("0x"+SH[S.shirt][0].slice(1)),0,1.2,0));
+const tr=box(new THREE.Group(),.9,.8,.5,0x1e3a8a,0,.4,0);a(tr);const hd=new THREE.Mesh(new THREE.SphereGeometry(.45,14,14),mat(0xfcd5b0));hd.position.y=2.2;hd.castShadow=true;a(hd);
+const hat=(g,c,y)=>{const m=new THREE.Mesh(g,mat(c));m.position.y=y;a(m)};
+if(S.hat==1)hat(new THREE.CylinderGeometry(.5,.5,.2,14),0x0ea5e9,2.6);if(S.hat==2)hat(new THREE.CylinderGeometry(.4,.4,.75,14),0x111111,2.95);if(S.hat==3)hat(new THREE.ConeGeometry(.5,.6,5),0xfacc15,2.85)}
+avatar();
+function office(){while(O.children.length)O.remove(O.children[0]);const c=cur();
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(28,20),mat(c.fl));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;O.add(fl);
+box(O,28,6,.5,0xcbd5e1,0,3,-10);box(O,.5,6,20,0xcbd5e1,-14,3,0);box(O,.5,6,20,0xcbd5e1,14,3,0);box(O,10,6,.5,0xcbd5e1,-9,3,10);box(O,10,6,.5,0xcbd5e1,9,3,10);
+const s=label(c.co+" "+c.e);s.position.set(0,5.2,-9.5);s.scale.set(11,2.1,1);O.add(s);
+const accent=c.col;box(O,28,.3,.1,accent,0,5.6,-9.7,accent);box(O,8,.05,2,accent,0,.03,9,accent);
+const b=fig(O,0xf8fafc,-6,-5,.4);const bl=label("Boss: talk to me 💬",30);bl.position.set(-6,4.6,-5);O.add(bl);
+for(let i=0;i<2;i++){fig(O,[0x14b8a6,0xf43f5e][i],-9+i*18,2+i*2,i?-1:1);const t=label(c.npc[i],28);t.position.set(-9+i*18,4.4,2+i*2);O.add(t)}
+box(O,5,1.1,2.4,0x78350f,7,.55,-6);box(O,2.6,1.6,.2,0x0f172a,7,2,-6.8,accent);box(O,3,.1,1.4,0x94a3b8,7,1.15,-5.6);
+const wl=label("💻 Your workstation",30);wl.position.set(7,4.2,-6);O.add(wl);
+if(S.car==0)for(let i=0;i<4;i++)box(O,1.4,4,1.4,0x0f172a,-11+i*2,2,-8,0x0b3b5c);
+else if(S.car==1)for(let i=0;i<3;i++){box(O,2,.7,4,0xffffff,-12+i*3,.4,-1);box(O,2,.3,1,0xef4444,-12+i*3,.9,-2)}
+else if(S.car==2)for(let i=0;i<3;i++)box(O,3,2,.2,0x111827,-12+i*4,3.5,-9.6,0xa855f7);
+else for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(O,1.6,1,1.2,0xd97706,-3+i*3.4,.5,1+j*3)}
+/* input */
+const K={};addEventListener("keydown",e=>K[e.key.toLowerCase()]=1);addEventListener("keyup",e=>K[e.key.toLowerCase()]=0);
+let jx=0,jz=0,pid=null;const pad=$("pad");
+function pj(e){const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-60,dz=e.clientY-r.top-60,d=Math.min(Math.hypot(dx,dz),50)||1,a=Math.atan2(dz,dx);jx=Math.cos(a)*d/50;jz=Math.sin(a)*d/50;$("knob").style.transform=`translate(${jx*40}px,${jz*40}px)`}
+pad.addEventListener("pointerdown",e=>{pid=e.pointerId;pad.setPointerCapture(pid);pj(e)});pad.addEventListener("pointermove",e=>{if(e.pointerId===pid)pj(e)});
+const pe=()=>{pid=null;jx=jz=0;$("knob").style.transform=""};pad.addEventListener("pointerup",pe);pad.addEventListener("pointercancel",pe);
+/* game */
+function pickCareer(){ui(`<h3>Choose a career to live</h3><p>Switch any time. Your money and style stay.</p>`+CAR.map((c,i)=>`<button class="b" data-i="${i}"><b>${c.e} ${c.n}</b> · $${c.pay}/day<br><small style="color:var(--mu)">${c.co} · Study: ${c.deg}</small></button>`).join(""),()=>Q("#mb .b").forEach(b=>b.onclick=()=>{S.car=+b.dataset.i;if(inside)leave();cb.material.color.setHex(cur().col);setCo();save();hud();ui(`<h3>${cur().e} ${cur().n}</h3><p>Your company is the big building on the right: <b>${cur().co}</b>. Walk to its door and go in. Be there by 9:00 for a bonus. Time runs fast!</p><button class="b go" id="ok">Start my day</button>`,()=>$("ok").onclick=close)}))}
+function setCo(){if(coL)T.remove(coL);coL=label(cur().e+" "+cur().co,34);coL.position.set(16,12,-8);T.add(coL)}
+$("hc").onclick=()=>{if(!modal)pickCareer()};
+function enter(){inside=true;T.visible=false;O.visible=true;office();P.position.set(0,0,6);sc.background=new THREE.Color(0x1e293b);hud()}
+function leave(){inside=false;T.visible=true;O.visible=false;P.position.set(16,0,-1);hud()}
+function boss(){const c=cur();ui(`<h3>${c.e} Boss</h3><p>${c.boss}</p><button class="b go" id="ok">Got it</button>`,()=>$("ok").onclick=close)}
+function work(){const c=cur();if(worked)return ui(`<h3>All done for today</h3><p>You finished your shift. Go home to sleep, or visit the shop.</p><button class="b go" id="ok">OK</button>`,()=>$("ok").onclick=close);
+const tk=shuf(c.t.slice()),onTime=gm<=540;let i=0,ok=0;
+const next=()=>{i++;gm+=120;hud();step()};
+function fb(y,tip){ui(`<h3>${y?"✅ Nice work":"❌ Not quite"}</h3><p>${tip}</p><button class="b go" id="nx">Next</button>`,()=>$("nx").onclick=next)}
+function step(){if(i>=3)return fin();const t=tk[i],hd=`<h3>${fmt()} · ${c.e} Task ${i+1}/3</h3><div class="bar"><i style="width:${i*33}%"></i></div><p class="q">${t[1]}</p>`;
+if(t[0]=="o"){const it=shuf(t[2].slice()),pk=[];const r=()=>{ui(hd+it.map((x,k)=>`<button class="b code ${pk.includes(k)?"sel":""}" data-k="${k}">${pk.includes(k)?pk.indexOf(k)+1+". ":""}${x}</button>`).join("")+`<button class="b" id="rs">↺ Reset</button>`,()=>{Q("#mb .b[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(pk.includes(k))return;pk.push(k);if(pk.length==it.length){const y=pk.every((v,j)=>it[v]==t[2][j]);if(y)ok++;fb(y,y?t[3]:"Correct order: "+t[2].join(" → ")+". "+t[3])}else r()});$("rs").onclick=()=>{pk.length=0;r()}})};r()}
+else if(t[0]=="b"){ui(hd+t[2].map((x,k)=>`<button class="b code" data-k="${k}">${k+1}  ${x}</button>`).join(""),()=>Q("#mb .b").forEach(b=>b.onclick=()=>{const y=+b.dataset.k==t[3];if(y)ok++;fb(y,t[4])}))}
+else{const op=shuf(t[2].map((x,k)=>[x,k==t[3]]));ui(hd+op.map((p,k)=>`<button class="b" data-k="${k}">${p[0]}</button>`).join(""),()=>Q("#mb .b").forEach(b=>b.onclick=()=>{const y=op[+b.dataset.k][1];if(y)ok++;fb(y,t[4])}))}}
+function fin(){const pay=Math.round(c.pay*ok/3)+(onTime?20:0);S.money+=pay;worked=true;gm=Math.max(gm,1020);save();hud();ui(`<h3>Shift done! +$${pay}</h3><p>${ok}/3 tasks right${onTime?" · on-time bonus +$20":""}.</p><p><b>Reality check:</b> ${c.real}</p><p><b>Study path:</b> ${c.deg}.</p><p>Walk out the front door, then go home to sleep, shop, or try another career.</p><button class="b go" id="ok">Continue</button>`,()=>$("ok").onclick=close)}
+step()}
+function shopUI(){const r=()=>ui(`<h3>🛍️ Shop · 💰 $${S.money}</h3><p>Outfits</p>`+SH.map((s,i)=>{const k="s"+i,o=S.own.includes(k);return`<button class="b" data-k="${k}"><div class="row"><span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${s[0]};vertical-align:middle"></span> Shirt ${i+1}</span><span>${S.shirt==i?"Wearing":o?"Wear":"$"+s[1]}</span></div></button>`}).join("")+`<p>Hats</p>`+HT.map((h,i)=>{const k="h"+i,o=S.own.includes(k);return`<button class="b" data-k="${k}"><div class="row"><span>${h[0]}</span><span>${S.hat==i?"Wearing":o?"Wear":"$"+h[1]}</span></div></button>`}).join("")+`<p>Spend on fun</p>`+FUN.map((f,i)=>`<button class="b" data-f="${i}"><div class="row"><span>${f[0]}</span><span>$${f[1]} · ❤️+${f[2]}</span></div></button>`).join("")+`<button class="b go" id="ok">Leave shop</button>`,()=>{$("ok").onclick=close;Q("#mb .b[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=+k.slice(1),it=(k[0]=="s"?SH:HT)[i];if(!S.own.includes(k)){if(S.money<it[1])return;S.money-=it[1];S.own.push(k)}if(k[0]=="s")S.shirt=i;else S.hat=i;avatar();save();hud();r()});Q("#mb .b[data-f]").forEach(b=>b.onclick=()=>{const f=FUN[+b.dataset.f];if(S.money<f[1])return;S.money-=f[1];S.joy+=f[2];save();hud();r()})});r()}
+function sleep(){S.day++;gm=420;worked=false;save();hud();ui(`<h3>☀️ Day ${S.day}</h3><p>You wake up at 7:00. Be at work by 9:00 for a bonus.</p><button class="b go" id="ok">Let’s go</button>`,()=>$("ok").onclick=close)}
+function zones(){if(inside)return[[-6,-2,"💬 Talk to boss",boss],[7,-3,"💻 Start working",work],[0,8,"🚪 Exit",leave]];
+return[[-16,-1,"🏠 Sleep (next day)",sleep],[16,-1,S.car<0?"🏢 Choose career":"🏢 Enter "+cur().co,()=>S.car<0?pickCareer():enter()],[0,-7,"🛍️ Enter shop",shopUI]]}
+/* loop */
+const act=$("act");let zone=null;act.onclick=()=>{if(zone)zone()};addEventListener("keydown",e=>{if(e.key==="e"&&zone&&!modal)zone()});
+function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}rs();addEventListener("resize",rs);
+let last=performance.now(),acc=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.05);last=t;
+if(!modal){let x=jx+(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0),z=jz+(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0);const l=Math.hypot(x,z);
+if(l>.05){if(l>1){x/=l;z/=l}const bx=inside?12:45,bz0=inside?-8:-45,bz1=inside?9:45;P.position.x=Math.max(-bx,Math.min(bx,P.position.x+x*9*dt));P.position.z=Math.max(bz0,Math.min(bz1,P.position.z+z*9*dt));P.rotation.y=Math.atan2(x,z);P.position.y=Math.abs(Math.sin(t/90))*.18}
+acc+=dt*2;if(acc>=1){gm+=Math.floor(acc);acc%=1;hud()}}
+T.children.forEach(o=>{if(o.userData&&o.userData.w!==undefined){o.position.x+=Math.sin(t/1500+o.userData.w)*dt*1.2;o.rotation.y=Math.cos(t/1500+o.userData.w)>0?1.57:-1.57}});
+zone=null;for(const[x,z,tx,fn]of zones())if(Math.hypot(P.position.x-x,P.position.z-z)<4.5){zone=fn;act.textContent=tx;break}
+act.style.display=zone&&!modal?"block":"none";
+const h=(gm/60)%24,d=inside||(h>=6&&h<19)?1:.35;hl.intensity=.85*d;dl.intensity=.8*d;if(!inside)sc.background=new THREE.Color(d==1?0x8fd3ff:0x0b1226);
+cam.position.lerp(new THREE.Vector3(P.position.x,inside?11:13,P.position.z+(inside?12:15)),.1);cam.lookAt(P.position.x,1,P.position.z);R.render(sc,cam)}
+cb.material.color.setHex(cur().col);setCo();hud();requestAnimationFrame(loop);
+ui(`<h3>🧭 Career Life</h3><p>Live a day in the job before you pick a degree. Walk to your company, go inside, do the real work, earn money and style your avatar.</p><button class="b go" id="ok">${S.car<0?"Choose a career":"Continue · Day "+S.day}</button>`+(S.car>=0?`<button class="b" id="nw">Start over</button>`:""),()=>{$("ok").onclick=()=>S.car<0?pickCareer():close();if($("nw"))$("nw").onclick=()=>{S=Object.assign({},DS,{own:["s0","s1","h0"]});save();avatar();hud();pickCareer()}});
+}
+const renderer = createRenderer();
+if (renderer) startGame(renderer);
+</script></body></html>
