@@ -178,6 +178,7 @@ const burmeseTranslations = {
     "Profile updated. Your career matches are refreshed.": "ပရိုဖိုင်ကို ပြင်ဆင်ပြီး ကိုက်ညီသော အလုပ်များကို ပြန်လည်ရယူပြီးပါပြီ။",
     "Unable to update your profile. Please try again.": "ပရိုဖိုင်ကို ပြင်ဆင်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
     "MBTI type": "MBTI အမျိုးအစား",
+    "take the test": "စမ်းသပ်မှု ဖြေဆိုပါ",
     "Choose your MBTI type": "သင့် MBTI အမျိုးအစားကို ရွေးပါ",
     "Update matches": "ကိုက်ညီမှုများ ပြင်ဆင်ရန်",
     "Loading your career matches...": "သင့်အလုပ်အကိုင်ကိုက်ညီမှုများကို ဖွင့်နေသည်...",
