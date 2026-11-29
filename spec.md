@@ -11,7 +11,7 @@ Students often choose academic tracks and future careers with little practical i
 
 **CareerVerse** helps students explore meaningful careers and imagine how their strengths can help communities thrive through:
 1. MBTI onboarding and a personalized Dashboard with top matches and compatibility.
-2. **Career Explorer** (which includes High School → University → Workspace pathways, Entry / Mid-level / Senior-Lead salary tiers, region filtering, and **sorting by career salary**).
+2. **Career Explorer** (which includes High School → University → Workspace pathways, lowest and highest listed income, region filtering, and **sorting by career salary**).
 3. An interactive **Day-in-the-Life Simulator** with branching choices.
 4. **AI Career Comparison** comparing two careers (`CA` vs. `CB`) with an `AI Recommendation` and side-by-side breakdown (`CA1` and `CA2`).
 
@@ -22,7 +22,7 @@ Students often choose academic tracks and future careers with little practical i
 ### Shared Shell (Authenticated / Main App Views)
 * **Left Sidebar:**
   * Brand mark / Logo + `CareerVerse` title
-  * Primary links: `Home`, `Career Explorer`, `Day-in-the-Life`, `Comparison` *(no standalone Salary Explorer page; salary tiers, region filter, and salary sorting live inside Career Explorer)*
+  * Primary links: `Home`, `Career Explorer`, `Day-in-the-Life`, `Comparison` *(no standalone Salary Explorer page; salary ranges, region filter, and salary sorting live inside Career Explorer)*
   * Utility links: `Settings & MBTI`, `Log Out`, `Help`
   * Optional visual/mascot or picture block
 * **Top Bar:**
@@ -39,9 +39,9 @@ Students often choose academic tracks and future careers with little practical i
    * `Career Compatibility` card showing compatibility score/percentage.
    * `Career Simulator` card with `Start Simulation ->` CTA (plus optional mascot/animation block).
 3. **Career Explorer (with Integrated Salary & Pathway Roadmap):**
-   * Career cards/list with category, summary, **Job** / **Region** filter controls, and **Sort by Career Salary** (e.g., Highest to Lowest / Lowest to Highest across selected salary tier: Entry, Mid-level, or Senior/Lead).
+   * Career cards/list with category, summary, **Job** / **Region** filter controls, and **Sort by Career Salary** (by highest listed income in the selected region).
    * **High School → University → Workspace** roadmap cards (`High School` subjects, `University` degree & core skills, `Workspace` career progression).
-   * Salary breakdown cards for **Entry**, **Mid-level**, and **Senior/Lead** levels.
+   * Salary cards showing the **lowest** and **highest** listed income.
 4. **Day-in-the-Life Simulator:**
    * `Interactive Scenario` header with `Job dropdown list` selector.
    * Branching story player supporting **5–7 scenes** with **2–3 choices per scene**.
@@ -100,6 +100,6 @@ Students often choose academic tracks and future careers with little practical i
 ## 4. Execution Order & Feature Freeze
 1. Lock tech stack, create GitHub repo, deploy initial app to Vercel, set up Supabase auth + `users` and `careers` tables, and agree on the career JSON schema.
 2. Select **5–8 careers** (e.g., 2 per team member) and seed them into `careers`.
-3. Build Auth/MBTI onboarding, Dashboard, Career Explorer (with High School → University → Workspace pathway, region filter, salary tiers, and **salary sorting**), and Career Comparison UI.
+3. Build Auth/MBTI onboarding, Dashboard, Career Explorer (with High School → University → Workspace pathway, region filter, salary ranges, and **salary sorting**), and Career Comparison UI.
 4. Build Day-in-the-Life with a hardcoded **5–7 scene** story (**2–3 choices** per scene) first, then wire `/api/compare` and `/api/simulate` with caching and fallbacks.
 5. Enforce **feature freeze at ~80% of build time**: polish mobile layout, loading/error states, dark mode, venue Wi-Fi testing, backup screen recording, and the 3-minute demo script.

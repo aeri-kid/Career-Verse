@@ -4,7 +4,7 @@
 > **A future with purpose.**  
 > Explore meaningful careers and imagine how your strengths can help communities thrive.
 
-**CareerVerse** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary tiers with salary sorting directly inside Career Explorer, comparing two careers side by side with AI insights, and experiencing a realistic workday through branching scenarios.
+**CareerVerse** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary ranges with salary sorting directly inside Career Explorer, comparing two careers side by side with AI insights, and experiencing a realistic workday through branching scenarios.
 
 ---
 
@@ -17,7 +17,7 @@ Students often choose academic tracks and future careers with little practical i
 ## Core Features
 
 1. **MBTI Onboarding & Profile Dashboard:** Sign up or log in with an MBTI type (with a 16-types reference/test link for students who haven't taken an MBTI test yet) to enter the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
-2. **Career Explorer (with Integrated Salary Tiers, Region Filter & Salary Sorting):** Browse curated careers across multiple fields with clear summaries, a **High School → University → Workspace** pathway roadmap (`High School` subjects, `University` degree & core skills, `Workspace` career progression), and **Entry**, **Mid-level**, and **Senior/Lead** salary cards. Includes job/region filtering and **sorting by career salary**.
+2. **Career Explorer (with Integrated Salary Ranges, Region Filter & Salary Sorting):** Browse curated careers across multiple fields with clear summaries, a **High School → University → Workspace** pathway roadmap (`High School` subjects, `University` degree & core skills, `Workspace` career progression), and salary cards showing the **lowest** and **highest** listed income. Includes job/region filtering and **sorting by career salary**.
 3. **Day-in-the-Life Simulator:** Pick a career from the job dropdown and step through an interactive workday scenario (5–7 scenes, 2–3 choices per scene).
 4. **AI Career Comparison:** Compare two careers (`CA` vs. `CB`) to generate an `AI Recommendation` alongside side-by-side comparison cards (`CA1` and `CA2`).
 

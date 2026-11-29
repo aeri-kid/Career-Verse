@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Updated Comparison to use highest listed income and aligned sample data and documentation with the supported salary ranges
+- [x] Fixed the Supabase career and MBTI match queries to use the live salary schema’s low and high fields
 - [x] Integrated the supplied Career Life 3D game into the Day-in-the-Life popup
 - [x] Added recovery for stalled Google sign-in and deferred dashboard queries until after Supabase auth callbacks return
 - [x] Added a 16Personalities test link below the MBTI selector in the user profile
