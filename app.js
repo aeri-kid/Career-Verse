@@ -24,8 +24,8 @@ const fallbackCareers = [
         skills: "Creativity · Empathy · Problem-solving",
         path: "Design foundations → UX portfolio → Product team",
         salary: {
-            "United States": { entry: 68000, mid: 102000, senior: 145000 },
-            Canada: { entry: 58000, mid: 84000, senior: 116000 }
+            "United States": { entry: 68000, senior: 145000 },
+            Canada: { entry: 58000, senior: 116000 }
         }
     },
     {
@@ -37,8 +37,8 @@ const fallbackCareers = [
         skills: "Logic · Curiosity · Teamwork",
         path: "Computer science → Projects → Engineering team",
         salary: {
-            "United States": { entry: 78000, mid: 122000, senior: 172000 },
-            Canada: { entry: 65000, mid: 98000, senior: 138000 }
+            "United States": { entry: 78000, senior: 172000 },
+            Canada: { entry: 65000, senior: 138000 }
         }
     },
     {
@@ -50,8 +50,8 @@ const fallbackCareers = [
         skills: "Listening · Analysis · Communication",
         path: "Psychology or design → Research practice → UX team",
         salary: {
-            "United States": { entry: 65000, mid: 98000, senior: 138000 },
-            Canada: { entry: 55000, mid: 80000, senior: 110000 }
+            "United States": { entry: 65000, senior: 138000 },
+            Canada: { entry: 55000, senior: 110000 }
         }
     },
     {
@@ -63,8 +63,8 @@ const fallbackCareers = [
         skills: "Observation · Research · Problem-solving",
         path: "Science courses → Field experience → Research or policy",
         salary: {
-            "United States": { entry: 51000, mid: 76000, senior: 108000 },
-            Canada: { entry: 48000, mid: 70000, senior: 96000 }
+            "United States": { entry: 51000, senior: 108000 },
+            Canada: { entry: 48000, senior: 96000 }
         }
     }
 ];
@@ -233,11 +233,10 @@ const burmeseTranslations = {
     "Explore the education pathway and salary levels for this career.": "ဤအလုပ်အကိုင်၏ ပညာရေးလမ်းကြောင်းနှင့် လစာအဆင့်များကို လေ့လာပါ။",
     "Add to comparison →": "နှိုင်းယှဉ်မှုထဲ ထည့်ရန် →",
     Pathway: "လမ်းကြောင်း",
-    "Mid-level salary · %region%": "အလယ်အလတ်အဆင့်လစာ · %region%",
+    "Highest income · %region%": "အမြင့်ဆုံးဝင်ငွေ · %region%",
     "A helpful way to choose": "ရွေးချယ်ရာတွင် အထောက်အကူပြုမည့် အချက်",
-    "%career% has the higher listed mid-level salary in %region%.": "%region% တွင် ဖော်ပြထားသော အလယ်အလတ်အဆင့်လစာသည် %career% က ပိုများသည်။",
-    "Salary data is not available for both careers in this region.": "ဤဒေသရှိ အလုပ်အကိုင်နှစ်ခုလုံး၏ လစာအချက်အလက် မရရှိပါ။",
-    " Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit.": " နေ့စဉ်လုပ်ငန်းတာဝန်များနှင့် သင်နှစ်သက်သော ကျွမ်းကျင်မှုများကိုလည်း စဉ်းစားပါ—လစာသည် ကိုက်ညီမှု၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။",
+    "%career% has the higher listed maximum income in %region%.": "%region% တွင် ဖော်ပြထားသော အမြင့်ဆုံးဝင်ငွေသည် %career% က ပိုများသည်။",
+    "Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit.": "နေ့စဉ်လုပ်ငန်းတာဝန်များနှင့် သင်နှစ်သက်သော ကျွမ်းကျင်မှုများကိုလည်း စဉ်းစားပါ—လစာသည် ကိုက်ညီမှု၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။",
     "Creating account...": "အကောင့်ဖွင့်နေသည်...",
     "Logging in...": "ဝင်ရောက်နေသည်...",
     "Connecting to Google...": "Google နှင့် ချိတ်ဆက်နေသည်...",
@@ -456,7 +455,6 @@ function normalizeCareer(row) {
         const asAmount = (value) => value === null || value === undefined || value === "" ? null : Number(value);
         salary[country.country_name] = {
             entry: asAmount(usesMMK ? salaryRow.low_range_mmk ?? salaryRow.low_range_salary : salaryRow.low_range_salary),
-            mid: asAmount(usesMMK ? salaryRow.mid_range_mmk ?? salaryRow.mid_range_salary : salaryRow.mid_range_salary),
             senior: asAmount(usesMMK ? salaryRow.high_range_mmk ?? salaryRow.high_range_salary : salaryRow.high_range_salary),
             currency: country.currency_code || "USD"
         };
@@ -500,13 +498,15 @@ function localizedRegionName(region) {
     return regionNames[region] || region;
 }
 
+const CAREER_SELECT = "id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit))";
+
 async function loadCareerData(userId) {
     if (!supabaseClient) {
         throw new Error("Supabase is unavailable.");
     }
 
     const careerQuery = supabaseClient.from("careers")
-        .select("id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,mid_range_salary,high_range_salary,low_range_mmk,mid_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit))")
+        .select(CAREER_SELECT)
         .order("career_name");
     const mbtiQuery = supabaseClient.from("mbti_types").select("id,code,title");
     const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }] =
@@ -701,7 +701,7 @@ async function loadTopMatches(user) {
 
     if (supabaseClient && mbtiType) {
         const { data, error } = await supabaseClient.from("mbti_career_matches")
-            .select("match_rank,match_reason,careers!inner(id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,mid_range_salary,high_range_salary,low_range_mmk,mid_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit)))")
+            .select(`match_rank,match_reason,careers!inner(${CAREER_SELECT})`)
             .eq("mbti_id", mbtiType.id)
             .order("match_rank", { ascending: true })
             .limit(3);
@@ -963,16 +963,23 @@ function renderComparison() {
     }
 
     const region = getSelectedRegion();
-    const firstSalary = first.salary[region];
-    const secondSalary = second.salary[region];
-    const salaryLead = firstSalary?.mid != null && secondSalary?.mid != null
-        ? firstSalary.mid >= secondSalary.mid ? first : second
-        : null;
+    const firstHighest = first.salary[region]?.senior;
+    const secondHighest = second.salary[region]?.senior;
+    const regionName = localizedRegionName(region);
+    const salaryLabel = t("Highest income · %region%", { region: regionName });
+    let salarySummary = "";
+    if (Number.isFinite(firstHighest) && Number.isFinite(secondHighest) && firstHighest !== secondHighest) {
+        const salaryLead = firstHighest > secondHighest ? first : second;
+        salarySummary = t("%career% has the higher listed maximum income in %region%.", {
+            career: salaryLead.name,
+            region: regionName
+        }) + " ";
+    }
     const comparisonResults = document.querySelector("#comparison-results");
     comparisonResults.innerHTML = `
-        <div class="comparison-card"><span class="career-category">${escapeHTML(first.category)}</span><h2>${escapeHTML(first.name)}</h2><p>${escapeHTML(first.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(first.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(t("Mid-level salary · %region%", { region: localizedRegionName(region) }))}</small><strong>${formatSalary(firstSalary?.mid, region)}</strong></div></div>
-        <div class="comparison-card"><span class="career-category">${escapeHTML(second.category)}</span><h2>${escapeHTML(second.name)}</h2><p>${escapeHTML(second.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(second.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(t("Mid-level salary · %region%", { region: localizedRegionName(region) }))}</small><strong>${formatSalary(secondSalary?.mid, region)}</strong></div></div>
-        <div class="recommendation"><span aria-hidden="true">✦</span><div><strong>${escapeHTML(t("A helpful way to choose"))}</strong><p>${salaryLead ? escapeHTML(t("%career% has the higher listed mid-level salary in %region%.", { career: salaryLead.name, region: localizedRegionName(region) })) : escapeHTML(t("Salary data is not available for both careers in this region."))}${escapeHTML(t(" Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit."))}</p></div></div>`;
+        <div class="comparison-card"><span class="career-category">${escapeHTML(first.category)}</span><h2>${escapeHTML(first.name)}</h2><p>${escapeHTML(first.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(first.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(salaryLabel)}</small><strong>${formatSalary(firstHighest, region)}</strong></div></div>
+        <div class="comparison-card"><span class="career-category">${escapeHTML(second.category)}</span><h2>${escapeHTML(second.name)}</h2><p>${escapeHTML(second.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(second.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(salaryLabel)}</small><strong>${formatSalary(secondHighest, region)}</strong></div></div>
+        <div class="recommendation"><span aria-hidden="true">✦</span><div><strong>${escapeHTML(t("A helpful way to choose"))}</strong><p>${escapeHTML(salarySummary)}${escapeHTML(t("Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit."))}</p></div></div>`;
 }
 
 document.querySelector("#career-search").addEventListener("input", renderCareers);

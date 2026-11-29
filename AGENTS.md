@@ -6,7 +6,7 @@
 
 ## Scope & Architecture Rules
 - **Build only what is requested** for the current feature/screen. Do not add unrequested libraries or over-engineer.
-- **No standalone Salary page:** Salary tiers (`Entry`, `Mid-level`, `Senior/Lead`), region filtering, and **sorting by career salary** belong inside **Career Explorer**, alongside the `High School -> University -> Workspace` pathway roadmap.
+- **No standalone Salary page:** Lowest and highest listed income, region filtering, and **sorting by career salary** belong inside **Career Explorer**, alongside the `High School -> University -> Workspace` pathway roadmap.
 - **Show MMK Rate for each country on top right corner right below the sort, in the career explorer**
 - **Inside the career explorer, when a salary is hovered, it must show the salary times MMK rate value, of the salary in myanmar kyats**
 - **Shared Navigation & Top Bar:**
@@ -14,7 +14,7 @@
   - Top bar: Language selector (`EN` default), Dark mode toggle, and Profile shortcut.
 - **Core Pages & Flows:**
   - Sign In / Log In with 16-types MBTI selector/link -> Dashboard (`UserName Profile`, `MBTI`, `Your Top Match`, `Career Compatibility`, `Start Simulation`).
-  - Career Explorer (job/region filter, salary sorting, High School -> University -> Workspace roadmap, Entry/Mid-level/Senior-Lead salary cards).
+  - Career Explorer (job/region filter, salary sorting, High School -> University -> Workspace roadmap, lowest and highest listed income).
   - Day-in-the-Life Simulator (job dropdown, will integrate Roblox like game interface later, ignore for now).
   - Career Comparison (`CA` vs `CB`, `Compare` action, `AI Recommendation`, and `CA1` / `CA2` cards).
   - Ask for Country
