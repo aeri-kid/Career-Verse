@@ -19,7 +19,8 @@ const fallbackCareers = [
         id: "product-designer",
         slug: "product-designer",
         name: "Product Designer",
-        category: "Design & Technology",
+        categoryId: "3",
+        category: "Design, Media & Creative",
         description: "Shape easy-to-use digital products through research, creativity, and collaboration.",
         skills: "Creativity · Empathy · Problem-solving",
         path: "Design foundations → UX portfolio → Product team",
@@ -32,7 +33,8 @@ const fallbackCareers = [
         id: "software-engineer",
         slug: "software-engineer",
         name: "Software Engineer",
-        category: "Technology",
+        categoryId: "1",
+        category: "Technology & Data",
         description: "Build and improve the software and systems people use every day.",
         skills: "Logic · Curiosity · Teamwork",
         path: "Computer science → Projects → Engineering team",
@@ -45,7 +47,8 @@ const fallbackCareers = [
         id: "ux-researcher",
         slug: "ux-researcher",
         name: "UX Researcher",
-        category: "Research & Design",
+        categoryId: "3",
+        category: "Design, Media & Creative",
         description: "Learn what people need and turn their experiences into better products.",
         skills: "Listening · Analysis · Communication",
         path: "Psychology or design → Research practice → UX team",
@@ -58,7 +61,8 @@ const fallbackCareers = [
         id: "environmental-scientist",
         slug: "environmental-scientist",
         name: "Environmental Scientist",
-        category: "Science & Sustainability",
+        categoryId: "4",
+        category: "Healthcare & Life Sciences",
         description: "Study the natural world and help communities make sustainable decisions.",
         skills: "Observation · Research · Problem-solving",
         path: "Science courses → Field experience → Research or policy",
@@ -190,7 +194,7 @@ const burmeseTranslations = {
     "Make real-world choices in a career simulation.": "အလုပ်အကိုင်ပုံစံတူဂိမ်းတွင် လက်တွေ့ရွေးချယ်မှုများ ပြုလုပ်ပါ။",
     "Start a simulation →": "ပုံစံတူဂိမ်း စတင်ရန် →",
     "Compare your options": "သင့်ရွေးချယ်မှုများကို နှိုင်းယှဉ်ပါ",
-    "Put two careers side-by-side to see what fits.": "ကိုက်ညီမှုကို သိနိုင်ရန် အလုပ်အကိုင်နှစ်ခုကို ယှဉ်ကြည့်ပါ။",
+    "Put up to three careers side by side.": "အလုပ်အကိုင် သုံးခုအထိ ယှဉ်ကြည့်ပါ။",
     "Compare careers →": "အလုပ်အကိုင်များ နှိုင်းယှဉ်ရန် →",
     "Your profile": "သင့်ပရိုဖိုင်",
     "Keep exploring →": "ဆက်လက်ရှာဖွေရန် →",
@@ -203,6 +207,32 @@ const burmeseTranslations = {
     "Sort careers": "အလုပ်အကိုင်များ စီရန်",
     "Best match": "အကိုက်ညီဆုံး",
     "Highest income": "အမြင့်ဆုံးဝင်ငွေ",
+    "Choose a world to discover its careers.": "အလုပ်အကိုင်များကို ရှာဖွေရန် ကဏ္ဍတစ်ခု ရွေးပါ။",
+    "Explore category": "ကဏ္ဍကို လေ့လာရန်",
+    "Explore %category%": "%category% ကို လေ့လာရန်",
+    "%count% career": "အလုပ်အကိုင် %count% ခု",
+    "%count% careers": "အလုပ်အကိုင် %count% ခု",
+    "Only careers with salary data": "လစာအချက်အလက်ရှိသည့် အလုပ်များသာ",
+    "No careers match your filters.": "ရွေးချယ်မှုနှင့် ကိုက်ညီသော အလုပ်အကိုင် မတွေ့ပါ။",
+    "Flip card": "ကတ်လှန်ရန်",
+    "Show front": "ရှေ့ဘက်ကို ပြရန်",
+    "Details for %career%": "%career% အကြောင်း အသေးစိတ်",
+    Responsibilities: "တာဝန်များ",
+    Skills: "ကျွမ်းကျင်မှုများ",
+    "Education pathway": "ပညာရေးလမ်းကြောင်း",
+    "Work environment": "လုပ်ငန်းခွင် ပတ်ဝန်းကျင်",
+    "Add to comparison": "နှိုင်းယှဉ်မှုထဲ ထည့်ရန်",
+    "Added to comparison": "နှိုင်းယှဉ်မှုထဲ ထည့်ထားသည်",
+    "Comparison tray": "နှိုင်းယှဉ်ရန် စာရင်း",
+    "%count% of 3 selected": "၃ ခုအနက် %count% ခု ရွေးထားသည်",
+    "Remove %career%": "%career% ကို ဖယ်ရှားရန်",
+    "Compare up to three careers across categories and countries.": "ကဏ္ဍနှင့် နိုင်ငံ မတူသော အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
+    "Find a career": "အလုပ်အကိုင် ရှာရန်",
+    "Choose a career": "အလုပ်အကိုင် ရွေးရန်",
+    "Country for %career%": "%career% အတွက် နိုင်ငံ",
+    Country: "နိုင်ငံ",
+    "Add careers from the Explorer or the menu above.": "အလုပ်အကိုင် ရှာဖွေမှု သို့မဟုတ် အပေါ်ရှိ မီနူးမှ အလုပ်အကိုင်များ ထည့်ပါ။",
+    "You can compare up to three careers. Remove one to add another.": "အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုဖယ်ရှားပါ။",
     "Career name": "အလုပ်အကိုင်အမည်",
     "No careers match that search. Try another keyword.": "ရှာဖွေမှုနှင့် ကိုက်ညီသောအလုပ် မတွေ့ပါ။ အခြားစကားလုံးဖြင့် ရှာကြည့်ပါ။",
     "MAKE AN INFORMED CHOICE": "အချက်အလက်အပေါ် အခြေခံ၍ ရွေးချယ်ပါ",
@@ -356,7 +386,7 @@ function applyLanguage(language) {
         : `CareerVerse | ${t("Discover your future")}`;
     renderCareers();
     if (activeUser) loadTopMatches(activeUser);
-    if (document.querySelector("#comparison-results .comparison-card")) renderComparison();
+    renderComparison();
 }
 
 document.querySelectorAll("[data-language-selector]").forEach((selector) => {
@@ -460,14 +490,19 @@ function normalizeCareer(row) {
         };
     });
 
+    const slug = slugify(row.career_name);
+    const [description, responsibilities, skills, environment] = careerDetails[slug] || [];
     return {
         id: String(row.id),
-        slug: slugify(row.career_name),
+        slug,
         name: row.career_name,
+        categoryId: String(row.category_id ?? category.id ?? ""),
         category: category.name || "Career",
-        description: "",
-        skills: "",
-        path: row.education_path || "Education pathway not listed yet.",
+        description,
+        responsibilities,
+        skills,
+        environment,
+        path: row.education_path,
         salary
     };
 }
@@ -498,7 +533,7 @@ function localizedRegionName(region) {
     return regionNames[region] || region;
 }
 
-const CAREER_SELECT = "id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit))";
+const CAREER_SELECT = "id,category_id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit))";
 
 async function loadCareerData(userId) {
     if (!supabaseClient) {
@@ -509,8 +544,9 @@ async function loadCareerData(userId) {
         .select(CAREER_SELECT)
         .order("career_name");
     const mbtiQuery = supabaseClient.from("mbti_types").select("id,code,title");
-    const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }] =
-        await Promise.all([careerQuery, mbtiQuery]);
+    const categoriesQuery = supabaseClient.from("categories").select("id,name").order("id");
+    const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }, { data: categoryRows }] =
+        await Promise.all([careerQuery, mbtiQuery, categoriesQuery]);
     if (userId !== careerDataUserId) return;
 
     if (typeError) {
@@ -533,7 +569,8 @@ async function loadCareerData(userId) {
                 if (country.country_name) {
                     regions.set(country.country_name, {
                         name: country.country_name,
-                        currency: country.currency_code || "USD"
+                        currency: country.currency_code || "USD",
+                        mmkRate: country.mmk_per_unit == null ? null : Number(country.mmk_per_unit)
                     });
                 }
             });
@@ -546,9 +583,13 @@ async function loadCareerData(userId) {
         careerDataState = "empty";
     }
 
+    // If the standalone category query is unavailable, use the embedded relations or sample groups.
+    careerCategories = categoryRows?.length
+        ? categoryRows.map(({ id, name }) => ({ id: String(id), name }))
+        : categoriesFromCareers(careers);
     updateRegionOptions();
-    populateComparisonSelects();
     renderCareers();
+    renderComparison();
     if (activeUser) loadTopMatches(activeUser);
 }
 
@@ -566,9 +607,10 @@ function loadCareerDataForUser(user) {
         careerDataError = error instanceof Error ? error.message : "Unable to connect to the career database.";
         careers = fallbackCareers;
         careerRegions = defaultRegions;
+        careerCategories = categoriesFromCareers(fallbackCareers);
         updateRegionOptions();
-        populateComparisonSelects();
         renderCareers();
+        renderComparison();
         if (activeUser) loadTopMatches(activeUser);
     });
     return careerDataLoadPromise;
@@ -585,9 +627,13 @@ function showAuth() {
     mbtiDataError = "";
     careerDataState = "loading";
     careerDataError = "";
+    careerCategories = [];
+    selectedCategoryId = null;
+    document.querySelector("#career-grid").replaceChildren();
+    restoreComparison(null);
     updateRegionOptions();
-    populateComparisonSelects();
     renderCareers();
+    renderComparison();
     document.querySelector("#profile-name").value = "";
     document.querySelector("#profile-mbti").value = "";
     renderTopMatches([], t("Choose your MBTI type to see career suggestions."));
@@ -597,6 +643,7 @@ function showAuth() {
 }
 
 function showWorkspace(user) {
+    if (activeUser?.id !== user.id) restoreComparison(user.id);
     activeUser = user;
     const { displayName, mbti, initials } = getUserProfile(user);
 
@@ -642,6 +689,7 @@ function showPage(pageName) {
         if (isCurrent) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
     });
+    renderComparisonTray(getComparisonCareers());
 }
 
 function getStarterMatches(mbti) {
@@ -890,6 +938,7 @@ document.querySelectorAll("[data-page-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
         event.preventDefault();
         showPage(link.dataset.pageLink);
+        if (link.dataset.pageLink === "explorer") selectCategory(null);
     });
 });
 
@@ -908,98 +957,11 @@ function getSelectedRegion() {
     return document.querySelector("#salary-region").value;
 }
 
-function renderCareers() {
-    const query = document.querySelector("#career-search").value.trim().toLowerCase();
-    const sort = document.querySelector("#salary-sort").value;
-    const region = getSelectedRegion();
-    const dataNote = document.querySelector("#career-data-note");
-    dataNote.hidden = careerDataState === "ready";
-    dataNote.textContent = careerDataState === "empty"
-        ? t("No career rows are visible to this signed-in account. Check the careers data and its RLS SELECT policy. Showing sample careers.")
-        : careerDataState === "error"
-            ? t("Could not load careers from the database: %error% Showing sample careers.", { error: careerDataError })
-            : careerDataState === "loading" ? t("Connecting to the career database...") : "";
-    const filteredCareers = careers
-        .filter((career) => `${career.name} ${career.category} ${career.skills}`.toLowerCase().includes(query))
-        .sort((first, second) => {
-            if (sort === "name") return first.name.localeCompare(second.name);
-            if (sort === "salary") return (second.salary[region]?.senior || 0) - (first.salary[region]?.senior || 0);
-            return careers.indexOf(first) - careers.indexOf(second);
-        });
-
-    document.querySelector("#career-grid").innerHTML = filteredCareers.map((career) => {
-        const salary = career.salary[region];
-        const description = career.description || t("Explore the education pathway and salary levels for this career.");
-        return `<article class="career-card">
-            <div class="career-card-top"><span class="career-category">${escapeHTML(career.category)}</span><span class="career-mark" aria-hidden="true">✦</span></div>
-            <h2>${escapeHTML(career.name)}</h2><p>${escapeHTML(description)}</p>
-            <div class="salary-tiers">
-                <div><small>${escapeHTML(t("Lowest income"))}</small><strong>${formatSalary(salary?.entry, region)}</strong></div>
-                <div><small>${escapeHTML(t("Highest income"))}</small><strong>${formatSalary(salary?.senior, region)}</strong></div>
-            </div>
-            ${career.skills ? `<p class="career-skills"><strong>${escapeHTML(t("Strengths"))}:</strong> ${escapeHTML(career.skills)}</p>` : ""}
-            <div class="career-path"><small>${escapeHTML(t("PATHWAY"))}</small><p>${escapeHTML(career.path)}</p></div>
-            <button type="button" class="text-action" data-compare-career="${escapeHTML(career.id)}">${escapeHTML(t("Add to comparison →"))}</button>
-        </article>`;
-    }).join("");
-    document.querySelector("#career-empty").hidden = filteredCareers.length > 0;
-}
-
-function populateComparisonSelects() {
-    const options = careers.map((career) =>
-        `<option value="${escapeHTML(career.id)}">${escapeHTML(career.name)}</option>`
-    ).join("");
-    document.querySelector("#compare-one").innerHTML = options;
-    document.querySelector("#compare-two").innerHTML = options;
-    document.querySelector("#compare-two").selectedIndex = 1;
-}
-
-function renderComparison() {
-    const first = careers.find((career) => career.id === document.querySelector("#compare-one").value);
-    const second = careers.find((career) => career.id === document.querySelector("#compare-two").value);
-    if (!first || !second || first.id === second.id) {
-        showToast(t("Choose two different careers to compare."), true);
-        return;
-    }
-
-    const region = getSelectedRegion();
-    const firstHighest = first.salary[region]?.senior;
-    const secondHighest = second.salary[region]?.senior;
-    const regionName = localizedRegionName(region);
-    const salaryLabel = t("Highest income · %region%", { region: regionName });
-    let salarySummary = "";
-    if (Number.isFinite(firstHighest) && Number.isFinite(secondHighest) && firstHighest !== secondHighest) {
-        const salaryLead = firstHighest > secondHighest ? first : second;
-        salarySummary = t("%career% has the higher listed maximum income in %region%.", {
-            career: salaryLead.name,
-            region: regionName
-        }) + " ";
-    }
-    const comparisonResults = document.querySelector("#comparison-results");
-    comparisonResults.innerHTML = `
-        <div class="comparison-card"><span class="career-category">${escapeHTML(first.category)}</span><h2>${escapeHTML(first.name)}</h2><p>${escapeHTML(first.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(first.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(salaryLabel)}</small><strong>${formatSalary(firstHighest, region)}</strong></div></div>
-        <div class="comparison-card"><span class="career-category">${escapeHTML(second.category)}</span><h2>${escapeHTML(second.name)}</h2><p>${escapeHTML(second.description || t("Explore the education pathway and salary levels for this career."))}</p><div class="comparison-detail"><small>${escapeHTML(t("Pathway"))}</small><strong>${escapeHTML(second.path)}</strong></div><div class="comparison-detail"><small>${escapeHTML(salaryLabel)}</small><strong>${formatSalary(secondHighest, region)}</strong></div></div>
-        <div class="recommendation"><span aria-hidden="true">✦</span><div><strong>${escapeHTML(t("A helpful way to choose"))}</strong><p>${escapeHTML(salarySummary)}${escapeHTML(t("Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit."))}</p></div></div>`;
-}
-
-document.querySelector("#career-search").addEventListener("input", renderCareers);
-document.querySelector("#salary-sort").addEventListener("change", renderCareers);
-document.querySelector("#salary-region").addEventListener("change", () => {
-    renderCareers();
-    if (document.querySelector("#comparison-results .comparison-card")) renderComparison();
-});
-document.querySelector("#career-grid").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-compare-career]");
-    if (!button) return;
-    document.querySelector("#compare-one").value = button.dataset.compareCareer;
-    showPage("comparison");
-});
 function openMatchedCareer(button) {
     if (!button) return;
     const career = careers.find((item) => item.id === button.dataset.matchCareer);
-    document.querySelector("#career-search").value = career?.name || "";
-    renderCareers();
     showPage("explorer");
+    selectCategory(career?.categoryId || null, career?.name || "");
 }
 
 document.querySelector("#top-matches").addEventListener("click", (event) => {
@@ -1012,9 +974,10 @@ document.querySelector("#home-top-careers").addEventListener("click", (event) =>
     }
     openMatchedCareer(event.target.closest("[data-match-career]"));
 });
-document.querySelector("#compare-button").addEventListener("click", renderComparison);
-populateComparisonSelects();
+initExplorer();
+updateRegionOptions();
 renderCareers();
+renderComparison();
 
 function openGame() {
     if (gameDialog.open) return;

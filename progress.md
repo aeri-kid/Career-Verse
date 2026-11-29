@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Rebuilt Career Explorer around six live Supabase categories, original pixel art, flippable career cards, and a persistent three-career comparison tray
 - [x] Updated Comparison to use highest listed income and aligned sample data and documentation with the supported salary ranges
 - [x] Fixed the Supabase career and MBTI match queries to use the live salary schema’s low and high fields
 - [x] Integrated the supplied Career Life 3D game into the Day-in-the-Life popup
