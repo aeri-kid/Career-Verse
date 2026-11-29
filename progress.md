@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Integrated the supplied Career Life 3D game into the Day-in-the-Life popup
 - [x] Added recovery for stalled Google sign-in and deferred dashboard queries until after Supabase auth callbacks return
 - [x] Added a 16Personalities test link below the MBTI selector in the user profile
 - [x] Updated Career Explorer to show only the lowest and highest listed income for the selected country, with sorting by highest income

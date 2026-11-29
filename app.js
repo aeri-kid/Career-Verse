@@ -214,8 +214,6 @@ const burmeseTranslations = {
     "Your comparison will appear here": "နှိုင်းယှဉ်ချက်ကို ဤနေရာတွင် ပြပါမည်",
     "Choose two careers above to see them side by side.": "နှိုင်းယှဉ်ကြည့်ရန် အထက်တွင် အလုပ်အကိုင်နှစ်ခုကို ရွေးပါ။",
     "Close simulation": "ပုံစံတူဂိမ်း ပိတ်ရန်",
-    "DAY-IN-THE-LIFE SIMULATOR": "တစ်နေ့တာ အလုပ်အကိုင်ပုံစံတူဂိမ်း",
-    "A day as a product designer": "ထုတ်ကုန်ဒီဇိုင်နာတစ်ဦး၏ တစ်နေ့တာ",
     "Add your MBTI": "သင့် MBTI ထည့်ပါ",
     "Career explorer": "အလုပ်အကိုင်ရှာဖွေသူ",
     "Your career interests will grow as you explore.": "ဆက်လက်ရှာဖွေလေ သင့်အလုပ်အကိုင်စိတ်ဝင်စားမှုများ ပိုမိုသိရှိလာလေ ဖြစ်ပါမည်။",
@@ -240,52 +238,6 @@ const burmeseTranslations = {
     "%career% has the higher listed mid-level salary in %region%.": "%region% တွင် ဖော်ပြထားသော အလယ်အလတ်အဆင့်လစာသည် %career% က ပိုများသည်။",
     "Salary data is not available for both careers in this region.": "ဤဒေသရှိ အလုပ်အကိုင်နှစ်ခုလုံး၏ လစာအချက်အလက် မရရှိပါ။",
     " Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit.": " နေ့စဉ်လုပ်ငန်းတာဝန်များနှင့် သင်နှစ်သက်သော ကျွမ်းကျင်မှုများကိုလည်း စဉ်းစားပါ—လစာသည် ကိုက်ညီမှု၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။",
-    "A new project lands": "ပရောဂျက်အသစ် ရောက်လာပြီ",
-    "Your team needs to improve a confusing sign-up flow. What do you do first?": "သင့်အဖွဲ့သည် ရှုပ်ထွေးနေသော စာရင်းသွင်းမှုလုပ်ငန်းစဉ်ကို ပိုကောင်းအောင် ပြင်ဆင်ရမည်။ ဘာကို အရင်လုပ်မလဲ?",
-    "Talk to people who use it": "အသုံးပြုသူများနှင့် စကားပြောမည်",
-    "You hear the real frustrations before deciding what to change.": "ပြောင်းလဲရန် မဆုံးဖြတ်မီ သူတို့၏ အခက်အခဲအစစ်များကို သိရှိနိုင်သည်။",
-    "Sketch a few possible screens": "ဖြစ်နိုင်သည့် မျက်နှာပြင်ပုံစံများ ရေးဆွဲမည်",
-    "Quick sketches make it easier for the team to explore ideas.": "အကြမ်းပုံများက အဖွဲ့အတွက် အကြံဉာဏ်များကို ရှာဖွေရန် ပိုလွယ်ကူစေသည်။",
-    "Check the existing sign-up data": "လက်ရှိစာရင်းသွင်းမှု အချက်အလက်ကို စစ်ဆေးမည်",
-    "The numbers point to where people are getting stuck.": "အချက်အလက်များက အသုံးပြုသူများ ဘယ်နေရာတွင် အခက်တွေ့နေသည်ကို ပြသသည်။",
-    "Time to collaborate": "ပူးပေါင်းလုပ်ဆောင်ချိန်",
-    "A teammate has a different idea for the first screen. How do you respond?": "အဖွဲ့ဝင်တစ်ဦးတွင် ပထမမျက်နှာပြင်အတွက် အခြားအကြံရှိသည်။ သင်ဘယ်လိုတုံ့ပြန်မလဲ?",
-    "Ask them to explain their thinking": "သူတို့၏ အတွေးအမြင်ကို ရှင်းပြခိုင်းမည်",
-    "Understanding their goal reveals a useful perspective.": "သူတို့၏ ရည်ရွယ်ချက်ကို နားလည်ခြင်းက အသုံးဝင်သော အမြင်တစ်ခုကို ဖော်ထုတ်ပေးသည်။",
-    "Make two quick versions to compare": "နှိုင်းယှဉ်ရန် ပုံစံနှစ်မျိုး အမြန်ပြုလုပ်မည်",
-    "A small prototype gives everyone something concrete to discuss.": "ရှေ့ပြေးပုံစံငယ်တစ်ခုက အားလုံးကို တိကျစွာ ဆွေးနွေးနိုင်စေသည်။",
-    "Choose the idea that feels clearest": "အရှင်းလင်းဆုံးဟု ထင်ရသည့်အကြံကို ရွေးမည်",
-    "A clear direction helps the team move forward.": "ရှင်းလင်းသော ဦးတည်ချက်က အဖွဲ့ကို ရှေ့ဆက်စေသည်။",
-    "A tricky discovery": "စဉ်းစားစရာ တွေ့ရှိချက်",
-    "A user test shows people are still confused by your favorite design.": "အသုံးပြုသူစမ်းသပ်မှုအရ သင်အကြိုက်ဆုံးဒီဇိုင်းကို လူများ နားမလည်သေးကြောင်း တွေ့ရသည်။",
-    "Listen and revise the design": "နားထောင်ပြီး ဒီဇိုင်းကို ပြင်ဆင်မည်",
-    "Good design responds to what people actually need.": "ကောင်းမွန်သောဒီဇိုင်းသည် လူများ အမှန်တကယ်လိုအပ်သည်ကို တုံ့ပြန်သည်။",
-    "Ask a follow-up question": "ထပ်မံမေးခွန်းမေးမည်",
-    "A little more context can reveal the source of confusion.": "နောက်ခံအချက်အလက် အနည်းငယ်ပိုရလျှင် ရှုပ်ထွေးရသည့်အကြောင်းရင်းကို သိနိုင်သည်။",
-    "Share the result with your team": "ရလဒ်ကို အဖွဲ့နှင့် မျှဝေမည်",
-    "Working together helps uncover the next step.": "အတူတကွလုပ်ဆောင်ခြင်းက နောက်တစ်ဆင့်ကို ဖော်ထုတ်ပေးသည်။",
-    "Share your progress": "သင့်တိုးတက်မှုကို မျှဝေပါ",
-    "Your team lead asks you to present your updated direction.": "အဖွဲ့ခေါင်းဆောင်က ပြင်ဆင်ထားသော ဦးတည်ချက်ကို တင်ပြရန် တောင်းဆိုသည်။",
-    "Walk through the user problem and your solution": "အသုံးပြုသူပြဿနာနှင့် သင့်ဖြေရှင်းချက်ကို ရှင်းပြမည်",
-    "Connecting the problem to the solution makes your work easy to follow.": "ပြဿနာနှင့် ဖြေရှင်းချက်ကို ချိတ်ဆက်ပြခြင်းက သင့်လုပ်ဆောင်မှုကို နားလည်လွယ်စေသည်။",
-    "Show the prototype and invite feedback": "ရှေ့ပြေးပုံစံကို ပြပြီး အကြံပြုချက်တောင်းမည်",
-    "A working example makes it easy for others to react.": "လုပ်ဆောင်နိုင်သော ဥပမာတစ်ခုက အခြားသူများအတွက် တုံ့ပြန်ရန် လွယ်ကူစေသည်။",
-    "Share the key takeaways and next steps": "အဓိကရလဒ်နှင့် နောက်တစ်ဆင့်ကို မျှဝေမည်",
-    "A concise update keeps everyone aligned.": "တိုတောင်းရှင်းလင်းသော အပ်ဒိတ်က အားလုံးကို တစ်သဘောတည်းဖြစ်စေသည်။",
-    "Wrap up the day": "တစ်နေ့တာကို အဆုံးသတ်ပါ",
-    "You have a few minutes to reflect before heading out.": "မထွက်ခွာမီ ပြန်လည်သုံးသပ်ရန် မိနစ်အနည်းငယ် ရှိသည်။",
-    "Write down what you learned from users": "အသုံးပြုသူများထံမှ သင်ယူခဲ့သည်များကို မှတ်သားမည်",
-    "Reflection helps you carry useful insights into tomorrow.": "ပြန်လည်သုံးသပ်ခြင်းက အသုံးဝင်သော အသိအမြင်များကို နောက်နေ့သို့ သယ်ဆောင်ပေးသည်။",
-    "List the next design tasks": "နောက်ထပ်ဒီဇိုင်းလုပ်ငန်းများကို စာရင်းပြုစုမည်",
-    "A clear plan makes it easier to get started again.": "ရှင်းလင်းသောအစီအစဉ်က ပြန်လည်စတင်ရန် ပိုလွယ်ကူစေသည်။",
-    "Thank your teammates for their input": "အဖွဲ့ဝင်များ၏ အကြံပြုချက်အတွက် ကျေးဇူးတင်မည်",
-    "Good collaboration is part of great work.": "ကောင်းမွန်သောပူးပေါင်းဆောင်ရွက်မှုသည် အလုပ်ကောင်းတစ်ခု၏ အစိတ်အပိုင်းဖြစ်သည်။",
-    "Simulation complete": "ပုံစံတူဂိမ်း ပြီးဆုံးပါပြီ",
-    "Your workday, your way": "သင့်အလုပ်နေ့၊ သင့်ပုံစံ",
-    "You made space for people, ideas, and thoughtful teamwork. Those are great foundations for exploring product design.": "လူများ၊ အကြံဉာဏ်များနှင့် စဉ်းစားချင့်ချိန်သော ပူးပေါင်းဆောင်ရွက်မှုအတွက် နေရာပေးခဲ့သည်။ ထုတ်ကုန်ဒီဇိုင်းကို လေ့လာရန် ကောင်းမွန်သော အခြေခံများဖြစ်သည်။",
-    "You brought curiosity and teamwork to the day. There are many ways to make an impact in product design.": "ယနေ့တွင် သိလိုစိတ်နှင့် ပူးပေါင်းဆောင်ရွက်မှုကို ပြသခဲ့သည်။ ထုတ်ကုန်ဒီဇိုင်းတွင် အကျိုးသက်ရောက်မှုရှိစေမည့် နည်းလမ်းများစွာ ရှိသည်။",
-    "Play again": "ထပ်ကစားမည်",
-    "Scene %current% of %total%": "အခန်း %current% / %total%",
     "Creating account...": "အကောင့်ဖွင့်နေသည်...",
     "Logging in...": "ဝင်ရောက်နေသည်...",
     "Connecting to Google...": "Google နှင့် ချိတ်ဆက်နေသည်...",
@@ -327,57 +279,6 @@ const burmeseTranslations = {
     "ESTP - Entrepreneur": "ESTP - စွန့်ဦးတီထွင်သူ",
     "ESFP - Entertainer": "ESFP - ဖျော်ဖြေတင်ဆက်သူ"
 };
-
-const gameScenes = [
-    {
-        title: "A new project lands",
-        description: "Your team needs to improve a confusing sign-up flow. What do you do first?",
-        choices: [
-            ["Talk to people who use it", "You hear the real frustrations before deciding what to change.", 2],
-            ["Sketch a few possible screens", "Quick sketches make it easier for the team to explore ideas.", 1],
-            ["Check the existing sign-up data", "The numbers point to where people are getting stuck.", 1]
-        ]
-    },
-    {
-        title: "Time to collaborate",
-        description: "A teammate has a different idea for the first screen. How do you respond?",
-        choices: [
-            ["Ask them to explain their thinking", "Understanding their goal reveals a useful perspective.", 2],
-            ["Make two quick versions to compare", "A small prototype gives everyone something concrete to discuss.", 1],
-            ["Choose the idea that feels clearest", "A clear direction helps the team move forward.", 1]
-        ]
-    },
-    {
-        title: "A tricky discovery",
-        description: "A user test shows people are still confused by your favorite design.",
-        choices: [
-            ["Listen and revise the design", "Good design responds to what people actually need.", 2],
-            ["Ask a follow-up question", "A little more context can reveal the source of confusion.", 1],
-            ["Share the result with your team", "Working together helps uncover the next step.", 1]
-        ]
-    },
-    {
-        title: "Share your progress",
-        description: "Your team lead asks you to present your updated direction.",
-        choices: [
-            ["Walk through the user problem and your solution", "Connecting the problem to the solution makes your work easy to follow.", 2],
-            ["Show the prototype and invite feedback", "A working example makes it easy for others to react.", 1],
-            ["Share the key takeaways and next steps", "A concise update keeps everyone aligned.", 1]
-        ]
-    },
-    {
-        title: "Wrap up the day",
-        description: "You have a few minutes to reflect before heading out.",
-        choices: [
-            ["Write down what you learned from users", "Reflection helps you carry useful insights into tomorrow.", 2],
-            ["List the next design tasks", "A clear plan makes it easier to get started again.", 1],
-            ["Thank your teammates for their input", "Good collaboration is part of great work.", 1]
-        ]
-    }
-];
-
-let activeSceneIndex = 0;
-let gameScore = 0;
 
 function t(message, values = {}) {
     let translated = currentLanguage === "my" ? burmeseTranslations[message] || message : message;
@@ -456,7 +357,6 @@ function applyLanguage(language) {
         : `CareerVerse | ${t("Discover your future")}`;
     renderCareers();
     if (activeUser) loadTopMatches(activeUser);
-    if (gameDialog.open) renderGameScene();
     if (document.querySelector("#comparison-results .comparison-card")) renderComparison();
 }
 
@@ -1109,56 +1009,16 @@ document.querySelector("#compare-button").addEventListener("click", renderCompar
 populateComparisonSelects();
 renderCareers();
 
-function renderGameScene() {
-    const scene = gameScenes[activeSceneIndex];
-    const isComplete = !scene;
-    const progressLabel = document.querySelector("#game-progress-label");
-    const progressBar = document.querySelector("#game-progress-bar");
-    const sceneTitle = document.querySelector("#scene-title");
-    const sceneDescription = document.querySelector("#scene-description");
-    const choicesContainer = document.querySelector("#game-choices");
-
-    if (isComplete) {
-        progressLabel.textContent = t("Simulation complete");
-        progressBar.style.width = "100%";
-        sceneTitle.textContent = t("Your workday, your way");
-        sceneDescription.textContent = gameScore >= 8
-            ? t("You made space for people, ideas, and thoughtful teamwork. Those are great foundations for exploring product design.")
-            : t("You brought curiosity and teamwork to the day. There are many ways to make an impact in product design.");
-        choicesContainer.innerHTML = `<button class="primary-action" type="button" data-restart-game">${escapeHTML(t("Play again"))} <span aria-hidden="true">↻</span></button>`;
-        return;
-    }
-
-    progressLabel.textContent = t("Scene %current% of %total%", {
-        current: activeSceneIndex + 1,
-        total: gameScenes.length
-    });
-    progressBar.style.width = `${(activeSceneIndex / gameScenes.length) * 100}%`;
-    sceneTitle.textContent = t(scene.title);
-    sceneDescription.textContent = t(scene.description);
-    choicesContainer.innerHTML = scene.choices.map(([label], index) =>
-        `<button class="game-choice" type="button" data-game-choice="${index}">${escapeHTML(t(label))}<span aria-hidden="true">→</span></button>`
-    ).join("");
-}
-
 function openGame() {
-    activeSceneIndex = 0;
-    gameScore = 0;
-    renderGameScene();
+    if (gameDialog.open) return;
     gameDialog.showModal();
+    gameDialog.querySelector("iframe").src = "career-life.html";
 }
 
 document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", openGame));
 document.querySelectorAll("[data-close-game]").forEach((button) => button.addEventListener("click", () => gameDialog.close()));
-document.querySelector("#game-choices").addEventListener("click", (event) => {
-    const choiceButton = event.target.closest("[data-game-choice]");
-    if (choiceButton) {
-        gameScore += gameScenes[activeSceneIndex].choices[Number(choiceButton.dataset.gameChoice)][2];
-        activeSceneIndex += 1;
-        renderGameScene();
-        return;
-    }
-    if (event.target.closest("[data-restart-game]")) openGame();
+gameDialog.addEventListener("close", () => {
+    if (!gameDialog.open) gameDialog.querySelector("iframe").removeAttribute("src");
 });
 gameDialog.addEventListener("click", (event) => {
     if (event.target === gameDialog) gameDialog.close();
