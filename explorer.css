@@ -1,0 +1,279 @@
+.explorer-world, .comparison-world, .comparison-tray {
+    --world-text: #f4f2ff;
+    --world-muted: #bcb7d1;
+    --world-border: #3c3455;
+    --world-surface: #17132a;
+    --accent: #b7a5ff;
+    color: var(--world-text);
+}
+
+[data-world="technology"] { --accent: #aba8ff; }
+[data-world="business"] { --accent: #ffd481; }
+[data-world="creative"] { --accent: #ffa6d5; }
+[data-world="health"] { --accent: #89ebc0; }
+[data-world="engineering"] { --accent: #ffb484; }
+[data-world="society"] { --accent: #89dcff; }
+
+.explorer-world [hidden], .comparison-tray[hidden] { display: none !important; }
+.explorer-world, .comparison-world { padding-top: 28px; }
+.world-heading, .world-banner {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 158px;
+    margin-bottom: 22px;
+    padding: clamp(20px, 4vw, 37px);
+    border: 1px solid var(--world-border);
+    border-radius: 19px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 82% 27%, #e4d7ff 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 59%, #bca0ff 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 74%, #e4d7ff 0 1px, transparent 2px),
+        radial-gradient(circle at 95% 17%, #bca0ff 0 1px, transparent 2px),
+        radial-gradient(ellipse at 90% 100%, #422764, transparent 58%), #19142e;
+}
+.world-heading h1, .world-banner h1 { margin: 0; color: var(--world-text); line-height: 1.12; }
+.world-heading p, .world-banner p { margin: 9px 0 0; max-width: 52ch; color: #e1d8f7; line-height: 1.5; font-size: 1rem; }
+.world-heading::after {
+    content: "✦";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: clamp(10px, 7vw, 84px);
+    translate: 0 -50%;
+    color: #ad8cff40;
+    font-size: clamp(84px, 13vw, 160px);
+    line-height: 1;
+}
+.world-banner { min-height: 192px; border-color: color-mix(in srgb, var(--accent) 42%, var(--world-border)); }
+.world-banner img, .collectible-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 63%;
+    image-rendering: pixelated;
+}
+.world-banner img { z-index: -2; }
+.world-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #100d20f5, #100d20b8 48%, #100d2038);
+}
+
+.world-grid, .explorer-world .career-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.world-tile {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--world-border));
+    border-radius: 15px;
+    background: var(--world-surface);
+}
+.world-tile-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 24 / 11;
+    display: block;
+    object-fit: cover;
+    image-rendering: pixelated;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, var(--world-border));
+}
+.world-tile-body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+.world-tile h2 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.25; color: var(--accent); }
+.world-tile p { margin: 8px 0 16px; font-size: 1rem; line-height: 1.45; color: var(--world-muted); }
+.world-tile-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; justify-content: space-between; margin-top: auto; }
+.world-tile-actions > span { font-size: .875rem; color: var(--world-muted); }
+.world-button, .world-breadcrumb button, .tray-remove {
+    font: inherit;
+    cursor: pointer;
+}
+.world-button {
+    min-height: 42px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #171024;
+    font-weight: 800;
+    font-size: .875rem;
+    line-height: 1.3;
+}
+.world-button:not(:disabled):hover { filter: brightness(1.1); }
+.world-button:disabled { cursor: default; opacity: .5; }
+.world-button-secondary { background: #201932; color: var(--accent); }
+.world-button-secondary[aria-pressed="true"] { background: #392b52; color: #fff4ff; }
+:is(.explorer-world, .comparison-world, .comparison-tray) :focus-visible {
+    outline: 2px solid #cfadff;
+    outline-offset: 3px;
+}
+
+.world-breadcrumb { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-bottom: 10px; color: var(--text-secondary); font-size: .875rem; }
+.world-breadcrumb button { min-height: 35px; padding: 0 2px; border: 0; background: none; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.world-breadcrumb [aria-current] { color: var(--text-primary); font-weight: 700; }
+.explorer-world .explorer-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(145px, auto) minmax(145px, auto);
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: start;
+}
+.explorer-world .explorer-controls label { font-size: .875rem; color: var(--text-primary); }
+.explorer-world .search-control { align-self: end; }
+.explorer-world .search-control input { min-width: 0; }
+.explorer-world :is(.region-control, .sort-control) { min-width: 0; }
+.explorer-world .mmk-rate { grid-column: -2 / -1; margin: 0; justify-self: end; font-size: .8125rem; }
+.salary-filter { display: inline-flex; gap: 8px; align-items: center; color: var(--text-primary); font-size: .875rem; }
+.salary-filter input { width: 18px; height: 18px; accent-color: var(--primary); }
+.career-count { margin: 12px 0; color: var(--text-secondary); font-size: .875rem; }
+.explorer-world .empty-state { font-size: 1rem; }
+
+.collectible-card {
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--world-border));
+    border-radius: 15px;
+    background: var(--world-surface);
+    display: flex;
+    flex-direction: column;
+}
+.collectible-turn {
+    position: relative;
+    min-height: 350px;
+    perspective: 1100px;
+    display: grid;
+}
+.collectible-face {
+    grid-area: 1 / 1;
+    min-width: 0;
+    backface-visibility: hidden;
+    transition: transform .48s cubic-bezier(.23, .78, .33, 1);
+    border-radius: 14px 14px 0 0;
+}
+.collectible-front { display: flex; flex-direction: column; background: var(--world-surface); overflow: hidden; }
+.collectible-art { position: relative; isolation: isolate; min-height: 145px; overflow: hidden; border-bottom: 1px solid var(--world-border); }
+.collectible-art img { filter: brightness(.68); }
+.collectible-art::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 64%, color-mix(in srgb, var(--accent) 32%, transparent), #19122700 60%);
+}
+.career-sprite {
+    --sprite-image: url("art/technology-sprites.png");
+    position: absolute;
+    z-index: 1;
+    bottom: 5px;
+    left: 50%;
+    translate: -50% 0;
+    width: 128px;
+    height: 128px;
+    image-rendering: pixelated;
+    background-image: var(--sprite-image);
+    background-size: 600% 100%;
+    background-position: var(--sprite-position) 0;
+    filter: drop-shadow(0 5px 0 #100d2099);
+}
+[data-sprite="business"] { --sprite-image: url("art/business-sprites.png"); }
+[data-sprite="creative"] { --sprite-image: url("art/creative-sprites.png"); }
+[data-sprite="health"] { --sprite-image: url("art/health-sprites.png"); }
+[data-sprite="engineering"] { --sprite-image: url("art/engineering-sprites.png"); }
+[data-sprite="society"] { --sprite-image: url("art/society-sprites.png"); }
+.collectible-front-copy { display: flex; flex: 1; flex-direction: column; padding: 14px 13px 10px; }
+.world-category { color: var(--accent); font-size: .8125rem; font-weight: 800; }
+.collectible-card h2, .world-comparison-card h2 { color: var(--world-text); margin: 6px 0 12px; font-size: 1.2rem; line-height: 1.25; overflow-wrap: anywhere; }
+.collectible-back {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    background: #211933;
+    color: var(--world-text);
+    transform: rotateY(-180deg);
+    scrollbar-color: var(--accent) #211933;
+}
+.collectible-back h2 { color: var(--accent); }
+.collectible-back p, .world-comparison-card p { margin: 0 0 12px; color: var(--world-text); font-size: 1rem; line-height: 1.45; }
+.is-flipped .collectible-front { transform: rotateY(180deg); }
+.is-flipped .collectible-back { transform: rotateY(0deg); }
+.collectible-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--world-border); }
+.collectible-actions .world-button { flex: 1 1 auto; }
+.career-facts { display: grid; gap: 10px; margin: 0; }
+.career-facts > div { border-top: 1px solid var(--world-border); padding-top: 8px; }
+.career-facts dt { color: var(--accent); font-weight: 750; font-size: .875rem; }
+.career-facts dd { color: var(--world-muted); margin: 3px 0 0; font-size: .9375rem; line-height: 1.45; }
+.world-salaries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: auto; }
+.world-salaries > div { display: grid; align-content: start; gap: 4px; padding: 8px; background: #29213d; border-radius: 7px; }
+.world-salaries small { color: var(--world-muted); font-size: .8125rem; }
+.world-salaries strong { color: var(--world-text); font-size: .875rem; overflow-wrap: anywhere; }
+.world-salaries strong[title] { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.comparison-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; color: var(--text-primary); }
+.comparison-picker select { width: min(100%, 360px); min-height: 42px; }
+.comparison-world .comparison-results { grid-template-columns: 1fr; align-items: stretch; padding-bottom: 6px; }
+.comparison-world .comparison-results[data-columns="2"] { grid-template-columns: repeat(2, minmax(230px, 1fr)); overflow-x: auto; }
+.comparison-world .comparison-results[data-columns="3"] { grid-template-columns: repeat(3, minmax(230px, 1fr)); overflow-x: auto; }
+.world-comparison-card {
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--world-border));
+    border-radius: 13px;
+    padding: 16px;
+    background: var(--world-surface);
+}
+.comparison-country { display: grid; gap: 5px; font-size: .875rem; color: var(--world-muted); margin-bottom: 9px; }
+.comparison-country select { background: #221934; color: var(--world-text); border-color: var(--world-border); min-height: 42px; }
+.world-comparison-card .world-salaries { margin-bottom: 13px; }
+.comparison-summary {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--world-border);
+    border-radius: 9px;
+    background: var(--world-surface);
+    line-height: 1.45;
+}
+.comparison-world .comparison-placeholder { color: var(--text-secondary); font-size: 1rem; }
+.comparison-tray {
+    position: sticky;
+    z-index: 3;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    max-width: 1160px;
+    margin: 18px auto 0;
+    padding: 9px 12px;
+    border: 1px solid #695498;
+    border-radius: 13px;
+    background: #1c1530;
+    box-shadow: 0 5px 20px #0b061f66;
+}
+.tray-heading { display: grid; gap: 2px; font-size: .875rem; }
+.tray-heading span { color: var(--world-muted); }
+.tray-items { flex: 1 1 210px; display: flex; gap: 6px; margin: 0; padding: 3px 0; list-style: none; overflow-x: auto; }
+.tray-items li { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; padding: 0 3px 0 8px; border: 1px solid var(--world-border); border-radius: 7px; background: #2b2141; font-size: .8125rem; white-space: nowrap; }
+.tray-remove { display: grid; place-items: center; width: 32px; height: 36px; background: transparent; border: 0; color: #fff; font-size: 1.2rem; }
+.tray-items:empty { padding: 0; }
+
+@media (max-width: 1060px) {
+    .world-grid, .explorer-world .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .world-grid, .explorer-world .career-grid { grid-template-columns: minmax(0, 1fr); }
+    .explorer-world .explorer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .explorer-world .search-control { grid-column: 1 / -1; }
+    .explorer-world .explorer-controls select { width: 100%; min-width: 0; }
+    .world-banner { min-height: 155px; }
+    .tray-items { order: 2; flex-basis: 100%; }
+    .comparison-tray { justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .collectible-face { transition: none; }
+}

@@ -4,7 +4,7 @@
 > **A future with purpose.**  
 > Explore meaningful careers and imagine how your strengths can help communities thrive.
 
-**CareerVerse** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary ranges with salary sorting directly inside Career Explorer, comparing two careers side by side with AI insights, and experiencing a realistic workday through branching scenarios.
+**CareerVerse** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary ranges with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
 
 ---
 
@@ -17,9 +17,9 @@ Students often choose academic tracks and future careers with little practical i
 ## Core Features
 
 1. **MBTI Onboarding & Profile Dashboard:** Sign up or log in with an MBTI type (with a 16-types reference/test link for students who haven't taken an MBTI test yet) to enter the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
-2. **Career Explorer (with Integrated Salary Ranges, Region Filter & Salary Sorting):** Browse curated careers across multiple fields with clear summaries, a **High School → University → Workspace** pathway roadmap (`High School` subjects, `University` degree & core skills, `Workspace` career progression), and salary cards showing the **lowest** and **highest** listed income. Includes job/region filtering and **sorting by career salary**.
+2. **Career Explorer:** Explore six illustrated categories from Supabase. Search and filter careers, flip their cards for education pathways and role details, and view the lowest and highest listed incomes by region.
 3. **Day-in-the-Life Simulator:** Pick a career from the job dropdown and step through an interactive workday scenario (5–7 scenes, 2–3 choices per scene).
-4. **AI Career Comparison:** Compare two careers (`CA` vs. `CB`) to generate an `AI Recommendation` alongside side-by-side comparison cards (`CA1` and `CA2`).
+4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Choose a country for each career.
 
 ---
 
@@ -113,9 +113,11 @@ After Supabase restores the signed-in session, CareerVerse reads `careers`, `cat
 
 The Home page lets Google-authenticated users choose and save an MBTI type to their Supabase Auth metadata. Configure read-only Row Level Security (`SELECT`) policies for the authenticated role on `careers`, `categories`, `career_salaries`, `countries`, `mbti_types`, and `mbti_career_matches`. The app does not use a service-role key or read the legacy `users.password_hash` column. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
 
+The Explorer uses existing Supabase category IDs to associate careers with their category artwork. Card descriptions, responsibilities, skills, and work environments are editorial content in `career-details.js`. The comparison tray saves up to three career selections in the current browser for each signed-in account.
+
 ---
 
 ## Hackathon Build Plan & Demo Checklist
 
 * **Time Allocation:** Setup & Planning (10%), Core Build (50%), Game / Day-in-the-Life (20%), Polish & Bug Fixing (10%), Demo Prep (10%) — with a **feature freeze at ~80%** of available time.
-* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches & compatibility → explore/sort careers by salary & check the pathway → compare two careers with AI → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.
+* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches & compatibility → explore/sort careers by salary & check the pathway → compare up to three careers → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.

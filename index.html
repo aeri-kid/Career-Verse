@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="explorer.css">
 
 </head>
 <body>
@@ -252,7 +253,7 @@
                 <div class="home-cards">
                     <button class="feature-card" type="button" data-page-link="explorer"><span class="feature-icon sage" aria-hidden="true">⌕</span><span class="feature-copy"><strong data-i18n="Explore careers">Explore careers</strong><small data-i18n="Find roles that match your interests and strengths.">Find roles that match your interests and strengths.</small><b data-i18n="Browse careers →">Browse careers →</b></span></button>
                     <button class="feature-card" type="button" data-open-game><span class="feature-icon peach" aria-hidden="true">◷</span><span class="feature-copy"><strong data-i18n="Try a day on the job">Try a day on the job</strong><small data-i18n="Make real-world choices in a career simulation.">Make real-world choices in a career simulation.</small><b data-i18n="Start a simulation →">Start a simulation →</b></span></button>
-                    <button class="feature-card" type="button" data-page-link="comparison"><span class="feature-icon yellow" aria-hidden="true">⇄</span><span class="feature-copy"><strong data-i18n="Compare your options">Compare your options</strong><small data-i18n="Put two careers side-by-side to see what fits.">Put two careers side-by-side to see what fits.</small><b data-i18n="Compare careers →">Compare careers →</b></span></button>
+                    <button class="feature-card" type="button" data-page-link="comparison"><span class="feature-icon yellow" aria-hidden="true">⇄</span><span class="feature-copy"><strong data-i18n="Compare your options">Compare your options</strong><small data-i18n="Put up to three careers side by side.">Put up to three careers side by side.</small><b data-i18n="Compare careers →">Compare careers →</b></span></button>
                 </div>
             </section>
 
@@ -288,35 +289,44 @@
                 </section>
             </section>
 
-            <section class="page-view" id="explorer-page" aria-labelledby="explorer-title" hidden>
-                <p class="eyebrow" data-i18n="FIND YOUR FIT">FIND YOUR FIT</p><h1 id="explorer-title" data-i18n="Career Explorer">Career Explorer</h1>
-                <p class="page-intro" data-i18n="Explore career paths, compare salary levels, and picture your next steps.">Explore career paths, compare salary levels, and picture your next steps.</p>
-                <div class="explorer-controls">
-                    <label class="search-control"><span aria-hidden="true">⌕</span><input id="career-search" type="search" placeholder="Search careers" data-i18n-placeholder="Search careers" aria-label="Search careers" data-i18n-aria="Search careers"></label>
-                    <label class="region-control" data-i18n="Region">Region <select id="salary-region" aria-label="Salary region" data-i18n-aria="Salary region"><option value="United States">United States · USD</option><option value="Canada">Canada · CAD</option></select></label>
-                    <label class="sort-control" data-i18n="Sort by">Sort by <select id="salary-sort" aria-label="Sort careers" data-i18n-aria="Sort careers"><option value="match" data-i18n="Best match">Best match</option><option value="salary" data-i18n="Highest income">Highest income</option><option value="name" data-i18n="Career name">Career name</option></select></label>
-                </div>
-                <div class="mmk-rate" id="mmk-rate" aria-live="polite"></div>
-                <p class="data-note" id="career-data-note" hidden></p>
-                <div class="career-grid" id="career-grid"></div>
-                <p class="empty-state" id="career-empty" hidden data-i18n="No careers match that search. Try another keyword.">No careers match that search. Try another keyword.</p>
+            <section class="page-view explorer-world" id="explorer-page" aria-labelledby="explorer-title" hidden>
+                <header class="world-heading" id="world-heading">
+                    <h1 id="explorer-title" tabindex="-1" data-i18n="Career Explorer">Career Explorer</h1>
+                    <p data-i18n="Choose a world to discover its careers.">Choose a world to discover its careers.</p>
+                </header>
+                <p class="data-note" id="career-data-note" role="status" hidden></p>
+                <div class="world-grid" id="category-grid"></div>
+                <section id="category-detail" aria-labelledby="category-title" hidden>
+                    <nav class="world-breadcrumb" id="category-breadcrumb" aria-label="Breadcrumb"></nav>
+                    <header class="world-banner" id="category-banner"></header>
+                    <div class="explorer-controls" id="category-controls">
+                        <label class="search-control"><span aria-hidden="true">⌕</span><input id="career-search" type="search" placeholder="Search careers" data-i18n-placeholder="Search careers" aria-label="Search careers" data-i18n-aria="Search careers"></label>
+                        <label class="region-control" data-i18n="Region">Region <select id="salary-region" aria-label="Salary region" data-i18n-aria="Salary region"></select></label>
+                        <label class="sort-control" data-i18n="Sort by">Sort by <select id="salary-sort" aria-label="Sort careers" data-i18n-aria="Sort careers"><option value="name" data-i18n="Career name">Career name</option><option value="salary" data-i18n="Highest income">Highest income</option></select></label>
+                        <div class="mmk-rate" id="mmk-rate" aria-live="polite" hidden></div>
+                    </div>
+                    <label class="salary-filter"><input id="salary-filter" type="checkbox"> <span data-i18n="Only careers with salary data">Only careers with salary data</span></label>
+                    <p class="career-count" id="career-count" role="status"></p>
+                    <div class="career-grid" id="career-grid"></div>
+                    <p class="empty-state" id="career-empty" hidden data-i18n="No careers match your filters.">No careers match your filters.</p>
+                </section>
             </section>
 
-            <section class="page-view" id="comparison-page" aria-labelledby="comparison-title" hidden>
-                <p class="eyebrow" data-i18n="MAKE AN INFORMED CHOICE">MAKE AN INFORMED CHOICE</p><h1 id="comparison-title" data-i18n="Career Comparison">Career Comparison</h1>
-                <p class="page-intro" data-i18n="Compare two paths and see how their work, learning, and salary can differ.">Compare two paths and see how their work, learning, and salary can differ.</p>
-                <div class="comparison-controls">
-                    <label data-i18n="Career one">Career one<select id="compare-one"></select></label>
-                    <label data-i18n="Country">Country<select id="compare-country-one" aria-label="Career one country"></select></label>
-                    <span class="versus">VS</span>
-                    <label data-i18n="Career two">Career two<select id="compare-two"></select></label>
-                    <label data-i18n="Country">Country<select id="compare-country-two" aria-label="Career two country"></select></label>
-                    <button class="primary-action" id="compare-button" type="button" data-i18n="Compare careers">Compare careers <span aria-hidden="true">→</span></button>
-                </div>
-                <div class="comparison-results" id="comparison-results" aria-live="polite">
-                    <div class="comparison-placeholder"><span aria-hidden="true">⇄</span><strong data-i18n="Your comparison will appear here">Your comparison will appear here</strong><p data-i18n="Choose two careers above to see them side by side.">Choose two careers above to see them side by side.</p></div>
-                </div>
+            <section class="page-view comparison-world" id="comparison-page" aria-labelledby="comparison-title" hidden>
+                <header class="world-heading">
+                    <h1 id="comparison-title" tabindex="-1" data-i18n="Career Comparison">Career Comparison</h1>
+                    <p data-i18n="Compare up to three careers across categories and countries.">Compare up to three careers across categories and countries.</p>
+                </header>
+                <form id="comparison-picker" class="comparison-picker">
+                    <label for="comparison-career" data-i18n="Find a career">Find a career</label>
+                    <select id="comparison-career"></select>
+                    <button class="world-button" type="submit" data-i18n="Add to comparison">Add to comparison</button>
+                </form>
+                <div class="comparison-results" id="comparison-results" role="region" aria-labelledby="comparison-title"></div>
+                <p class="comparison-summary" id="comparison-summary" role="status" hidden></p>
             </section>
+
+            <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
         </section>
     </main>
 
@@ -328,6 +338,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="career-details.js"></script>
+    <script src="explorer.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
