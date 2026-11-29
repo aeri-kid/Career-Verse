@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#101326">
     <title>CareerVerse | Discover your future</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="explorer.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="icon" href="art/landing/logo.svg" type="image/svg+xml">
 
 </head>
 <body>
@@ -35,30 +37,76 @@
         </div>
     </div>
 
-    <main class="shell">
-        <section class="brand-panel" aria-label="CareerVerse introduction" data-i18n-aria="CareerVerse introduction">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M12 21C12 14 16 9 21 6" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M12 21C12 13 8 8 3 6" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M12 21V3" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round"/>
-                        <circle cx="12" cy="3" r="2" fill="#7C3AED"/>
-                    </svg>
-                </span>
-                CareerVerse
-            </div>
+    <header class="entry-header" id="entry-header">
+        <div class="entry-width entry-nav">
+            <a href="#home" class="entry-brand" aria-label="CareerVerse home"><img src="art/landing/logo.svg" alt="" width="36" height="36"><span>CAREER<span class="entry-accent">VERSE</span><small>THE CAREER DISCOVERY RPG</small></span></a>
+            <nav class="entry-links" aria-label="Main navigation">
+                <a href="#home" aria-label="Home" title="Home" id="entry-home-link"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 2h4v2h3v3h3v3h3v3h-3v9h-6v-7h-4v7H4v-9H1v-3h3V7h3V4h3Z"/></svg></a>
+                <a href="#signup/explorer">Job Explorer</a>
+                <a href="#signup/game">Mini-game</a>
+                <a href="#signup/comparison">Compare</a>
+            </nav>
+            <div class="entry-actions"><a class="entry-button" href="#login" data-i18n="Log in">Log in</a><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a></div>
+        </div>
+    </header>
 
-            <div class="story">
-                <h2><span data-i18n="Discover a future">Discover a future</span><br><span data-i18n="with purpose.">with purpose.</span></h2>
-                <p data-i18n="Explore careers that match your strengths and turn your curiosity into a clear path forward.">Explore careers that match your strengths and turn your curiosity into a clear path forward.</p>
+    <main class="entry-width entry-landing" id="public-home">
+        <section class="entry-hero" aria-labelledby="public-home-title">
+            <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
+            <div class="entry-copy">
+                <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                <h1 id="public-home-title" tabindex="-1">Discover your<br><span class="entry-accent">career universe.</span></h1>
+                <p>Explore six career worlds, uncover what professionals do, and discover paths worth trying.</p>
+                <div class="entry-actions"><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a><a class="entry-button" href="#login" data-i18n="Log in">Log in</a></div>
             </div>
-
-            <div class="path" aria-label="Career journey" data-i18n-aria="Career journey">
-                <span data-i18n="HS">HS</span><i></i><span data-i18n="Uni">Uni</span><i></i><span data-i18n="Work">Work</span>
-            </div>
+            <aside class="entry-profile">
+                <p class="entry-kicker">PROFILE LOG</p>
+                <div class="entry-identity"><img src="art/landing/explorer-avatar.svg" alt="" width="64" height="64"><div><h2>Explorer</h2><p>Your journey starts here</p></div></div>
+                <p>Create a profile to find MBTI career matches, build a shortlist, and try a day on the job.</p>
+            </aside>
+            <button type="button" class="entry-motion" data-entry-motion aria-pressed="false">Pause animation</button>
         </section>
+        <section class="entry-worlds" aria-labelledby="public-worlds-title">
+            <h2 id="public-worlds-title">Six worlds to discover</h2>
+            <ul class="entry-world-grid">
+                <li><a class="entry-world" href="#signup/1">
+                    <img src="art/landing/tech.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Technology &amp; Data</h3><p>Build software, protect systems, and turn data into discoveries.</p></div>
+                </a></li>
+                <li><a class="entry-world" href="#signup/2">
+                    <img src="art/landing/business.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Business, Finance &amp; Law</h3><p>Guide organizations through financial, legal, and strategic decisions.</p></div>
+                </a></li>
+                <li><a class="entry-world" href="#signup/3">
+                    <img src="art/landing/creative.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Design, Media &amp; Creative</h3><p>Shape experiences, spaces, and stories that people remember.</p></div>
+                </a></li>
+                <li><a class="entry-world" href="#signup/4">
+                    <img src="art/landing/health.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Healthcare &amp; Life Sciences</h3><p>Care for people and study the science behind better health.</p></div>
+                </a></li>
+                <li><a class="entry-world" href="#signup/5">
+                    <img src="art/landing/engineering.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Engineering &amp; Skilled Trades</h3><p>Design, build, and improve the systems our world runs on.</p></div>
+                </a></li>
+                <li><a class="entry-world" href="#signup/6">
+                    <img src="art/landing/society.svg" alt="" width="320" height="160" loading="lazy">
+                    <div><h3>Education, Policy &amp; Society</h3><p>Teach, inform, and help communities make decisions.</p></div>
+                </a></li>
+            </ul>
+        </section>
+    </main>
 
+    <main class="shell entry-width entry-auth" hidden>
+        <section class="entry-auth-art" aria-labelledby="entry-auth-title">
+            <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
+            <div class="entry-copy">
+                <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                <h2 id="entry-auth-title">Discover your <span class="entry-accent">career universe.</span></h2>
+                <a class="entry-button" href="#home">Back to home</a>
+            </div>
+            <button type="button" class="entry-motion" data-entry-motion aria-pressed="false">Pause animation</button>
+        </section>
         <section class="form-panel">
             <div class="auth-language-switch">
                 <label class="sr-only" for="auth-language" data-i18n="Language">Language</label>
@@ -70,8 +118,19 @@
             <div class="form-wrap">
                 <div class="auth-view" id="signup-view">
                     <p class="eyebrow" data-i18n="Student account">Student account</p>
-                    <h1 data-i18n="Create your account">Create your account</h1>
+                    <h1 tabindex="-1" data-i18n="Create your account">Create your account</h1>
                     <p class="subtitle" data-i18n="A few details will help us personalize your journey.">A few details will help us personalize your journey.</p>
+
+                    <button class="google-button" type="button" data-google-signin>
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.43 37.93 46.98 31.7 46.98 24.55Z"/>
+                            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19Z"/>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+                        </svg>
+                        <span data-i18n="Continue with Google">Continue with Google</span>
+                    </button>
+                    <div class="auth-divider"><span data-i18n="or use email">or use email</span></div>
 
                     <form id="signup-form">
                         <div class="form-grid">
@@ -128,7 +187,14 @@
                         <button class="submit" type="submit" data-i18n="Create account">Create account <span aria-hidden="true">→</span></button>
                     </form>
 
-                    <div class="auth-divider"><span data-i18n="or continue with">or continue with</span></div>
+                    <p class="signin"><span data-i18n="Already have an account?">Already have an account?</span> <a href="#login" data-auth-switch="login" data-i18n="Log in">Log in</a></p>
+                </div>
+
+                <div class="auth-view" id="login-view" hidden>
+                    <p class="eyebrow" data-i18n="Welcome back">Welcome back</p>
+                    <h1 tabindex="-1" data-i18n="Log in to CareerVerse">Log in to CareerVerse</h1>
+                    <p class="subtitle" data-i18n="Pick up where your career journey left off.">Pick up where your career journey left off.</p>
+
                     <button class="google-button" type="button" data-google-signin>
                         <svg viewBox="0 0 48 48" aria-hidden="true">
                             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
@@ -138,13 +204,7 @@
                         </svg>
                         <span data-i18n="Continue with Google">Continue with Google</span>
                     </button>
-                    <p class="signin"><span data-i18n="Already have an account?">Already have an account?</span> <a href="#login" data-auth-switch="login" data-i18n="Log in">Log in</a></p>
-                </div>
-
-                <div class="auth-view" id="login-view" hidden>
-                    <p class="eyebrow" data-i18n="Welcome back">Welcome back</p>
-                    <h1 data-i18n="Log in to CareerVerse">Log in to CareerVerse</h1>
-                    <p class="subtitle" data-i18n="Pick up where your career journey left off.">Pick up where your career journey left off.</p>
+                    <div class="auth-divider"><span data-i18n="or use email">or use email</span></div>
 
                     <form id="login-form">
                         <div class="form-grid">
@@ -168,16 +228,6 @@
                         <button class="submit" type="submit" data-i18n="Log in">Log in <span aria-hidden="true">→</span></button>
                     </form>
 
-                    <div class="auth-divider"><span data-i18n="or continue with">or continue with</span></div>
-                    <button class="google-button" type="button" data-google-signin>
-                        <svg viewBox="0 0 48 48" aria-hidden="true">
-                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
-                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.43 37.93 46.98 31.7 46.98 24.55Z"/>
-                            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19Z"/>
-                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
-                        </svg>
-                        <span data-i18n="Continue with Google">Continue with Google</span>
-                    </button>
                     <p class="signin"><span data-i18n="New to CareerVerse?">New to CareerVerse?</span> <a href="#signup" data-auth-switch="signup" data-i18n="Create an account">Create an account</a></p>
                 </div>
             </div>
@@ -224,7 +274,8 @@
             </header>
 
             <section class="page-view active" id="home-page" aria-labelledby="home-title">
-                <div class="welcome-banner">
+                <div class="welcome-banner entry-hero signed-in-hero">
+                    <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
                     <div class="home-profile-panel" aria-label="Your profile and top career matches" data-i18n-aria="Your profile and top career matches">
                         <div class="home-profile-header">
                             <span class="avatar home-profile-avatar" id="home-profile-avatar">U</span>
@@ -243,11 +294,13 @@
                             <li data-i18n="Loading your career matches...">Loading your career matches...</li>
                         </ol>
                     </div>
-                    <div class="welcome-copy">
-                        <h1 id="home-title"><span data-i18n="Discover a future">Discover a future</span><br><span data-i18n="with purpose.">with purpose.</span></h1>
+                    <div class="welcome-copy entry-copy">
+                        <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                        <h1 id="home-title">Discover your<br><span class="entry-accent">career universe.</span></h1>
                         <p data-i18n="Explore your strengths, find careers that fit, and take your next step with confidence.">Explore your strengths, find careers that fit, and take your next step with confidence.</p>
                         <button class="primary-action" type="button" data-page-link="explorer" data-i18n="Explore careers">Explore careers <span aria-hidden="true">→</span></button>
                     </div>
+                    <button type="button" class="entry-motion" data-entry-motion aria-pressed="false">Pause animation</button>
                 </div>
                 <div class="section-heading"><div><p class="eyebrow" data-i18n="A GOOD PLACE TO BEGIN">A GOOD PLACE TO BEGIN</p><h2 data-i18n="Explore your options">Explore your options</h2></div></div>
                 <div class="home-cards">

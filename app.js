@@ -4,7 +4,9 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseClient = window.supabase
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
-const authShell = document.querySelector(".shell");
+const authShell = document.querySelector(".entry-auth");
+const publicHome = document.querySelector("#public-home");
+const entryHeader = document.querySelector("#entry-header");
 const workspace = document.querySelector("#workspace");
 const signupForm = document.querySelector("#signup-form");
 const loginForm = document.querySelector("#login-form");
@@ -206,6 +208,10 @@ const burmeseTranslations = {
     "Sort by": "စီရန်",
     "Sort careers": "အလုပ်အကိုင်များ စီရန်",
     "Best match": "အကိုက်ညီဆုံး",
+    "Sign up": "စာရင်းသွင်းရန်",
+    "or use email": "သို့မဟုတ် အီးမေးလ်ဖြင့် ဆက်လုပ်ပါ",
+    "Pause animation": "လှုပ်ရှားမှုကို ခေတ္တရပ်ရန်",
+    "Resume animation": "လှုပ်ရှားမှု ပြန်စရန်",
     "Highest income": "အမြင့်ဆုံးဝင်ငွေ",
     "Choose a world to discover its careers.": "အလုပ်အကိုင်များကို ရှာဖွေရန် ကဏ္ဍတစ်ခု ရွေးပါ။",
     "Explore category": "ကဏ္ဍကို လေ့လာရန်",
@@ -384,6 +390,7 @@ function applyLanguage(language) {
     document.title = workspace.hidden
         ? `${t("Welcome")} | CareerVerse`
         : `CareerVerse | ${t("Discover your future")}`;
+    if (!activeUser) renderGuestPage();
     renderCareers();
     if (activeUser) loadTopMatches(activeUser);
     renderComparison();
@@ -638,8 +645,7 @@ function showAuth() {
     document.querySelector("#profile-mbti").value = "";
     renderTopMatches([], t("Choose your MBTI type to see career suggestions."));
     workspace.hidden = true;
-    authShell.hidden = false;
-    document.title = `${t("Welcome")} | CareerVerse`;
+    renderGuestPage();
 }
 
 function showWorkspace(user) {
@@ -666,14 +672,27 @@ function showWorkspace(user) {
         ? t("Based on your %mbti% personality type.", { mbti })
         : t("Choose your MBTI type to see career suggestions.");
 
+    const destination = guestRoute().destination || oauthDestination;
+    oauthDestination = "";
+    entryHeader.hidden = true;
+    publicHome.hidden = true;
     authShell.hidden = true;
     workspace.hidden = false;
     document.title = `CareerVerse | ${t("Discover your future")}`;
     if (window.location.search || window.location.hash) {
         window.history.replaceState(null, "", window.location.pathname);
     }
-    showPage("home");
-    loadCareerDataForUser(user);
+    showPage(destination === "comparison" ? "comparison" : "home");
+    if (destination === "game") openGame();
+    const careerLoad = loadCareerDataForUser(user);
+    if (destination === "explorer" || /^[1-6]$/.test(destination)) {
+        showPage("explorer");
+        careerLoad?.then(() => {
+            if (activeUser?.id === user.id && !document.querySelector("#explorer-page").hidden && !selectedCategoryId) {
+                selectCategory(/^[1-6]$/.test(destination) ? destination : null);
+            }
+        });
+    }
     loadTopMatches(user);
 }
 
@@ -787,21 +806,50 @@ document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
     });
 });
 
-document.querySelectorAll("[data-auth-switch]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-        event.preventDefault();
-        const showLogin = link.dataset.authSwitch === "login";
-        signupView.hidden = showLogin;
-        loginView.hidden = !showLogin;
-        window.location.hash = showLogin ? "login" : "signup";
-        (showLogin ? loginForm : signupForm).querySelector("input").focus();
+function guestRoute() {
+    const [page, destination = ""] = window.location.hash.slice(1).split("/");
+    return {
+        page: ["signup", "login"].includes(page) ? page : "home",
+        destination: /^(explorer|comparison|game|[1-6])$/.test(destination) ? destination : ""
+    };
+}
+
+function renderGuestPage(focusHeading = false) {
+    if (activeUser) return;
+    const { page, destination } = guestRoute();
+    const onHome = page === "home";
+    const onLogin = page === "login";
+    const view = onLogin ? loginView : signupView;
+    entryHeader.hidden = false;
+    publicHome.hidden = !onHome;
+    authShell.hidden = onHome;
+    signupView.hidden = onLogin;
+    loginView.hidden = !onLogin;
+    const homeLink = document.querySelector("#entry-home-link");
+    if (onHome) homeLink.setAttribute("aria-current", "page");
+    else homeLink.removeAttribute("aria-current");
+
+    document.querySelectorAll("[data-auth-switch], .entry-nav .entry-actions a").forEach((link) => {
+        const target = link.dataset.authSwitch || link.hash.split("/")[0].slice(1);
+        link.href = `#${target}${destination ? "/" + destination : ""}`;
+    });
+    const heading = onHome ? document.querySelector("#public-home-title") : view.querySelector("h1");
+    document.title = `${heading.textContent} | CareerVerse`;
+    if (focusHeading) {
+        heading.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }
+}
+
+window.addEventListener("hashchange", () => renderGuestPage(true));
+
+document.querySelectorAll("[data-entry-motion]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const paused = button.parentElement.classList.toggle("motion-paused");
+        button.setAttribute("aria-pressed", String(paused));
+        button.textContent = t(paused ? "Resume animation" : "Pause animation");
     });
 });
-
-if (window.location.hash === "#login") {
-    signupView.hidden = true;
-    loginView.hidden = false;
-}
 
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -888,6 +936,11 @@ document.querySelectorAll("[data-google-signin]").forEach((button) => {
             const { data, error } = await Promise.race([redirect, timeout]);
             if (error) throw error;
             if (!data?.url) throw new Error(t("Unable to connect with Google. Please try again."));
+            try {
+                sessionStorage.setItem("careerverse-oauth-destination", guestRoute().destination);
+            } catch {
+                // OAuth still works when session storage is unavailable.
+            }
             window.location.assign(data.url);
         } catch (error) {
             showToast(error instanceof Error ? error.message : t("Unable to connect with Google. Please try again."), true);
@@ -1011,7 +1064,21 @@ const authError = authCallbackParams.get("error_description")
     || authCallbackParams.get("error")
     || authHashParams.get("error_description")
     || authHashParams.get("error");
-if (authError) showToast(authError, true);
+let oauthDestination = "";
+try {
+    if (authCallbackParams.has("code") || authHashParams.has("access_token") || authError) {
+        const savedDestination = sessionStorage.getItem("careerverse-oauth-destination") || "";
+        if (/^(explorer|comparison|game|[1-6])$/.test(savedDestination)) oauthDestination = savedDestination;
+    }
+    sessionStorage.removeItem("careerverse-oauth-destination");
+} catch {
+    // Callback handling does not require session storage.
+}
+if (authError) {
+    window.history.replaceState(null, "", `${window.location.pathname}#login${oauthDestination ? "/" + oauthDestination : ""}`);
+    showToast(authError, true);
+}
+renderGuestPage();
 
 const loadingStartedAt = performance.now();
 const minimumLoadingDuration = 2400;
