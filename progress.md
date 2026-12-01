@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Replaced the authentication and signed-in language dropdowns with an English/Myanmar sliding switch
 - [x] Replaced the signed-in sidebar with the shared public top bar and added a light/dark preference across guest and signed-in screens
 - [x] Matched the guest homepage and auth screens to the supplied pixel-art design, added homepage signup/login links, and kept the existing Supabase Google OAuth and email flows
 - [x] Rebuilt Career Explorer around six live Supabase categories, original pixel art, flippable career cards, and a persistent three-career comparison tray

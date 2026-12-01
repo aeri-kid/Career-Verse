@@ -105,6 +105,7 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Myanmar language": "မြန်မာဘာသာ",
     "Preparing your CareerVerse": "CareerVerse ကို ပြင်ဆင်နေသည်",
     "Mapping your future": "သင့်အနာဂတ်ကို ပုံဖော်နေသည်",
     Welcome: "ကြိုဆိုပါတယ်",
@@ -370,8 +371,8 @@ function applyLanguage(language) {
     document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
         element.setAttribute("aria-label", t(element.dataset.i18nAria));
     });
-    document.querySelectorAll("[data-language-selector]").forEach((selector) => {
-        selector.value = currentLanguage;
+    document.querySelectorAll("[data-language-switch]").forEach((toggle) => {
+        toggle.setAttribute("aria-checked", String(currentLanguage === "my"));
     });
 
     applyTheme(document.documentElement.dataset.theme);
@@ -397,8 +398,8 @@ function applyLanguage(language) {
     renderComparison();
 }
 
-document.querySelectorAll("[data-language-selector]").forEach((selector) => {
-    selector.addEventListener("change", () => applyLanguage(selector.value));
+document.querySelectorAll("[data-language-switch]").forEach((toggle) => {
+    toggle.addEventListener("click", () => applyLanguage(currentLanguage === "en" ? "my" : "en"));
 });
 
 function applyTheme(theme) {
