@@ -125,48 +125,38 @@ body {
     place-items: center;
 }
 
-.loading-center svg {
-    position: absolute;
-    width: 138px;
-    height: 138px;
-    transform: rotate(-90deg);
+.loading-center > * { grid-area: 1 / 1; }
+
+.loading-logo {
+    animation: loading-logo-pulse 1.5s ease-in-out infinite;
 }
 
-.loading-track, .loading-progress {
-    fill: none;
-    stroke-width: 8;
-}
-
-.loading-track { stroke: var(--line); }
-.loading-progress {
-    stroke: var(--green);
-    stroke-dasharray: 339.3;
-    stroke-dashoffset: 339.3;
-    stroke-linecap: round;
-    animation: loading-fill 2.4s linear forwards;
-}
-
-.loading-copy {
+.loading-wordmark {
     position: relative;
-    display: grid;
-    gap: 3px;
-    justify-items: center;
+    display: flex;
+    color: #fff5ff;
+    font: 700 1.65rem/1 var(--entry-font);
+    -webkit-text-stroke: 4px #32175b;
+    paint-order: stroke fill;
 }
 
-.loading-copy strong {
-    font: 800 29px "Manrope", sans-serif;
-    font-variant-numeric: tabular-nums;
+.loading-wordmark span {
+    animation: loading-letter-hop 1.6s steps(1) infinite;
+    animation-delay: calc(var(--letter) * .085s);
 }
 
-.loading-copy span {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
+@keyframes loading-logo-pulse {
+    0%, 100% { transform: scale(.94); }
+    50% { transform: scale(1.06); }
+}
+
+@keyframes loading-letter-hop {
+    0%, 24%, 100% { transform: translateY(0); }
+    12% { transform: translateY(-2px); }
 }
 
 @keyframes loading-pop { to { transform: rotate(calc(var(--index) * 45deg)) translateY(-122px) scale(1); } }
 @keyframes loading-rotate { to { transform: rotate(360deg); } }
-@keyframes loading-fill { to { stroke-dashoffset: 0; } }
 
 .shell {
     min-height: 100vh;
@@ -845,9 +835,8 @@ input:focus, select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loading-screen, .loading-symbol, .loading-orbit, .loading-progress { animation-duration: .01ms; transition-duration: .01ms; }
-    .loading-orbit, .loading-progress { animation: none; }
-    .loading-progress { stroke-dashoffset: 0; }
+    .loading-screen { transition: none; }
+    .loading-orbit, .loading-logo, .loading-wordmark span { animation: none; }
     .loading-symbol { transform: rotate(calc(var(--index) * 45deg)) translateY(-122px) scale(1); animation: none; }
 }
 
