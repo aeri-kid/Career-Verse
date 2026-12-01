@@ -347,7 +347,14 @@ const burmeseTranslations = {
     "Connecting to Google...": "Google နှင့် ချိတ်ဆက်နေသည်...",
     Updating: "ပြင်ဆင်နေသည်...",
     "Your account and FuturiSIM profile are ready.": "သင့်အကောင့်နှင့် FuturiSIM ပရိုဖိုင် အဆင်သင့်ဖြစ်ပါပြီ။",
-    "Account created! Check %email% for a confirmation link.": "အကောင့်ဖွင့်ပြီးပါပြီ။ အတည်ပြုလင့်ခ်အတွက် %email% ကို စစ်ဆေးပါ။",
+    "Check your inbox and spam folder for the verification link.": "အတည်ပြုလင့်ခ်အတွက် ဝင်စာပုံးနှင့် spam ဖိုင်တွဲကို စစ်ဆေးပါ။",
+    "Verify your email before logging in. You can request a new link below.": "မဝင်ရောက်မီ အီးမေးလ်ကို အတည်ပြုပါ။ အောက်တွင် လင့်ခ်အသစ် တောင်းနိုင်ပါသည်။",
+    "Resend verification email": "အတည်ပြုအီးမေးလ် ပြန်ပို့ရန်",
+    "Requesting email...": "အီးမေးလ် တောင်းနေပါသည်...",
+    "If this address has a pending signup, check your inbox and spam folder for a new link.": "ဤလိပ်စာဖြင့် စာရင်းသွင်းထားပြီး အတည်ပြုရန် ကျန်သေးပါက လင့်ခ်အသစ်အတွက် ဝင်စာပုံးနှင့် spam ဖိုင်တွဲကို စစ်ဆေးပါ။",
+    "Too many verification emails were requested. Wait before trying again.": "အတည်ပြုအီးမေးလ် အကြိမ်များစွာ တောင်းထားပါသည်။ ခဏစောင့်ပြီး ထပ်စမ်းပါ။",
+    "The email service cannot send verification links to this address.": "အီးမေးလ်ဝန်ဆောင်မှုက ဤလိပ်စာသို့ အတည်ပြုလင့်ခ် မပို့နိုင်ပါ။",
+    "Unable to request a verification email. Please try again.": "အတည်ပြုအီးမေးလ် မတောင်းနိုင်ပါ။ ထပ်စမ်းပါ။",
     "Unable to create your account. Please try again.": "အကောင့်ဖွင့်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
     "You're signed in. Welcome back!": "ဝင်ရောက်ပြီးပါပြီ။ ပြန်လည်ကြိုဆိုပါတယ်။",
     "Unable to log in. Please try again.": "ဝင်ရောက်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
@@ -972,6 +979,46 @@ signupPassword.addEventListener("input", updateSignupPasswordRules);
 signupPassword.addEventListener("change", updateSignupPasswordRules);
 signupForm.addEventListener("reset", () => queueMicrotask(updateSignupPasswordRules));
 
+const loginEmail = document.querySelector("#login-email");
+const resendConfirmation = document.querySelector("#resend-confirmation");
+const confirmationStatus = document.querySelector("#confirmation-status");
+const emailDeliveryErrors = {
+    email_address_not_authorized: "The email service cannot send verification links to this address.",
+    over_email_send_rate_limit: "Too many verification emails were requested. Wait before trying again."
+};
+
+function showConfirmationStatus(message) {
+    confirmationStatus.dataset.i18n = message;
+    confirmationStatus.textContent = t(message);
+    confirmationStatus.hidden = !message;
+}
+
+loginEmail.addEventListener("input", () => showConfirmationStatus(""));
+
+resendConfirmation.addEventListener("click", async () => {
+    if (!loginEmail.reportValidity()) return;
+
+    const email = loginEmail.value.trim();
+    showConfirmationStatus("");
+    setButtonBusy(resendConfirmation, true, "Requesting email...");
+    try {
+        const { error } = await getSupabaseClient().auth.resend({
+            type: "signup",
+            email
+        });
+        if (error) throw error;
+        if (loginEmail.value.trim() === email) {
+            showConfirmationStatus("If this address has a pending signup, check your inbox and spam folder for a new link.");
+        }
+    } catch (error) {
+        if (loginEmail.value.trim() === email) {
+            showConfirmationStatus(emailDeliveryErrors[error?.code] || "Unable to request a verification email. Please try again.");
+        }
+    } finally {
+        setButtonBusy(resendConfirmation, false, "Requesting email...");
+    }
+});
+
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!updateSignupPasswordRules()) {
@@ -1005,11 +1052,15 @@ signupForm.addEventListener("submit", async (event) => {
             showWorkspace(data.user);
             showToast(t("Your account is ready. Complete your profile to continue."));
         } else {
-            showToast(t("Account created! Check %email% for a confirmation link.", { email: String(formData.get("email")).trim() }));
+            loginEmail.value = String(formData.get("email")).trim();
+            showConfirmationStatus("Check your inbox and spam folder for the verification link.");
+            const { destination } = guestRoute();
+            window.location.hash = destination ? `login/${destination}` : "login";
         }
         signupForm.reset();
     } catch (error) {
-        showToast(error instanceof Error ? error.message : t("Unable to create your account. Please try again."), true);
+        const message = emailDeliveryErrors[error?.code] || error?.message || "Unable to create your account. Please try again.";
+        showToast(t(message), true);
     } finally {
         setButtonBusy(submitButton, false, "Creating account...");
     }
@@ -1025,6 +1076,7 @@ loginForm.addEventListener("submit", async (event) => {
     toast.classList.remove("show", "error");
 
     try {
+        showConfirmationStatus("");
         const { data, error } = await getSupabaseClient().auth.signInWithPassword({
             email: String(formData.get("email")).trim(),
             password: String(formData.get("password"))
@@ -1034,7 +1086,11 @@ loginForm.addEventListener("submit", async (event) => {
         showWorkspace(data.user);
         showToast(t("You're signed in. Welcome back!"));
     } catch (error) {
-        showToast(error instanceof Error ? error.message : t("Unable to log in. Please try again."), true);
+        if (error?.code === "email_not_confirmed") {
+            showConfirmationStatus("Verify your email before logging in. You can request a new link below.");
+        } else {
+            showToast(error instanceof Error ? error.message : t("Unable to log in. Please try again."), true);
+        }
     } finally {
         setButtonBusy(submitButton, false, "Logging in...");
     }
