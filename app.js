@@ -26,10 +26,7 @@ const fallbackCareers = [
         description: "Shape easy-to-use digital products through research, creativity, and collaboration.",
         skills: "Creativity · Empathy · Problem-solving",
         path: "Design foundations → UX portfolio → Product team",
-        salary: {
-            "United States": { entry: 68000, senior: 145000 },
-            Canada: { entry: 58000, senior: 116000 }
-        }
+        salary: null
     },
     {
         id: "software-engineer",
@@ -40,10 +37,7 @@ const fallbackCareers = [
         description: "Build and improve the software and systems people use every day.",
         skills: "Logic · Curiosity · Teamwork",
         path: "Computer science → Projects → Engineering team",
-        salary: {
-            "United States": { entry: 78000, senior: 172000 },
-            Canada: { entry: 65000, senior: 138000 }
-        }
+        salary: null
     },
     {
         id: "ux-researcher",
@@ -54,10 +48,7 @@ const fallbackCareers = [
         description: "Learn what people need and turn their experiences into better products.",
         skills: "Listening · Analysis · Communication",
         path: "Psychology or design → Research practice → UX team",
-        salary: {
-            "United States": { entry: 65000, senior: 138000 },
-            Canada: { entry: 55000, senior: 110000 }
-        }
+        salary: null
     },
     {
         id: "environmental-scientist",
@@ -68,10 +59,7 @@ const fallbackCareers = [
         description: "Study the natural world and help communities make sustainable decisions.",
         skills: "Observation · Research · Problem-solving",
         path: "Science courses → Field experience → Research or policy",
-        salary: {
-            "United States": { entry: 51000, senior: 108000 },
-            Canada: { entry: 48000, senior: 96000 }
-        }
+        salary: null
     }
 ];
 
@@ -87,12 +75,7 @@ const mbtiGroups = {
     ISTJ: "sentinels", ISFJ: "sentinels", ESTJ: "sentinels", ESFJ: "sentinels",
     ISTP: "explorers", ISFP: "explorers", ESTP: "explorers", ESFP: "explorers"
 };
-const defaultRegions = [
-    { name: "United States", currency: "USD" },
-    { name: "Canada", currency: "CAD" }
-];
 let careers = fallbackCareers;
-let careerRegions = defaultRegions;
 let mbtiTypes = [];
 let mbtiDataError = "";
 let careerDataState = "loading";
@@ -272,8 +255,7 @@ const burmeseTranslations = {
     "FIND YOUR FIT": "သင်နှင့်ကိုက်ညီတာကို ရှာပါ",
     "Explore career paths, compare salary levels, and picture your next steps.": "အလုပ်အကိုင်လမ်းကြောင်းများနှင့် လစာများကို နှိုင်းယှဉ်ပြီး နောက်တစ်ဆင့်ကို စီစဉ်ပါ။",
     "Search careers": "အလုပ်အကိုင် ရှာရန်",
-    Region: "ဒေသ",
-    "Salary region": "လစာဒေသ",
+    "Salaries in MMK": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော လစာများ",
     "Sort by": "စီရန်",
     "Sort careers": "အလုပ်အကိုင်များ စီရန်",
     "Best match": "အကိုက်ညီဆုံး",
@@ -301,10 +283,9 @@ const burmeseTranslations = {
     "Comparison tray": "နှိုင်းယှဉ်ရန် စာရင်း",
     "%count% of 3 selected": "၃ ခုအနက် %count% ခု ရွေးထားသည်",
     "Remove %career%": "%career% ကို ဖယ်ရှားရန်",
-    "Compare up to three careers across categories and countries.": "ကဏ္ဍနှင့် နိုင်ငံ မတူသော အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
+    "Compare up to three careers using listed salaries in MMK.": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော လစာများကို အသုံးပြုပြီး အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
     "Find a career": "အလုပ်အကိုင် ရှာရန်",
     "Choose a career": "အလုပ်အကိုင် ရွေးရန်",
-    "Country for %career%": "%career% အတွက် နိုင်ငံ",
     Country: "နိုင်ငံ",
     "Add careers from the Explorer or the menu above.": "အလုပ်အကိုင် ရှာဖွေမှု သို့မဟုတ် အပေါ်ရှိ မီနူးမှ အလုပ်အကိုင်များ ထည့်ပါ။",
     "You can compare up to three careers. Remove one to add another.": "အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုဖယ်ရှားပါ။",
@@ -338,9 +319,8 @@ const burmeseTranslations = {
     "Explore the education pathway and salary levels for this career.": "ဤအလုပ်အကိုင်၏ ပညာရေးလမ်းကြောင်းနှင့် လစာအဆင့်များကို လေ့လာပါ။",
     "Add to comparison →": "နှိုင်းယှဉ်မှုထဲ ထည့်ရန် →",
     Pathway: "လမ်းကြောင်း",
-    "Highest income · %region%": "အမြင့်ဆုံးဝင်ငွေ · %region%",
     "A helpful way to choose": "ရွေးချယ်ရာတွင် အထောက်အကူပြုမည့် အချက်",
-    "%career% has the higher listed maximum income in %region%.": "%region% တွင် ဖော်ပြထားသော အမြင့်ဆုံးဝင်ငွေသည် %career% က ပိုများသည်။",
+    "%career% has the highest listed maximum income in MMK.": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော အမြင့်ဆုံးဝင်ငွေမှာ %career% ဖြစ်သည်။",
     "Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit.": "နေ့စဉ်လုပ်ငန်းတာဝန်များနှင့် သင်နှစ်သက်သော ကျွမ်းကျင်မှုများကိုလည်း စဉ်းစားပါ—လစာသည် ကိုက်ညီမှု၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။",
     "Creating account...": "အကောင့်ဖွင့်နေသည်...",
     "Logging in...": "ဝင်ရောက်နေသည်...",
@@ -445,7 +425,6 @@ function applyLanguage(language) {
     });
 
     applyTheme(document.documentElement.dataset.theme);
-    updateRegionOptions();
     localizeProfileControls();
     if (activeUser) renderAccountProfile();
     if (onboardingUserId) renderOnboardingStep();
@@ -542,19 +521,16 @@ function slugify(value) {
 function normalizeCareer(row) {
     const category = getRelation(row.categories);
     const salaryRows = Array.isArray(row.career_salaries) ? row.career_salaries : [];
-    const salary = {};
-
-    salaryRows.forEach((salaryRow) => {
-        const country = getRelation(salaryRow.countries);
-        if (!country.country_name) return;
-        const usesMMK = country.currency_code === "MMK";
-        const asAmount = (value) => value === null || value === undefined || value === "" ? null : Number(value);
-        salary[country.country_name] = {
-            entry: asAmount(usesMMK ? salaryRow.low_range_mmk ?? salaryRow.low_range_salary : salaryRow.low_range_salary),
-            senior: asAmount(usesMMK ? salaryRow.high_range_mmk ?? salaryRow.high_range_salary : salaryRow.high_range_salary),
-            currency: country.currency_code || "USD"
-        };
-    });
+    const mmkRow = salaryRows.find((salaryRow) => getRelation(salaryRow.countries).currency_code === "MMK");
+    const asAmount = (value) => {
+        if (value === null || value === undefined || value === "") return null;
+        const amount = Number(value);
+        return Number.isFinite(amount) ? amount : null;
+    };
+    const salary = mmkRow ? {
+        entry: asAmount(mmkRow.low_range_mmk ?? mmkRow.low_range_salary),
+        senior: asAmount(mmkRow.high_range_mmk ?? mmkRow.high_range_salary)
+    } : null;
 
     const slug = slugify(row.career_name);
     const [description, responsibilities, skills, environment] = careerDetails[slug] || [];
@@ -573,33 +549,7 @@ function normalizeCareer(row) {
     };
 }
 
-function updateRegionOptions() {
-    const regionSelect = document.querySelector("#salary-region");
-    const previousRegion = regionSelect.value;
-    const regions = careerRegions.length ? careerRegions : defaultRegions;
-    const regionNames = {
-        "United States": t("United States"),
-        Canada: t("Canada"),
-        Myanmar: t("Myanmar")
-    };
-    regionSelect.innerHTML = regions.map((region) =>
-        `<option value="${escapeHTML(region.name)}">${escapeHTML(regionNames[region.name] || region.name)} · ${escapeHTML(region.currency)}</option>`
-    ).join("");
-    regionSelect.value = regions.some((region) => region.name === previousRegion)
-        ? previousRegion
-        : regions[0].name;
-}
-
-function localizedRegionName(region) {
-    const regionNames = {
-        "United States": t("United States"),
-        Canada: t("Canada"),
-        Myanmar: t("Myanmar")
-    };
-    return regionNames[region] || region;
-}
-
-const CAREER_SELECT = "id,category_id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(id,country_name,currency_code,mmk_per_unit))";
+const CAREER_SELECT = "id,category_id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(currency_code))";
 
 async function loadCareerData(userId) {
     if (!supabaseClient) {
@@ -625,27 +575,11 @@ async function loadCareerData(userId) {
         careerDataState = "error";
         careerDataError = careerError.message;
         careers = fallbackCareers;
-        careerRegions = defaultRegions;
     } else if (careerRows?.length) {
         careers = careerRows.map(normalizeCareer);
-        const regions = new Map();
-        careerRows.forEach((career) => {
-            (career.career_salaries || []).forEach((salary) => {
-                const country = getRelation(salary.countries);
-                if (country.country_name) {
-                    regions.set(country.country_name, {
-                        name: country.country_name,
-                        currency: country.currency_code || "USD",
-                        mmkRate: country.mmk_per_unit == null ? null : Number(country.mmk_per_unit)
-                    });
-                }
-            });
-        });
-        careerRegions = [...regions.values()];
         careerDataState = "ready";
     } else {
         careers = fallbackCareers;
-        careerRegions = defaultRegions;
         careerDataState = "empty";
     }
 
@@ -653,7 +587,6 @@ async function loadCareerData(userId) {
     careerCategories = categoryRows?.length
         ? categoryRows.map(({ id, name }) => ({ id: String(id), name }))
         : categoriesFromCareers(careers);
-    updateRegionOptions();
     renderCareers();
     renderComparison();
     if (activeUser) loadTopMatches(activeUser);
@@ -672,9 +605,7 @@ function loadCareerDataForUser(user) {
         careerDataState = "error";
         careerDataError = error instanceof Error ? error.message : "Unable to connect to the career database.";
         careers = fallbackCareers;
-        careerRegions = defaultRegions;
         careerCategories = categoriesFromCareers(fallbackCareers);
-        updateRegionOptions();
         renderCareers();
         renderComparison();
         if (activeUser) loadTopMatches(activeUser);
@@ -689,7 +620,6 @@ function showAuth() {
     careerDataUserId = null;
     careerDataLoadPromise = null;
     careers = fallbackCareers;
-    careerRegions = defaultRegions;
     mbtiTypes = [];
     mbtiDataError = "";
     careerDataState = "loading";
@@ -698,7 +628,6 @@ function showAuth() {
     selectedCategoryId = null;
     document.querySelector("#career-grid").replaceChildren();
     restoreComparison(null);
-    updateRegionOptions();
     renderCareers();
     renderComparison();
     onboardingUserId = null;
@@ -1376,19 +1305,14 @@ document.querySelectorAll("[data-page-link]").forEach((link) => {
     });
 });
 
-function formatSalary(amount, region) {
-    if (amount === null || amount === undefined || !Number.isFinite(Number(amount))) return t("Not listed");
-    const rawCurrency = careerRegions.find((item) => item.name === region)?.currency || "USD";
-    const currency = /^[A-Za-z]{3}$/.test(rawCurrency) ? rawCurrency.toUpperCase() : "USD";
+function formatSalary(amount) {
+    if (!Number.isFinite(amount)) return t("Not listed");
     return new Intl.NumberFormat(currentLanguage === "my" ? "my-MM" : "en", {
         style: "currency",
-        currency,
+        currency: "MMK",
+        currencyDisplay: "code",
         maximumFractionDigits: 0
     }).format(amount);
-}
-
-function getSelectedRegion() {
-    return document.querySelector("#salary-region").value;
 }
 
 function openMatchedCareer(button) {
@@ -1409,7 +1333,6 @@ document.querySelector("#home-top-careers").addEventListener("click", (event) =>
     openMatchedCareer(event.target.closest("[data-match-career]"));
 });
 initExplorer();
-updateRegionOptions();
 renderCareers();
 renderComparison();
 

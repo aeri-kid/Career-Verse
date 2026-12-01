@@ -132,7 +132,7 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
 .world-breadcrumb [aria-current] { color: var(--text-primary); font-weight: 700; }
 .explorer-world .explorer-controls {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(145px, auto) minmax(145px, auto);
+    grid-template-columns: minmax(0, 1fr) minmax(145px, auto);
     gap: 10px;
     margin-bottom: 10px;
     align-items: start;
@@ -140,8 +140,8 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
 .explorer-world .explorer-controls label { font-size: .875rem; color: var(--text-primary); }
 .explorer-world .search-control { align-self: end; }
 .explorer-world .search-control input { min-width: 0; }
-.explorer-world :is(.region-control, .sort-control) { min-width: 0; }
-.explorer-world .mmk-rate { grid-column: -2 / -1; margin: 0; justify-self: end; font-size: .8125rem; }
+.explorer-world .sort-control { min-width: 0; }
+.salary-currency { margin: 0 0 10px; color: var(--text-secondary); font-size: .875rem; }
 .salary-filter { display: inline-flex; gap: 8px; align-items: center; color: var(--text-primary); font-size: .875rem; }
 .salary-filter input { width: 18px; height: 18px; accent-color: var(--primary); }
 .career-count { margin: 12px 0; color: var(--text-secondary); font-size: .875rem; }
@@ -240,8 +240,6 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
     padding: 16px;
     background: var(--world-surface);
 }
-.comparison-country { display: grid; gap: 5px; font-size: .875rem; color: var(--world-muted); margin-bottom: 9px; }
-.comparison-country select { background: var(--world-raised, #221934); color: var(--world-text); border-color: var(--world-border); min-height: 42px; }
 .world-comparison-card .world-salaries { margin-bottom: 13px; }
 .comparison-summary {
     margin: 12px 0 0;
@@ -281,8 +279,7 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
 }
 @media (max-width: 560px) {
     .world-grid, .explorer-world .career-grid { grid-template-columns: minmax(0, 1fr); }
-    .explorer-world .explorer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .explorer-world .search-control { grid-column: 1 / -1; }
+    .explorer-world .explorer-controls { grid-template-columns: minmax(0, 1fr); }
     .explorer-world .explorer-controls select { width: 100%; min-width: 0; }
     .world-banner { min-height: 155px; }
     .tray-items { order: 2; flex-basis: 100%; }
