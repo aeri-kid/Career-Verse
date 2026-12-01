@@ -9,18 +9,18 @@
         try { savedTheme = localStorage.getItem("careerverse-theme"); } catch {}
         document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
     </script>
-    <title>CareerVerse | Discover your future</title>
+    <title>FuturiSIM | Discover your future</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="explorer.css">
     <link rel="stylesheet" href="landing.css">
-    <link rel="icon" href="art/landing/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="art/landing/futurisim.png" type="image/png" sizes="128x128">
 
 </head>
 <body>
-    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Preparing your CareerVerse" data-i18n-aria="Preparing your CareerVerse" hidden>
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Preparing your FuturiSIM" data-i18n-aria="Preparing your FuturiSIM" hidden>
         <div class="loading-stage">
             <div class="loading-orbit" aria-hidden="true">
                 <span class="loading-symbol" style="--index:0">🩺</span>
@@ -44,7 +44,13 @@
 
     <header class="entry-header" id="entry-header">
         <div class="entry-width entry-nav">
-            <a href="#home" class="entry-brand" data-page-link="home" aria-label="CareerVerse home"><img src="art/landing/logo.svg" alt="" width="36" height="36"><span>CAREER<span class="entry-accent">VERSE</span><small>THE CAREER DISCOVERY RPG</small></span></a>
+            <a href="#home" class="entry-brand" data-page-link="home" aria-label="FuturiSIM home">
+                <span class="entry-logo">
+                    <img src="art/landing/futurisim.png" alt="" width="68" height="68">
+                    <span class="entry-logo-wordmark">FuturiSIM</span>
+                </span>
+                <small>THE CAREER DISCOVERY RPG</small>
+            </a>
             <nav class="entry-links" aria-label="Main navigation">
                 <a href="#home" aria-label="Home" title="Home" id="entry-home-link" data-page-link="home" data-i18n-aria="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 2h4v2h3v3h3v3h3v3h-3v9h-6v-7h-4v7H4v-9H1v-3h3V7h3V4h3Z"/></svg></a>
                 <a href="#signup/explorer" data-guest-only>Job Explorer</a>
@@ -75,7 +81,7 @@
         <section class="entry-hero" aria-labelledby="public-home-title">
             <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
             <div class="entry-copy">
-                <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
                 <h1 id="public-home-title" tabindex="-1">Discover your<br><span class="entry-accent">career universe.</span></h1>
                 <p>Explore six career worlds, uncover what professionals do, and discover paths worth trying.</p>
                 <div class="entry-actions"><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a><a class="entry-button" href="#login" data-i18n="Log in">Log in</a></div>
@@ -122,7 +128,7 @@
         <section class="entry-auth-art" aria-labelledby="entry-auth-title">
             <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
             <div class="entry-copy">
-                <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
                 <h2 id="entry-auth-title">Discover your <span class="entry-accent">career universe.</span></h2>
                 <a class="entry-button" href="#home">Back to home</a>
             </div>
@@ -210,7 +216,7 @@
 
                 <div class="auth-view" id="login-view" hidden>
                     <p class="eyebrow" data-i18n="Welcome back">Welcome back</p>
-                    <h1 tabindex="-1" data-i18n="Log in to CareerVerse">Log in to CareerVerse</h1>
+                    <h1 tabindex="-1" data-i18n="Log in to FuturiSIM">Log in to FuturiSIM</h1>
                     <p class="subtitle" data-i18n="Pick up where your career journey left off.">Pick up where your career journey left off.</p>
 
                     <button class="google-button" type="button" data-google-signin>
@@ -246,7 +252,7 @@
                         <button class="submit" type="submit" data-i18n="Log in">Log in <span aria-hidden="true">→</span></button>
                     </form>
 
-                    <p class="signin"><span data-i18n="New to CareerVerse?">New to CareerVerse?</span> <a href="#signup" data-auth-switch="signup" data-i18n="Create an account">Create an account</a></p>
+                    <p class="signin"><span data-i18n="New to FuturiSIM?">New to FuturiSIM?</span> <a href="#signup" data-auth-switch="signup" data-i18n="Create an account">Create an account</a></p>
                 </div>
             </div>
         </section>
@@ -276,7 +282,7 @@
                         </ol>
                     </div>
                     <div class="welcome-copy entry-copy">
-                        <p class="entry-kicker">✦ CAREER VERSE / NIGHT CITY</p>
+                        <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
                         <h1 id="home-title">Discover your<br><span class="entry-accent">career universe.</span></h1>
                         <p data-i18n="Explore your strengths, find careers that fit, and take your next step with confidence.">Explore your strengths, find careers that fit, and take your next step with confidence.</p>
                         <button class="primary-action" type="button" data-page-link="explorer" data-i18n="Explore careers">Explore careers <span aria-hidden="true">→</span></button>

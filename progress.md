@@ -1,4 +1,4 @@
-# CareerVerse Build Progress
+# FuturiSIM Build Progress
 
 ## Current Phase
 - [x] Planning, wireframes, and scope alignment (salary merged into Career Explorer with sorting)
@@ -9,6 +9,9 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added the Pixelify Sans FuturiSIM wordmark across the center of the header logo
+- [x] Restored the original FuturiSIM diamond silhouette, Saturn-like ring, and sparkles in the header logo and favicon
+- [x] Renamed the site to FuturiSIM, retained the Pixelify Sans wordmark, and updated the header logo and browser tab icon
 - [x] Replaced the authentication and signed-in language dropdowns with an English/Myanmar sliding switch
 - [x] Replaced the signed-in sidebar with the shared public top bar and added a light/dark preference across guest and signed-in screens
 - [x] Matched the guest homepage and auth screens to the supplied pixel-art design, added homepage signup/login links, and kept the existing Supabase Google OAuth and email flows

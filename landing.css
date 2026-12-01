@@ -65,7 +65,17 @@ body { background: var(--entry-bg); }
 .entry-nav > .entry-actions { flex-shrink: 0; row-gap: 5px; }
 .entry-nav [hidden] { display: none; }
 .entry-brand, .entry-links a, .entry-button, .entry-world { text-decoration: none; }
-.entry-brand { min-width: 0; gap: 10px; font-weight: 700; color: var(--entry-text); font-size: 1.17rem; white-space: nowrap; }
+.entry-brand { flex-shrink: 0; gap: 8px; font-weight: 700; white-space: nowrap; }
+.entry-logo { display: grid; place-items: center; }
+.entry-logo > * { grid-area: 1 / 1; }
+.entry-logo-wordmark {
+    position: relative;
+    color: #fff5ff;
+    font: 700 .875rem/1 "Pixelify Sans", Arial, sans-serif;
+    -webkit-text-stroke: 3px #32175b;
+    paint-order: stroke fill;
+    text-shadow: 0 2px #32175b;
+}
 .entry-brand small { display: block; color: var(--entry-muted); font-size: .68rem; letter-spacing: .03em; }
 .entry-accent { color: var(--entry-accent); }
 .entry-links :is(a, button) {
