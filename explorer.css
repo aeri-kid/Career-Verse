@@ -7,12 +7,12 @@
     color: var(--world-text);
 }
 
-[data-world="technology"] { --accent: #aba8ff; }
-[data-world="business"] { --accent: #ffd481; }
-[data-world="creative"] { --accent: #ffa6d5; }
-[data-world="health"] { --accent: #89ebc0; }
-[data-world="engineering"] { --accent: #ffb484; }
-[data-world="society"] { --accent: #89dcff; }
+[data-world="technology"] { --accent: #aba8ff; --light-accent: #57399d; }
+[data-world="business"] { --accent: #ffd481; --light-accent: #835500; }
+[data-world="creative"] { --accent: #ffa6d5; --light-accent: #9a376e; }
+[data-world="health"] { --accent: #89ebc0; --light-accent: #216a50; }
+[data-world="engineering"] { --accent: #ffb484; --light-accent: #963f14; }
+[data-world="society"] { --accent: #89dcff; --light-accent: #17638c; }
 
 html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray) {
     --world-text: var(--text-primary);
@@ -23,7 +23,7 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
     --world-button-text: #fff;
 }
 html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray, [data-world]) {
-    --accent: var(--primary-hover);
+    --accent: var(--light-accent, var(--primary-hover));
 }
 
 .world-heading, .world-banner { --world-text: #f4f2ff; }
@@ -207,6 +207,7 @@ html[data-theme="light"] .world-banner::after {
 .collectible-front { display: flex; flex-direction: column; background: var(--world-surface); overflow: hidden; }
 .collectible-art { position: relative; isolation: isolate; min-height: 145px; overflow: hidden; border-bottom: 1px solid var(--world-border); }
 .collectible-art img { filter: brightness(.68); }
+html[data-theme="light"] .collectible-art img { filter: none; }
 .collectible-art::after {
     content: "";
     position: absolute;

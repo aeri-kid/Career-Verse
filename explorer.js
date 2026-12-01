@@ -22,6 +22,12 @@ function worldArt(categoryId) {
     return categoryWorlds[categoryId]?.art || "technology";
 }
 
+function cityArtSource(world) {
+    return document.documentElement.dataset.theme === "light"
+        ? `art/day/${world}.svg`
+        : `art/${world}.png`;
+}
+
 function salaryAvailable(salary) {
     return Number.isFinite(salary?.entry) || Number.isFinite(salary?.senior);
 }
@@ -78,7 +84,7 @@ function renderCareers() {
         grid.innerHTML = careerCategories.map(({ id, name }) => {
             const count = careers.filter((career) => career.categoryId === id).length;
             return `<article class="world-tile" data-world="${worldArt(id)}">
-                <img class="world-tile-art" src="art/${worldArt(id)}.png" alt="" width="192" height="88">
+                <img class="world-tile-art" data-city-art="${worldArt(id)}" src="${cityArtSource(worldArt(id))}" alt="" width="192" height="88">
                 <div class="world-tile-body">
                     <h2>${escapeHTML(name)}</h2>
                     <p>${escapeHTML(t(categoryWorlds[id]?.description || "Discover the careers in this category."))}</p>
@@ -99,7 +105,7 @@ function renderCategory(category) {
         <span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(category.name)}</span>`;
     const banner = document.querySelector("#category-banner");
     banner.dataset.world = worldArt(category.id);
-    banner.innerHTML = `<img src="art/${worldArt(category.id)}.png" alt="" width="192" height="88">
+    banner.innerHTML = `<img data-city-art="${worldArt(category.id)}" src="${cityArtSource(worldArt(category.id))}" alt="" width="192" height="88">
         <div><h1 id="category-title" tabindex="-1">${escapeHTML(category.name)}</h1>
         <p>${escapeHTML(t(categoryWorlds[category.id]?.description || "Discover the careers in this category."))}</p></div>`;
     renderCategoryCareers();
@@ -139,7 +145,7 @@ function renderCareerCard(career, flipped) {
         <div class="collectible-turn">
             <div class="collectible-face collectible-front"${flipped ? ' inert aria-hidden="true"' : ""}>
                 <div class="collectible-art">
-                    <img src="art/${art}.png" alt="" width="192" height="88">
+                    <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88">
                     <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
                 </div>
                 <div class="collectible-front-copy"><span class="world-category">${category}</span><h2>${name}</h2>${salaryRange(career)}</div>
