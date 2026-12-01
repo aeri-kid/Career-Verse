@@ -225,6 +225,10 @@
                         <button class="submit" type="submit" data-i18n="Log in">Log in <span aria-hidden="true">→</span></button>
                     </form>
 
+                    <div class="confirmation-help">
+                        <button class="info-link" id="resend-confirmation" type="button" data-i18n="Resend verification email">Resend verification email</button>
+                        <p id="confirmation-status" role="status" hidden></p>
+                    </div>
                     <p class="signin"><span data-i18n="New to FuturiSIM?">New to FuturiSIM?</span> <a href="#signup" data-auth-switch="signup" data-i18n="Create an account">Create an account</a></p>
                 </div>
             </div>
@@ -388,10 +392,9 @@
                     <header class="world-banner" id="category-banner"></header>
                     <div class="explorer-controls" id="category-controls">
                         <label class="search-control"><span aria-hidden="true">⌕</span><input id="career-search" type="search" placeholder="Search careers" data-i18n-placeholder="Search careers" aria-label="Search careers" data-i18n-aria="Search careers"></label>
-                        <label class="region-control" data-i18n="Region">Region <select id="salary-region" aria-label="Salary region" data-i18n-aria="Salary region"></select></label>
                         <label class="sort-control" data-i18n="Sort by">Sort by <select id="salary-sort" aria-label="Sort careers" data-i18n-aria="Sort careers"><option value="name" data-i18n="Career name">Career name</option><option value="salary" data-i18n="Highest income">Highest income</option></select></label>
-                        <div class="mmk-rate" id="mmk-rate" aria-live="polite" hidden></div>
                     </div>
+                    <p class="salary-currency" data-i18n="Salaries in MMK">Salaries in MMK</p>
                     <label class="salary-filter"><input id="salary-filter" type="checkbox"> <span data-i18n="Only careers with salary data">Only careers with salary data</span></label>
                     <p class="career-count" id="career-count" role="status"></p>
                     <div class="career-grid" id="career-grid"></div>
@@ -402,7 +405,7 @@
             <section class="page-view comparison-world" id="comparison-page" aria-labelledby="comparison-title" hidden>
                 <header class="world-heading">
                     <h1 id="comparison-title" tabindex="-1" data-i18n="Career Comparison">Career Comparison</h1>
-                    <p data-i18n="Compare up to three careers across categories and countries.">Compare up to three careers across categories and countries.</p>
+                    <p data-i18n="Compare up to three careers using listed salaries in MMK.">Compare up to three careers using listed salaries in MMK.</p>
                 </header>
                 <form id="comparison-picker" class="comparison-picker">
                     <label for="comparison-career" data-i18n="Find a career">Find a career</label>

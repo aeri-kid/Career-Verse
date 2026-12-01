@@ -205,6 +205,16 @@ html[data-theme="light"] .entry-world { color: var(--entry-accent); }
 .entry-auth :is(input, select) { min-width: 0; border-color: var(--entry-border); border-radius: 6px; background: var(--entry-bg); color: var(--entry-text); font-size: 1rem; }
 .entry-auth input::placeholder { color: var(--entry-muted); }
 .entry-auth .toggle-password { color: var(--entry-muted); }
+.confirmation-help { margin-top: 12px; }
+.confirmation-help button {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.confirmation-help p { margin: 6px 0 0; color: var(--entry-muted); }
+
 .password-rules {
     --rule-unmet: #f2a2aa;
     --rule-met: #8adcaa;

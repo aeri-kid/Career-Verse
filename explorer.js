@@ -11,7 +11,6 @@ const categoryWorlds = {
 let careerCategories = [];
 let selectedCategoryId = null;
 let comparisonSelection = [];
-let comparisonRegions = new Map();
 
 function categoriesFromCareers(catalog) {
     const categories = new Map(catalog.filter(({ categoryId }) => categoryId)
@@ -27,17 +26,11 @@ function salaryAvailable(salary) {
     return Number.isFinite(salary?.entry) || Number.isFinite(salary?.senior);
 }
 
-function salaryRange(career, region) {
-    const salary = career.salary[region];
-    const rate = careerRegions.find((item) => item.name === region)?.mmkRate;
-    const mmk = new Intl.NumberFormat(currentLanguage === "my" ? "my-MM" : "en", {
-        style: "currency", currency: "MMK", maximumFractionDigits: 0
-    });
-    return `<div class="world-salaries">${[["Lowest income", salary?.entry], ["Highest income", salary?.senior]].map(([label, amount]) => {
-        const title = Number.isFinite(amount) && Number.isFinite(rate)
-            ? ` title="${escapeHTML(mmk.format(amount * rate))}"` : "";
-        return `<div><small>${escapeHTML(t(label))}</small><strong${title}>${formatSalary(amount, region)}</strong></div>`;
-    }).join("")}</div>`;
+function salaryRange(career) {
+    const { entry, senior } = career.salary || {};
+    return `<div class="world-salaries">${[["Lowest income", entry], ["Highest income", senior]].map(([label, amount]) =>
+        `<div><small>${escapeHTML(t(label))}</small><strong>${escapeHTML(formatSalary(amount))}</strong></div>`
+    ).join("")}</div>`;
 }
 
 function careerFacts(career) {
@@ -102,24 +95,15 @@ function renderCategory(category) {
 
 function renderCategoryCareers() {
     const query = document.querySelector("#career-search").value.trim().toLowerCase();
-    const region = getSelectedRegion();
     const sortBySalary = document.querySelector("#salary-sort").value === "salary";
     const requireSalary = document.querySelector("#salary-filter").checked;
-    const rate = careerRegions.find((item) => item.name === region)?.mmkRate;
-    const rateNote = document.querySelector("#mmk-rate");
-    rateNote.hidden = !Number.isFinite(rate);
-    rateNote.textContent = rateNote.hidden ? "" : t("1 %currency% = %rate% MMK", {
-        currency: careerRegions.find((item) => item.name === region).currency,
-        rate: new Intl.NumberFormat(currentLanguage === "my" ? "my-MM" : "en", { maximumFractionDigits: 4 }).format(rate)
-    });
-
     const matches = careers.filter((career) => career.categoryId === selectedCategoryId
         && [career.name, career.description, career.skills].join(" ").toLowerCase().includes(query)
-        && (!requireSalary || salaryAvailable(career.salary[region])));
+        && (!requireSalary || salaryAvailable(career.salary)));
     matches.sort((a, b) => {
         if (sortBySalary) {
-            const aSalary = a.salary[region]?.senior ?? -Infinity;
-            const bSalary = b.salary[region]?.senior ?? -Infinity;
+            const aSalary = a.salary?.senior ?? -Infinity;
+            const bSalary = b.salary?.senior ?? -Infinity;
             if (aSalary !== bSalary) return bSalary - aSalary;
         }
         return a.name.localeCompare(b.name);
@@ -127,13 +111,13 @@ function renderCategoryCareers() {
 
     const grid = document.querySelector("#career-grid");
     const flippedIds = new Set(Array.from(grid.querySelectorAll(".is-flipped"), (card) => card.dataset.career));
-    grid.innerHTML = matches.map((career) => renderCareerCard(career, region, flippedIds.has(career.id))).join("");
+    grid.innerHTML = matches.map((career) => renderCareerCard(career, flippedIds.has(career.id))).join("");
     document.querySelector("#career-count").textContent = t(matches.length === 1 ? "%count% career" : "%count% careers", { count: matches.length });
     document.querySelector("#career-empty").hidden = matches.length > 0;
     syncComparisonButtons();
 }
 
-function renderCareerCard(career, region, flipped) {
+function renderCareerCard(career, flipped) {
     const id = escapeHTML(career.id);
     const name = escapeHTML(career.name);
     const art = worldArt(career.categoryId);
@@ -146,7 +130,7 @@ function renderCareerCard(career, region, flipped) {
                     <img src="art/${art}.png" alt="" width="192" height="88">
                     <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
                 </div>
-                <div class="collectible-front-copy"><span class="world-category">${category}</span><h2>${name}</h2>${salaryRange(career, region)}</div>
+                <div class="collectible-front-copy"><span class="world-category">${category}</span><h2>${name}</h2>${salaryRange(career)}</div>
             </div>
             <div class="collectible-face collectible-back" id="details-${id}" tabindex="0" aria-label="${escapeHTML(t("Details for %career%", { career: career.name }))}"${flipped ? "" : ' inert aria-hidden="true"'}>
                 <h2>${name}</h2>
@@ -187,7 +171,6 @@ function flipCareerCard(button) {
 
 function restoreComparison(userId) {
     comparisonSelection = [];
-    comparisonRegions = new Map();
     if (!userId) return;
     try {
         const saved = JSON.parse(localStorage.getItem(`careerverse-comparison:${userId}`));
@@ -201,10 +184,8 @@ function toggleComparisonCareer(id) {
     if (!careers.some((career) => career.id === id)) return;
     if (comparisonSelection.includes(id)) {
         comparisonSelection = comparisonSelection.filter((selected) => selected !== id);
-        comparisonRegions.delete(id);
     } else if (comparisonSelection.length < 3) {
         comparisonSelection.push(id);
-        comparisonRegions.set(id, getSelectedRegion());
     } else {
         showToast(t("You can compare up to three careers. Remove one to add another."), true);
         return;
@@ -269,36 +250,26 @@ function renderComparison() {
 
 function renderComparisonSummary(selected) {
     const summary = document.querySelector("#comparison-summary");
-    const regions = selected.map(({ id }) => comparisonRegions.get(id) || getSelectedRegion());
-    const [region] = regions;
     summary.hidden = true;
     summary.textContent = "";
-    if (selected.length < 2 || !regions.every((name) => name === region)) return;
+    if (selected.length < 2) return;
 
-    const ranks = selected.map((career) => ({ career, highest: career.salary[region]?.senior }));
+    const ranks = selected.map((career) => ({ career, highest: career.salary?.senior }));
     if (ranks.some(({ highest }) => !Number.isFinite(highest))) return;
     ranks.sort((a, b) => b.highest - a.highest);
     if (ranks[0].highest === ranks[1].highest) return;
 
-    summary.textContent = t("%career% has the higher listed maximum income in %region%.", {
-        career: ranks[0].career.name, region: localizedRegionName(region)
+    summary.textContent = t("%career% has the highest listed maximum income in MMK.", {
+        career: ranks[0].career.name
     });
     summary.hidden = false;
 }
 
 function renderComparisonCard(career) {
-    const region = comparisonRegions.get(career.id) || getSelectedRegion();
-    const regions = careerRegions.length ? careerRegions : defaultRegions;
-    const options = regions.map(({ name, currency }) =>
-        `<option value="${escapeHTML(name)}"${name === region ? " selected" : ""}>${escapeHTML(localizedRegionName(name))} · ${escapeHTML(currency)}</option>`
-    ).join("");
     return `<article class="world-comparison-card" data-world="${worldArt(career.categoryId)}">
         <span class="world-category">${escapeHTML(career.category)}</span>
         <h2>${escapeHTML(career.name)}</h2>
-        <label class="comparison-country">${escapeHTML(t("Country"))}
-            <select data-comparison-region="${escapeHTML(career.id)}" aria-label="${escapeHTML(t("Country for %career%", { career: career.name }))}">${options}</select>
-        </label>
-        <div data-comparison-salary>${salaryRange(career, region)}</div>
+        ${salaryRange(career)}
         ${career.description ? `<p>${escapeHTML(career.description)}</p>` : ""}
         ${careerFacts(career)}
     </article>`;
@@ -321,7 +292,7 @@ function initExplorer() {
         }
     });
     document.querySelector("#career-search").addEventListener("input", renderCategoryCareers);
-    for (const selector of ["#salary-sort", "#salary-region", "#salary-filter"]) {
+    for (const selector of ["#salary-sort", "#salary-filter"]) {
         document.querySelector(selector).addEventListener("change", renderCategoryCareers);
     }
     document.querySelector("#career-grid").addEventListener("click", (event) => {
@@ -354,14 +325,5 @@ function initExplorer() {
     });
     document.querySelector("#comparison-career").addEventListener("change", (event) => {
         document.querySelector("#comparison-picker button").disabled = !event.target.value;
-    });
-    document.querySelector("#comparison-results").addEventListener("change", (event) => {
-        const select = event.target.closest("[data-comparison-region]");
-        if (!select) return;
-        const career = careers.find(({ id }) => id === select.dataset.comparisonRegion);
-        if (!career) return;
-        comparisonRegions.set(career.id, select.value);
-        select.closest(".world-comparison-card").querySelector("[data-comparison-salary]").innerHTML = salaryRange(career, select.value);
-        renderComparisonSummary(getComparisonCareers());
     });
 }
