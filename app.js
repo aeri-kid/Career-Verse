@@ -106,7 +106,7 @@ let currentLanguage = "en";
 
 const burmeseTranslations = {
     "Myanmar language": "မြန်မာဘာသာ",
-    "Preparing your CareerVerse": "CareerVerse ကို ပြင်ဆင်နေသည်",
+    "Preparing your FuturiSIM": "FuturiSIM ကို ပြင်ဆင်နေသည်",
     "Mapping your future": "သင့်အနာဂတ်ကို ပုံဖော်နေသည်",
     Welcome: "ကြိုဆိုပါတယ်",
     "Welcome, %name%": "%name%၊ ကြိုဆိုပါတယ်",
@@ -114,7 +114,7 @@ const burmeseTranslations = {
     "United States": "အမေရိကန်ပြည်ထောင်စု",
     Canada: "ကနေဒါ",
     Myanmar: "မြန်မာ",
-    "CareerVerse introduction": "CareerVerse မိတ်ဆက်",
+    "FuturiSIM introduction": "FuturiSIM မိတ်ဆက်",
     "Discover a future": "အနာဂတ်ကို ရှာဖွေလိုက်ပါ",
     "with purpose.": "ရည်ရွယ်ချက်ရှိရှိ။",
     "Explore careers that match your strengths and turn your curiosity into a clear path forward.": "သင့်အားသာချက်များနှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ရှာဖွေပြီး သိလိုစိတ်ကို ရှေ့ဆက်မည့် လမ်းကြောင်းအဖြစ် ပြောင်းလဲလိုက်ပါ။",
@@ -151,9 +151,9 @@ const burmeseTranslations = {
     "Use Job Explorer to browse careers, Compare to view them side by side, or your profile to update your MBTI.": "အလုပ်အကိုင်များကို ရှာဖွေနိုင်သည်၊ ယှဉ်တွဲနှိုင်းယှဉ်နိုင်သည်၊ သို့မဟုတ် ပရိုဖိုင်တွင် MBTI ကို ပြင်ဆင်နိုင်သည်။",
     "Log in": "ဝင်ရောက်ရန်",
     "Welcome back": "ပြန်လည်ကြိုဆိုပါတယ်",
-    "Log in to CareerVerse": "CareerVerse သို့ ဝင်ရောက်ပါ",
+    "Log in to FuturiSIM": "FuturiSIM သို့ ဝင်ရောက်ပါ",
     "Pick up where your career journey left off.": "သင့်အလုပ်အကိုင်ခရီးစဉ်ကို ဆက်လက်စတင်လိုက်ပါ။",
-    "New to CareerVerse?": "CareerVerse ကို စတင်အသုံးပြုမည်လား?",
+    "New to FuturiSIM?": "FuturiSIM ကို စတင်အသုံးပြုမည်လား?",
     "Create an account": "အကောင့်တစ်ခုဖွင့်ပါ",
     "Main navigation": "ပင်မလမ်းညွှန်",
     Home: "ပင်မစာမျက်နှာ",
@@ -162,7 +162,7 @@ const burmeseTranslations = {
     Comparison: "နှိုင်းယှဉ်ရန်",
     Profile: "ပရိုဖိုင်",
     "Log Out": "ထွက်ရန်",
-    "Your CareerVerse": "သင့် CareerVerse",
+    "Your FuturiSIM": "သင့် FuturiSIM",
     "Go to profile": "ပရိုဖိုင်သို့သွားရန်",
     "Explore your strengths, find careers that fit, and take your next step with confidence.": "သင့်အားသာချက်များကို ရှာဖွေ၊ ကိုက်ညီသည့်အလုပ်များကို တွေ့ရှိပြီး ယုံကြည်မှုရှိရှိ ရှေ့တစ်လှမ်းတက်ပါ။",
     "Explore careers": "အလုပ်အကိုင်များ ရှာဖွေရန်",
@@ -284,7 +284,7 @@ const burmeseTranslations = {
     "Logging in...": "ဝင်ရောက်နေသည်...",
     "Connecting to Google...": "Google နှင့် ချိတ်ဆက်နေသည်...",
     Updating: "ပြင်ဆင်နေသည်...",
-    "Your account and CareerVerse profile are ready.": "သင့်အကောင့်နှင့် CareerVerse ပရိုဖိုင် အဆင်သင့်ဖြစ်ပါပြီ။",
+    "Your account and FuturiSIM profile are ready.": "သင့်အကောင့်နှင့် FuturiSIM ပရိုဖိုင် အဆင်သင့်ဖြစ်ပါပြီ။",
     "Account created! Check %email% for a confirmation link.": "အကောင့်ဖွင့်ပြီးပါပြီ။ အတည်ပြုလင့်ခ်အတွက် %email% ကို စစ်ဆေးပါ။",
     "Unable to create your account. Please try again.": "အကောင့်ဖွင့်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
     "You're signed in. Welcome back!": "ဝင်ရောက်ပြီးပါပြီ။ ပြန်လည်ကြိုဆိုပါတယ်။",
@@ -390,8 +390,8 @@ function applyLanguage(language) {
         document.querySelector("#home-profile-avatar").textContent = initials;
     }
     document.title = workspace.hidden
-        ? `${t("Welcome")} | CareerVerse`
-        : `CareerVerse | ${t("Discover your future")}`;
+        ? `${t("Welcome")} | FuturiSIM`
+        : `FuturiSIM | ${t("Discover your future")}`;
     if (!activeUser) renderGuestPage();
     renderCareers();
     if (activeUser) loadTopMatches(activeUser);
@@ -672,7 +672,7 @@ function showWorkspace(user) {
     publicHome.hidden = true;
     authShell.hidden = true;
     workspace.hidden = false;
-    document.title = `CareerVerse | ${t("Discover your future")}`;
+    document.title = `FuturiSIM | ${t("Discover your future")}`;
     if (window.location.search || window.location.hash) {
         window.history.replaceState(null, "", window.location.pathname);
     }
@@ -832,7 +832,7 @@ function renderGuestPage(focusHeading = false) {
         link.href = `#${target}${destination ? "/" + destination : ""}`;
     });
     const heading = onHome ? document.querySelector("#public-home-title") : view.querySelector("h1");
-    document.title = `${heading.textContent} | CareerVerse`;
+    document.title = `${heading.textContent} | FuturiSIM`;
     if (focusHeading) {
         heading.focus({ preventScroll: true });
         window.scrollTo(0, 0);
@@ -875,7 +875,7 @@ signupForm.addEventListener("submit", async (event) => {
 
         if (data.session) {
             showWorkspace(data.user);
-            showToast(t("Your account and CareerVerse profile are ready."));
+            showToast(t("Your account and FuturiSIM profile are ready."));
         } else {
             showToast(t("Account created! Check %email% for a confirmation link.", { email: String(formData.get("email")).trim() }));
         }

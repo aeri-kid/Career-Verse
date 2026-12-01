@@ -1,4 +1,4 @@
-# CareerVerse — Product & Technical Specification (`spec.md`)
+# FuturiSIM — Product & Technical Specification (`spec.md`)
 
 **Version:** 1.1 (Hackathon MVP)  
 **Tagline:** *Discover. Explore. Plan.* — *Your future starts here. A future with purpose.*  
@@ -9,7 +9,7 @@
 ## 1. Purpose & Problem Statement
 Students often choose academic tracks and future careers with little practical insight into what a day on the job actually feels like, how their personality aligns with daily work, or what education and regional salary progression look like.
 
-**CareerVerse** helps students explore meaningful careers and imagine how their strengths can help communities thrive through:
+**FuturiSIM** helps students explore meaningful careers and imagine how their strengths can help communities thrive through:
 1. MBTI onboarding and a personalized Dashboard with top matches and compatibility.
 2. **Career Explorer** (which includes High School → University → Workspace pathways, lowest and highest listed income, region filtering, and **sorting by career salary**).
 3. An interactive **Day-in-the-Life Simulator** with branching choices.
@@ -21,7 +21,7 @@ Students often choose academic tracks and future careers with little practical i
 
 ### Shared Shell (Authenticated / Main App Views)
 * **Left Sidebar:**
-  * Brand mark / Logo + `CareerVerse` title
+  * Brand mark / Logo + `FuturiSIM` title
   * Primary links: `Home`, `Career Explorer`, `Day-in-the-Life`, `Comparison` *(no standalone Salary Explorer page; salary ranges, region filter, and salary sorting live inside Career Explorer)*
   * Utility links: `Settings & MBTI`, `Log Out`, `Help`
   * Optional visual/mascot or picture block

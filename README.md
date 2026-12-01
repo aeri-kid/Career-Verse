@@ -1,10 +1,10 @@
-# CareerVerse — *Discover. Explore. Plan.*
+# FuturiSIM — *Discover. Explore. Plan.*
 
 > **Your future starts here.**  
 > **A future with purpose.**  
 > Explore meaningful careers and imagine how your strengths can help communities thrive.
 
-**CareerVerse** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary ranges with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
+**FuturiSIM** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and regional salary ranges with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
 
 ---
 
@@ -105,11 +105,11 @@ Enable the Email and Google providers in Supabase Auth. To enable Google signup:
 2. In Supabase, open **Authentication → Providers → Google**, enable the provider, and enter the Google client ID and client secret.
 3. In **Authentication → URL Configuration**, set the Site URL and add the app's local and deployed URLs to the redirect URL allow list. The app redirects back to the current page after Google authorization.
 
-The public homepage has **Sign up** and **Log in** links. Both screens offer **Continue with Google** through Supabase OAuth alongside email and password. The homepage and auth screens use the supplied city artwork and Pixelify Sans from Google Fonts. A successful authorization returns to CareerVerse; provider errors are shown in the app. If email confirmation is enabled, email/password signups are told to check their email after signup.
+The public homepage has **Sign up** and **Log in** links. Both screens offer **Continue with Google** through Supabase OAuth alongside email and password. The homepage and auth screens use the supplied city artwork and Pixelify Sans from Google Fonts. A successful authorization returns to FuturiSIM; provider errors are shown in the app. If email confirmation is enabled, email/password signups are told to check their email after signup.
 
 ## Career Explorer Data
 
-After Supabase restores the signed-in session, CareerVerse reads `careers`, `categories`, `career_salaries`, and `countries` for Career Explorer. The Home page maps the user's MBTI code from Supabase Auth metadata to `mbti_types`, then reads the top three ranked records from `mbti_career_matches`.
+After Supabase restores the signed-in session, FuturiSIM reads `careers`, `categories`, `career_salaries`, and `countries` for Career Explorer. The Home page maps the user's MBTI code from Supabase Auth metadata to `mbti_types`, then reads the top three ranked records from `mbti_career_matches`.
 
 The Home page lets Google-authenticated users choose and save an MBTI type to their Supabase Auth metadata. Configure read-only Row Level Security (`SELECT`) policies for the authenticated role on `careers`, `categories`, `career_salaries`, `countries`, `mbti_types`, and `mbti_career_matches`. The app does not use a service-role key or read the legacy `users.password_hash` column. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
 
