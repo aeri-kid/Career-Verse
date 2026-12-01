@@ -88,6 +88,15 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
+    "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
+    "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",
+    "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။",
+    "Choose a category, then search or sort its careers. Flip a career card to read its responsibilities and education pathway. All career salaries below the category cards lists the lowest and highest U.S. incomes in USD. A missing amount is marked Not listed.": "ကဏ္ဍတစ်ခုကို ရွေးပြီး အလုပ်အကိုင်များကို ရှာဖွေပါ သို့မဟုတ် စီပါ။ တာဝန်များနှင့် ပညာရေးလမ်းကြောင်းကို ဖတ်ရန် အလုပ်အကိုင်ကတ်ကို လှန်ပါ။ ကဏ္ဍကတ်များအောက်ရှိ လစာစာရင်းတွင် အမေရိကန်၏ အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးဝင်ငွေများကို USD ဖြင့် ပြသပါသည်။ ဒေတာမရှိသော ပမာဏကို မဖော်ပြထားပါဟု ပြသပါသည်။",
+    "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
+    "Open LifeShift Workplace from Mini-game. Choose Hospital or Studio and follow the on-screen quest. Use the × at the top of the popup to return to FuturiSIM.": "ဂိမ်းတိုမှ LifeShift Workplace ကို ဖွင့်ပါ။ ဆေးရုံ သို့မဟုတ် စတူဒီယိုကို ရွေးပြီး ပြထားသော တာဝန်ကို လုပ်ဆောင်ပါ။ FuturiSIM သို့ ပြန်ရန် ပေါ်လာသော ဝင်းဒိုးထိပ်ရှိ × ကို နှိပ်ပါ။",
+    "Language and theme": "ဘာသာစကားနှင့် အရောင်စနစ်",
+    "Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.": "အင်တာဖေ့စ်ဘာသာစကား ပြောင်းရန် ထိပ်ဘားရှိ ENGLISH / မြန်မာ ခလုတ်ကို အသုံးပြုပါ။ အလင်းနှင့် အမှောင်မုဒ် ပြောင်းရန် နေ သို့မဟုတ် လ ပုံကို နှိပ်ပါ။",
     "Discover your": "သင့်ရဲ့",
     "career universe.": "အလုပ်အကိုင်ကမ္ဘာကို ရှာဖွေပါ။",
     "Explore six career worlds, uncover what professionals do, and discover paths worth trying.": "အလုပ်အကိုင်ကဏ္ဍ ခြောက်ခုကို လေ့လာပြီး ပညာရှင်တွေရဲ့ အလုပ်တာဝန်တွေနဲ့ စမ်းသပ်သင့်တဲ့ လမ်းကြောင်းတွေကို ရှာဖွေပါ။",
@@ -192,7 +201,6 @@ const burmeseTranslations = {
     "Compare": "နှိုင်းယှဉ်ရန်",
     "Switch to light mode": "အလင်းမုဒ်သို့ ပြောင်းရန်",
     "Switch to dark mode": "အမှောင်မုဒ်သို့ ပြောင်းရန်",
-    "Use Job Explorer to browse careers, Compare to view them side by side, or your profile to update your MBTI.": "အလုပ်အကိုင်များကို ရှာဖွေနိုင်သည်၊ ယှဉ်တွဲနှိုင်းယှဉ်နိုင်သည်၊ သို့မဟုတ် ပရိုဖိုင်တွင် MBTI ကို ပြင်ဆင်နိုင်သည်။",
     "Log in": "ဝင်ရောက်ရန်",
     "Welcome back": "ပြန်လည်ကြိုဆိုပါတယ်",
     "Log in to FuturiSIM": "FuturiSIM သို့ ဝင်ရောက်ပါ",
@@ -254,7 +262,8 @@ const burmeseTranslations = {
     "FIND YOUR FIT": "သင်နှင့်ကိုက်ညီတာကို ရှာပါ",
     "Explore career paths, compare salary levels, and picture your next steps.": "အလုပ်အကိုင်လမ်းကြောင်းများနှင့် လစာများကို နှိုင်းယှဉ်ပြီး နောက်တစ်ဆင့်ကို စီစဉ်ပါ။",
     "Search careers": "အလုပ်အကိုင် ရှာရန်",
-    "Salaries in MMK": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော လစာများ",
+    "All career salaries": "အလုပ်အကိုင်အားလုံး၏ လစာများ",
+    "U.S. salaries in USD": "အမေရိကန်ဒေါ်လာဖြင့် ဖော်ပြထားသော အမေရိကန် လစာများ",
     "Sort by": "စီရန်",
     "Sort careers": "အလုပ်အကိုင်များ စီရန်",
     "Best match": "အကိုက်ညီဆုံး",
@@ -282,7 +291,7 @@ const burmeseTranslations = {
     "Comparison tray": "နှိုင်းယှဉ်ရန် စာရင်း",
     "%count% of 3 selected": "၃ ခုအနက် %count% ခု ရွေးထားသည်",
     "Remove %career%": "%career% ကို ဖယ်ရှားရန်",
-    "Compare up to three careers using listed salaries in MMK.": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော လစာများကို အသုံးပြုပြီး အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
+    "Compare up to three careers using listed U.S. salaries in USD.": "အမေရိကန်ဒေါ်လာဖြင့် ဖော်ပြထားသော လစာများကို အသုံးပြုပြီး အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
     "Find a career": "အလုပ်အကိုင် ရှာရန်",
     "Choose a career": "အလုပ်အကိုင် ရွေးရန်",
     Country: "နိုင်ငံ",
@@ -319,7 +328,7 @@ const burmeseTranslations = {
     "Add to comparison →": "နှိုင်းယှဉ်မှုထဲ ထည့်ရန် →",
     Pathway: "လမ်းကြောင်း",
     "A helpful way to choose": "ရွေးချယ်ရာတွင် အထောက်အကူပြုမည့် အချက်",
-    "%career% has the highest listed maximum income in MMK.": "မြန်မာကျပ်ဖြင့် ဖော်ပြထားသော အမြင့်ဆုံးဝင်ငွေမှာ %career% ဖြစ်သည်။",
+    "%career% has the highest listed maximum income in USD.": "အမေရိကန်ဒေါ်လာဖြင့် ဖော်ပြထားသော အမြင့်ဆုံးဝင်ငွေမှာ %career% ဖြစ်သည်။",
     "Think about the day-to-day work and skills you enjoy, too—salary is only one part of a good fit.": "နေ့စဉ်လုပ်ငန်းတာဝန်များနှင့် သင်နှစ်သက်သော ကျွမ်းကျင်မှုများကိုလည်း စဉ်းစားပါ—လစာသည် ကိုက်ညီမှု၏ အစိတ်အပိုင်းတစ်ခုသာ ဖြစ်သည်။",
     "Creating account...": "အကောင့်ဖွင့်နေသည်...",
     "Logging in...": "ဝင်ရောက်နေသည်...",
@@ -520,15 +529,18 @@ function slugify(value) {
 function normalizeCareer(row) {
     const category = getRelation(row.categories);
     const salaryRows = Array.isArray(row.career_salaries) ? row.career_salaries : [];
-    const mmkRow = salaryRows.find((salaryRow) => getRelation(salaryRow.countries).currency_code === "MMK");
+    const usdRow = salaryRows.find((salaryRow) => {
+        const country = getRelation(salaryRow.countries);
+        return country.country_name === "United States" && country.currency_code === "USD";
+    });
     const asAmount = (value) => {
         if (value === null || value === undefined || value === "") return null;
         const amount = Number(value);
         return Number.isFinite(amount) ? amount : null;
     };
-    const salary = mmkRow ? {
-        entry: asAmount(mmkRow.low_range_mmk ?? mmkRow.low_range_salary),
-        senior: asAmount(mmkRow.high_range_mmk ?? mmkRow.high_range_salary)
+    const salary = usdRow ? {
+        entry: asAmount(usdRow.low_range_salary),
+        senior: asAmount(usdRow.high_range_salary)
     } : null;
 
     const slug = slugify(row.career_name);
@@ -548,7 +560,7 @@ function normalizeCareer(row) {
     };
 }
 
-const CAREER_SELECT = "id,category_id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,low_range_mmk,high_range_mmk,countries(currency_code))";
+const CAREER_SELECT = "id,category_id,career_name,education_path,categories(id,name),career_salaries(low_range_salary,high_range_salary,countries(country_name,currency_code))";
 
 async function loadCareerData(userId) {
     if (!supabaseClient) {
@@ -1300,6 +1312,7 @@ document.querySelectorAll("[data-page-link]").forEach((link) => {
         if (onboardingUserId) return;
         showPage(link.dataset.pageLink);
         if (link.dataset.pageLink === "explorer") selectCategory(null);
+        if (link.dataset.pageLink === "help") document.querySelector("#help-title").focus({ preventScroll: true });
         if (entryHeader.contains(link)) window.scrollTo(0, 0);
     });
 });
@@ -1308,7 +1321,7 @@ function formatSalary(amount) {
     if (!Number.isFinite(amount)) return t("Not listed");
     return new Intl.NumberFormat(currentLanguage === "my" ? "my-MM" : "en", {
         style: "currency",
-        currency: "MMK",
+        currency: "USD",
         currencyDisplay: "code",
         maximumFractionDigits: 0
     }).format(amount);
@@ -1348,10 +1361,6 @@ gameDialog.addEventListener("close", () => {
 });
 gameDialog.addEventListener("click", (event) => {
     if (event.target === gameDialog) gameDialog.close();
-});
-
-document.querySelector("#help-button").addEventListener("click", () => {
-    showToast(t("Use Job Explorer to browse careers, Compare to view them side by side, or your profile to update your MBTI."));
 });
 
 document.querySelector("#logout-button").addEventListener("click", async () => {

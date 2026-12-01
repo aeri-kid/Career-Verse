@@ -521,6 +521,98 @@ input:focus, select:focus {
 .page-view h1 { font-size: clamp(32px, 4vw, 46px); }
 .page-view .eyebrow { margin-bottom: 10px; }
 
+.help-page {
+    --help-cover: #eee2ff;
+    --help-spine: #d7c2f1;
+    --help-page: #fcf9ff;
+    --help-violet: #583197;
+    --help-violet-bg: #ece0ff;
+    --help-green: #216047;
+    --help-green-bg: #d9f2e5;
+    --help-gold: #804817;
+    --help-gold-bg: #fce9ce;
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .help-page {
+    --help-cover: #241940;
+    --help-spine: #503878;
+    --help-page: #191429;
+    --help-violet: #d9bfff;
+    --help-violet-bg: #3c275d;
+    --help-green: #9ae9c2;
+    --help-green-bg: #163a34;
+    --help-gold: #ffcf89;
+    --help-gold-bg: #463017;
+}
+
+.help-cover {
+    padding: clamp(18px, 4vw, 38px);
+    border: 2px solid var(--help-spine);
+    border-radius: 12px 12px 0 0;
+    background: var(--help-cover);
+}
+
+.help-cover h1 {
+    margin: 0;
+    color: var(--help-violet);
+    font-family: var(--entry-font);
+    letter-spacing: 0;
+}
+
+.help-manual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+    border-radius: 0 0 12px 12px;
+    background: var(--help-spine);
+    overflow: hidden;
+    box-shadow: 0 5px 0 var(--help-spine);
+}
+
+.help-manual section {
+    --help-icon-ink: var(--help-violet);
+    --help-icon-bg: var(--help-violet-bg);
+    padding: clamp(14px, 3vw, 26px);
+    background: var(--help-page);
+}
+
+.help-manual section:nth-child(3n + 2) {
+    --help-icon-ink: var(--help-green);
+    --help-icon-bg: var(--help-green-bg);
+}
+
+.help-manual section:nth-child(3n + 3) {
+    --help-icon-ink: var(--help-gold);
+    --help-icon-bg: var(--help-gold-bg);
+}
+
+.help-manual h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    font: 700 1.4rem/1.3 var(--entry-font);
+}
+
+.help-icon {
+    box-sizing: content-box;
+    flex: 0 0 auto;
+    padding: 6px;
+    background: var(--help-icon-bg);
+    color: var(--help-icon-ink);
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+        4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+}
+
+.help-manual p { max-width: 72ch; margin: 0; color: var(--text-secondary); line-height: 1.6; }
+
+@media (max-width: 620px) {
+    .help-manual { grid-template-columns: minmax(0, 1fr); }
+}
+
 .welcome-banner {
     min-height: 300px;
     display: grid;

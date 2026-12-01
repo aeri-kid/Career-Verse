@@ -60,6 +60,18 @@ function renderCareers() {
     document.querySelector("#category-detail").hidden = !category;
     const grid = document.querySelector("#category-grid");
     grid.hidden = Boolean(category);
+    const salaryList = document.querySelector("#all-salaries");
+    salaryList.hidden = Boolean(category) || careerDataState === "loading" || !careers.length;
+    if (!salaryList.hidden) {
+        const sortedCareers = [...careers].sort((a, b) => a.name.localeCompare(b.name, currentLanguage));
+        document.querySelector("#all-salary-rows").innerHTML = sortedCareers.map(({ name, salary }) =>
+            `<tr>
+                <th scope="row">${escapeHTML(name)}</th>
+                <td>${escapeHTML(formatSalary(salary?.entry))}</td>
+                <td>${escapeHTML(formatSalary(salary?.senior))}</td>
+            </tr>`
+        ).join("");
+    }
     if (category) {
         renderCategory(category);
     } else {
@@ -259,7 +271,7 @@ function renderComparisonSummary(selected) {
     ranks.sort((a, b) => b.highest - a.highest);
     if (ranks[0].highest === ranks[1].highest) return;
 
-    summary.textContent = t("%career% has the highest listed maximum income in MMK.", {
+    summary.textContent = t("%career% has the highest listed maximum income in USD.", {
         career: ranks[0].career.name
     });
     summary.hidden = false;

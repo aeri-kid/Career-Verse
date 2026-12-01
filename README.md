@@ -4,7 +4,7 @@
 > **A future with purpose.**  
 > Explore meaningful careers and imagine how your strengths can help communities thrive.
 
-**FuturiSIM** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and Myanmar salary ranges in MMK with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
+**FuturiSIM** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and U.S. salary ranges in USD with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
 
 ---
 
@@ -19,7 +19,7 @@ Students often choose academic tracks and future careers with little practical i
 1. **MBTI Onboarding & Profile Dashboard:** Create an account and complete the six-question profile setup (including an MBTI selector and test link) to enter the app and view the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
 2. **Career Explorer:** Explore six illustrated categories from Supabase. Search and filter careers, flip their cards for education pathways and role details, and view the lowest and highest listed incomes by region.
 3. **Day-in-the-Life Simulator:** Pick a career from the job dropdown and step through an interactive workday scenario (5–7 scenes, 2–3 choices per scene).
-4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Salary ranges use listed Myanmar salaries in MMK.
+4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Salary ranges use listed U.S. salaries in USD.
 
 ---
 

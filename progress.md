@@ -9,6 +9,9 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Styled the Help manual as a pixel-game playbook with icons that adapt to light and dark mode
+- [x] Switched salary views to Supabase U.S. salary ranges in USD and added a bilingual user manual in Help
+- [x] Listed every career’s lowest and highest MMK income together in Career Explorer
 - [x] Reused Job Explorer artwork on the public homepage and added a pulsing FuturiSIM logo with animated pixel lettering to the loading screen
 - [x] Simplified Career Explorer and Comparison to Myanmar salaries in MMK
 - [x] Added verification email resend and delivery error feedback to email signup and login
