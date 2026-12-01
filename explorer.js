@@ -237,7 +237,7 @@ function getComparisonCareers() {
 function renderComparisonTray(selected) {
     const tray = document.querySelector("#comparison-tray");
     const active = !document.querySelector("#explorer-page").hidden || !document.querySelector("#comparison-page").hidden;
-    tray.hidden = !active && selected.length === 0;
+    tray.hidden = !document.querySelector("#onboarding-page").hidden || (!active && selected.length === 0);
     tray.innerHTML = `<div class="tray-heading"><strong>${escapeHTML(t("Comparison tray"))}</strong> <span role="status">${escapeHTML(t("%count% of 3 selected", { count: selected.length }))}</span></div>
         <ul class="tray-items">${selected.map(({ id, name }) => `<li>${escapeHTML(name)} <button class="tray-remove" type="button" data-remove-career="${escapeHTML(id)}" aria-label="${escapeHTML(t("Remove %career%", { career: name }))}">×</button></li>`).join("")}</ul>
         <button type="button" class="world-button" data-view-comparison${selected.length < 2 ? " disabled" : ""}>${escapeHTML(t("Compare careers"))}</button>`;

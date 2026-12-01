@@ -9,6 +9,9 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Replaced the Day-in-the-Life game with the supplied LifeShift Workplace 16-bit pixel RPG
+- [x] Added a live signup password checklist for eight characters, a capital letter, and a number
+- [x] Added the public language switch, restored the wordmark beside the logo, and built six-question onboarding with a read-only profile and a separate editor. Profile data is saved to the Supabase Auth user record
 - [x] Added the Pixelify Sans FuturiSIM wordmark across the center of the header logo
 - [x] Restored the original FuturiSIM diamond silhouette, Saturn-like ring, and sparkles in the header logo and favicon
 - [x] Renamed the site to FuturiSIM, retained the Pixelify Sans wordmark, and updated the header logo and browser tab icon
