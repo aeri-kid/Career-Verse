@@ -72,6 +72,16 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
     image-rendering: pixelated;
 }
 .world-banner img { z-index: -2; }
+html[data-theme="light"] .world-banner {
+    --world-text: var(--text-primary);
+    background: #fff5fb;
+}
+html[data-theme="light"] .world-banner img { object-position: center 16%; }
+html[data-theme="light"] .world-banner p { color: var(--text-primary); }
+html[data-theme="light"] .world-banner::after {
+    background: linear-gradient(90deg, #fff6faf0, #fff6fac9 42%, transparent 74%);
+}
+
 .world-banner::after {
     content: "";
     position: absolute;

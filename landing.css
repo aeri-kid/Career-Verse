@@ -140,6 +140,44 @@ body { background: var(--entry-bg); }
 .city-traffic i:nth-child(2) { top: 85%; background: linear-gradient(90deg, transparent, #f487ce); box-shadow: 0 0 10px #f487ce; animation-duration: 13s; animation-delay: -5s; }
 .city-traffic i:nth-child(3) { top: 68%; width: 9%; animation-duration: 17s; animation-delay: -9s; }
 .city-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a0e21f2, #0a0e21aa 45%, #0a0e2120 80%), linear-gradient(0deg, #0a0e2180, transparent 55%); }
+.daylight-palette { position: absolute; pointer-events: none; }
+.city-day-label { display: none; }
+
+html[data-theme="light"] .city-day-label { display: inline; }
+html[data-theme="light"] .city-night-label { display: none; }
+html[data-theme="light"] .city-layer { background-image: url("art/landing/cyber-city-day.svg"); }
+html[data-theme="light"] .city-rain { opacity: .14; }
+html[data-theme="light"] .city-shade {
+    background: linear-gradient(90deg, #fff7f9f0, #fff5faad 46%, transparent 80%),
+        linear-gradient(0deg, #ffe7f491, transparent 55%);
+}
+html[data-theme="light"] .entry-auth-art .city-shade {
+    background: linear-gradient(115deg, #fff7f9ec, #fff5fa5c 80%);
+}
+
+html[data-theme="light"] :is(.entry-hero, .entry-auth-art) {
+    --entry-bg: #fff3f7;
+    --entry-raised: #fff9fc;
+    --entry-hover: #f8e5f3;
+    --entry-border: #d9b6d0;
+    --entry-text: #331f41;
+    --entry-muted: #604d68;
+    --entry-accent: #714190;
+}
+
+html[data-theme="light"] .entry-copy > p { color: var(--entry-muted); }
+html[data-theme="light"] :is(.entry-kicker, .entry-copy .entry-kicker) { color: #85476c; }
+html[data-theme="light"] .entry-motion { background: #fff6fbee; }
+html[data-theme="light"] :is(.entry-profile, .signed-in-hero .home-profile-panel) {
+    background: #fff8fbed;
+    border-color: var(--entry-border);
+    box-shadow: 0 0 24px #b85d9b28, 5px 5px 0 #a2609335;
+}
+
+html[data-theme="light"] :is(.entry-world, .world-tile, .world-banner, .collectible-art) img {
+    filter: url(#daylight-city);
+}
+
 @keyframes entry-city-drift { from { transform: scale(1.02) translateX(-1%); } to { transform: scale(1.08) translateX(2%); } }
 @keyframes entry-city-rain { to { transform: translate(-70px, 95px); } }
 @keyframes entry-city-traffic { to { left: 110%; } }
@@ -177,7 +215,7 @@ body { background: var(--entry-bg); }
 .entry-world-grid li:nth-child(4) .entry-world { color: #89ebc0; }
 .entry-world-grid li:nth-child(5) .entry-world { color: #ffb484; }
 .entry-world-grid li:nth-child(6) .entry-world { color: #89dcff; }
-html[data-theme="light"] .entry-world { color: var(--entry-accent); }
+html[data-theme="light"] .entry-world-grid .entry-world { color: var(--entry-accent); }
 .entry-world img { width: 100%; height: auto; aspect-ratio: 24 / 11; object-fit: cover; image-rendering: pixelated; }
 .entry-world div { padding: 12px 15px; }
 .entry-world h3 { margin: 0 0 5px; color: inherit; font-size: 1.2rem; }
