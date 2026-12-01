@@ -178,7 +178,7 @@ body { background: var(--entry-bg); }
 .entry-world-grid li:nth-child(5) .entry-world { color: #ffb484; }
 .entry-world-grid li:nth-child(6) .entry-world { color: #89dcff; }
 html[data-theme="light"] .entry-world { color: var(--entry-accent); }
-.entry-world img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; image-rendering: pixelated; }
+.entry-world img { width: 100%; height: auto; aspect-ratio: 24 / 11; object-fit: cover; image-rendering: pixelated; }
 .entry-world div { padding: 12px 15px; }
 .entry-world h3 { margin: 0 0 5px; color: inherit; font-size: 1.2rem; }
 .entry-world p { margin: 0; color: var(--entry-muted); font-size: 1rem; }

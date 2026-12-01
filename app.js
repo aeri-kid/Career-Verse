@@ -147,7 +147,6 @@ const burmeseTranslations = {
     "Your account is ready. Complete your profile to continue.": "သင့်အကောင့် အဆင်သင့်ဖြစ်ပါပြီ။ ဆက်သွားရန် ပရိုဖိုင် ဖြည့်ပါ။",
     "Myanmar language": "မြန်မာဘာသာ",
     "Preparing your FuturiSIM": "FuturiSIM ကို ပြင်ဆင်နေသည်",
-    "Mapping your future": "သင့်အနာဂတ်ကို ပုံဖော်နေသည်",
     Welcome: "ကြိုဆိုပါတယ်",
     "Welcome, %name%": "%name%၊ ကြိုဆိုပါတယ်",
     "Discover your future": "သင့်အနာဂတ်ကို ရှာဖွေပါ",
@@ -1388,17 +1387,9 @@ if (authError) {
 }
 renderGuestPage();
 
-const loadingStartedAt = performance.now();
 const minimumLoadingDuration = 2400;
 
-function updateLoadingPercent(now) {
-    const progress = Math.max(0, Math.min((now - loadingStartedAt) / minimumLoadingDuration, 0.9));
-    document.querySelector("#loading-percent").textContent = `${Math.round(progress * 100)}%`;
-    if (progress < 0.9) requestAnimationFrame(updateLoadingPercent);
-}
-
 function finishLoading() {
-    document.querySelector("#loading-percent").textContent = "100%";
     loadingScreen.classList.add("is-finishing");
     window.setTimeout(() => {
         loadingScreen.hidden = true;
@@ -1406,7 +1397,6 @@ function finishLoading() {
 }
 
 loadingScreen.hidden = false;
-requestAnimationFrame(updateLoadingPercent);
 
 if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((event, session) => {

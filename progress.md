@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Reused Job Explorer artwork on the public homepage and added a pulsing FuturiSIM logo with animated pixel lettering to the loading screen
 - [x] Simplified Career Explorer and Comparison to Myanmar salaries in MMK
 - [x] Added verification email resend and delivery error feedback to email signup and login
 - [x] Replaced the Day-in-the-Life game with the supplied LifeShift Workplace 16-bit pixel RPG
