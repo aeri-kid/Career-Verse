@@ -16,7 +16,7 @@ Students often choose academic tracks and future careers with little practical i
 
 ## Core Features
 
-1. **MBTI Onboarding & Profile Dashboard:** Sign up or log in with an MBTI type (with a 16-types reference/test link for students who haven't taken an MBTI test yet) to enter the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
+1. **MBTI Onboarding & Profile Dashboard:** Create an account and complete the six-question profile setup (including an MBTI selector and test link) to enter the app and view the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
 2. **Career Explorer:** Explore six illustrated categories from Supabase. Search and filter careers, flip their cards for education pathways and role details, and view the lowest and highest listed incomes by region.
 3. **Day-in-the-Life Simulator:** Pick a career from the job dropdown and step through an interactive workday scenario (5–7 scenes, 2–3 choices per scene).
 4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Choose a country for each career.
@@ -39,7 +39,7 @@ Designed to stay within a **$0–$20 total hackathon budget**:
 careerverse/
 ├── app/
 │   ├── (auth)/
-│   │   └── login/page.tsx          # Sign In / Log In + MBTI selection
+│   │   └── login/page.tsx          # Sign In / Log In
 │   ├── (dashboard)/
 │   │   ├── layout.tsx              # Shared sidebar + top bar (EN, Dark Mode, Profile)
 │   │   ├── page.tsx                # Dashboard (Profile, Top Matches, Compatibility, Simulator CTA)
@@ -97,7 +97,7 @@ Open `http://localhost:3000` in your browser.
 
 ## Supabase Signup Setup
 
-The signup form uses the Supabase project URL and public anon key configured in `app.js`. Supabase Auth stores the submitted name and MBTI as user metadata, so this flow does not need a custom database schema. Never put the service-role key in frontend code.
+The signup form uses the Supabase project URL and public anon key configured in `app.js`. Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education, country of residence, and an optional dream destination. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so no custom schema is needed. The Profile page opens in read-only view and offers an Edit profile button. Never put the service-role key in frontend code.
 
 Enable the Email and Google providers in Supabase Auth. To enable Google signup:
 
@@ -111,7 +111,7 @@ The public homepage has **Sign up** and **Log in** links. Both screens offer **C
 
 After Supabase restores the signed-in session, FuturiSIM reads `careers`, `categories`, `career_salaries`, and `countries` for Career Explorer. The Home page maps the user's MBTI code from Supabase Auth metadata to `mbti_types`, then reads the top three ranked records from `mbti_career_matches`.
 
-The Home page lets Google-authenticated users choose and save an MBTI type to their Supabase Auth metadata. Configure read-only Row Level Security (`SELECT`) policies for the authenticated role on `careers`, `categories`, `career_salaries`, `countries`, `mbti_types`, and `mbti_career_matches`. The app does not use a service-role key or read the legacy `users.password_hash` column. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
+Configure read-only Row Level Security (`SELECT`) policies for the authenticated role on `careers`, `categories`, `career_salaries`, `countries`, `mbti_types`, and `mbti_career_matches`. The app does not use a service-role key or read the legacy `users.password_hash` column. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
 
 The Explorer uses existing Supabase category IDs to associate careers with their category artwork. Card descriptions, responsibilities, skills, and work environments are editorial content in `career-details.js`. The comparison tray saves up to three career selections in the current browser for each signed-in account.
 
