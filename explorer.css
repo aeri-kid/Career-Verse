@@ -141,6 +141,32 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
 .explorer-world .search-control { align-self: end; }
 .explorer-world .search-control input { min-width: 0; }
 .explorer-world .sort-control { min-width: 0; }
+.all-salaries {
+    margin-top: 28px;
+    color: var(--text-primary);
+}
+
+.all-salaries h2 { margin: 0 0 6px; }
+.all-salaries table {
+    width: 100%;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+}
+
+.all-salaries :is(th, td) {
+    padding: 10px clamp(6px, 2vw, 16px);
+    text-align: start;
+    font-size: clamp(.8125rem, 2.5vw, 1rem);
+    overflow-wrap: anywhere;
+}
+
+.all-salaries thead { background: var(--surface); }
+.all-salaries tbody :is(th, td) { border-top: 1px solid var(--border); }
+.all-salaries tbody td { font-variant-numeric: tabular-nums; }
+
 .salary-currency { margin: 0 0 10px; color: var(--text-secondary); font-size: .875rem; }
 .salary-filter { display: inline-flex; gap: 8px; align-items: center; color: var(--text-primary); font-size: .875rem; }
 .salary-filter input { width: 18px; height: 18px; accent-color: var(--primary); }
