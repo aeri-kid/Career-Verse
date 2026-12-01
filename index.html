@@ -56,10 +56,10 @@
                 <button type="button" id="help-button" data-i18n="Help" data-member-only hidden>Help</button>
             </nav>
             <div class="entry-actions">
-                <select class="language-select" data-language-selector aria-label="Language" data-i18n-aria="Language" data-member-only hidden>
-                    <option value="en">EN</option>
-                    <option value="my">မြန်မာ</option>
-                </select>
+                <button class="language-switch" type="button" role="switch" aria-checked="false" aria-label="Myanmar language" data-i18n-aria="Myanmar language" data-language-switch data-member-only hidden>
+                    <span lang="en" aria-hidden="true">ENGLISH</span>
+                    <span lang="my" aria-hidden="true">မြန်မာ</span>
+                </button>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
                     <span class="theme-toggle-icon" aria-hidden="true">☀</span>
                 </button>
@@ -129,13 +129,10 @@
             <button type="button" class="entry-motion" data-entry-motion aria-pressed="false">Pause animation</button>
         </section>
         <section class="form-panel">
-            <div class="auth-language-switch">
-                <label class="sr-only" for="auth-language" data-i18n="Language">Language</label>
-                <select class="language-select" id="auth-language" data-language-selector aria-label="Language" data-i18n-aria="Language">
-                    <option value="en">EN</option>
-                    <option value="my">မြန်မာ</option>
-                </select>
-            </div>
+            <button class="language-switch auth-language-switch" type="button" role="switch" aria-checked="false" aria-label="Myanmar language" data-i18n-aria="Myanmar language" data-language-switch>
+                <span lang="en" aria-hidden="true">ENGLISH</span>
+                <span lang="my" aria-hidden="true">မြန်မာ</span>
+            </button>
             <div class="form-wrap">
                 <div class="auth-view" id="signup-view">
                     <p class="eyebrow" data-i18n="Student account">Student account</p>
