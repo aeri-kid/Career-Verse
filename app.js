@@ -142,6 +142,12 @@ const burmeseTranslations = {
     "or continue with": "သို့မဟုတ် အောက်ပါတို့ဖြင့် ဆက်လုပ်ပါ",
     "Continue with Google": "Google ဖြင့် ဆက်လုပ်ပါ",
     "Already have an account?": "အကောင့်ရှိပြီးသားလား?",
+    "Job Explorer": "အလုပ်အကိုင် ရှာဖွေရန်",
+    "Mini-game": "ဂိမ်းတို",
+    "Compare": "နှိုင်းယှဉ်ရန်",
+    "Switch to light mode": "အလင်းမုဒ်သို့ ပြောင်းရန်",
+    "Switch to dark mode": "အမှောင်မုဒ်သို့ ပြောင်းရန်",
+    "Use Job Explorer to browse careers, Compare to view them side by side, or your profile to update your MBTI.": "အလုပ်အကိုင်များကို ရှာဖွေနိုင်သည်၊ ယှဉ်တွဲနှိုင်းယှဉ်နိုင်သည်၊ သို့မဟုတ် ပရိုဖိုင်တွင် MBTI ကို ပြင်ဆင်နိုင်သည်။",
     "Log in": "ဝင်ရောက်ရန်",
     "Welcome back": "ပြန်လည်ကြိုဆိုပါတယ်",
     "Log in to CareerVerse": "CareerVerse သို့ ဝင်ရောက်ပါ",
@@ -368,10 +374,10 @@ function applyLanguage(language) {
         selector.value = currentLanguage;
     });
 
+    applyTheme(document.documentElement.dataset.theme);
     updateRegionOptions();
     if (activeUser) {
         const { displayName, mbti, initials } = getUserProfile(activeUser);
-        document.querySelector("#topbar-greeting").textContent = t("Welcome, %name%", { name: displayName });
         document.querySelector("#home-profile-name").textContent = displayName;
         document.querySelector("#home-profile-mbti").textContent = mbti
             ? t("MBTI · %mbti%", { mbti })
@@ -379,13 +385,8 @@ function applyLanguage(language) {
         document.querySelector("#home-top-careers-heading").textContent = mbti
             ? t("3 most compatible careers for %mbti%", { mbti })
             : t("Your 3 most compatible careers");
-        document.querySelector("#sidebar-name").textContent = displayName;
-        document.querySelector("#sidebar-mbti").textContent = mbti || t("Add your MBTI");
-        document.querySelector("#user-avatar").textContent = initials;
         document.querySelector("#topbar-avatar").textContent = initials;
         document.querySelector("#home-profile-avatar").textContent = initials;
-    } else {
-        document.querySelector("#topbar-greeting").textContent = t("Your CareerVerse");
     }
     document.title = workspace.hidden
         ? `${t("Welcome")} | CareerVerse`
@@ -403,31 +404,27 @@ document.querySelectorAll("[data-language-selector]").forEach((selector) => {
 function applyTheme(theme) {
     const normalizedTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = normalizedTheme;
-    localStorage.setItem("careerverse-theme", normalizedTheme);
 
     const toggle = document.querySelector("#theme-toggle");
     const icon = toggle?.querySelector(".theme-toggle-icon");
     if (toggle && icon) {
         const isDark = normalizedTheme === "dark";
         icon.textContent = isDark ? "☀" : "☾";
-        toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-        toggle.title = isDark ? "Light mode" : "Dark mode";
+        const label = t(isDark ? "Switch to light mode" : "Switch to dark mode");
+        toggle.setAttribute("aria-label", label);
+        toggle.title = label;
     }
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    themeMeta?.setAttribute("content", normalizedTheme === "dark" ? "#0B0B16" : "#FFFFFF");
+    themeMeta?.setAttribute("content", normalizedTheme === "dark" ? "#101326" : "#FFFFFF");
 }
 
-const savedTheme = localStorage.getItem("careerverse-theme");
-const initialTheme = savedTheme === "dark"
-    ? "dark"
-    : savedTheme === "light"
-        ? "light"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-applyTheme(initialTheme);
+applyTheme(document.documentElement.dataset.theme);
 
-document.querySelector("#theme-toggle")?.addEventListener("click", () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+document.querySelector("#theme-toggle").addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    try { localStorage.setItem("careerverse-theme", theme); } catch {}
 });
 
 function showToast(message, isError = false) {
@@ -653,12 +650,8 @@ function showWorkspace(user) {
     activeUser = user;
     const { displayName, mbti, initials } = getUserProfile(user);
 
-    document.querySelector("#sidebar-name").textContent = displayName;
-    document.querySelector("#sidebar-mbti").textContent = mbti || t("Add your MBTI");
-    document.querySelector("#user-avatar").textContent = initials;
     document.querySelector("#topbar-avatar").textContent = initials;
     document.querySelector("#home-profile-avatar").textContent = initials;
-    document.querySelector("#topbar-greeting").textContent = t("Welcome, %name%", { name: displayName });
     document.querySelector("#home-profile-name").textContent = displayName;
     document.querySelector("#home-profile-mbti").textContent = mbti
         ? t("MBTI · %mbti%", { mbti })
@@ -674,7 +667,7 @@ function showWorkspace(user) {
 
     const destination = guestRoute().destination || oauthDestination;
     oauthDestination = "";
-    entryHeader.hidden = true;
+    updateHeader(true);
     publicHome.hidden = true;
     authShell.hidden = true;
     workspace.hidden = false;
@@ -696,15 +689,19 @@ function showWorkspace(user) {
     loadTopMatches(user);
 }
 
+function updateHeader(signedIn) {
+    entryHeader.querySelectorAll("[data-guest-only]").forEach((link) => { link.hidden = signedIn; });
+    entryHeader.querySelectorAll("[data-member-only]").forEach((link) => { link.hidden = !signedIn; });
+}
+
 function showPage(pageName) {
     document.querySelectorAll(".page-view").forEach((page) => {
         const isCurrent = page.id === `${pageName}-page`;
         page.hidden = !isCurrent;
         page.classList.toggle("active", isCurrent);
     });
-    document.querySelectorAll(".side-nav [data-page-link]").forEach((link) => {
+    entryHeader.querySelectorAll(".entry-links [data-page-link], .profile-shortcut").forEach((link) => {
         const isCurrent = link.dataset.pageLink === pageName;
-        link.classList.toggle("active", isCurrent);
         if (isCurrent) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
     });
@@ -820,16 +817,16 @@ function renderGuestPage(focusHeading = false) {
     const onHome = page === "home";
     const onLogin = page === "login";
     const view = onLogin ? loginView : signupView;
-    entryHeader.hidden = false;
+    updateHeader(false);
     publicHome.hidden = !onHome;
     authShell.hidden = onHome;
     signupView.hidden = onLogin;
     loginView.hidden = !onLogin;
-    const homeLink = document.querySelector("#entry-home-link");
+    const homeLink = entryHeader.querySelector("#entry-home-link");
     if (onHome) homeLink.setAttribute("aria-current", "page");
     else homeLink.removeAttribute("aria-current");
 
-    document.querySelectorAll("[data-auth-switch], .entry-nav .entry-actions a").forEach((link) => {
+    document.querySelectorAll("[data-auth-switch], .entry-actions a[data-guest-only]").forEach((link) => {
         const target = link.dataset.authSwitch || link.hash.split("/")[0].slice(1);
         link.href = `#${target}${destination ? "/" + destination : ""}`;
     });
@@ -989,9 +986,11 @@ profileForm.addEventListener("submit", async (event) => {
 
 document.querySelectorAll("[data-page-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
+        if (!activeUser) return;
         event.preventDefault();
         showPage(link.dataset.pageLink);
         if (link.dataset.pageLink === "explorer") selectCategory(null);
+        if (entryHeader.contains(link)) window.scrollTo(0, 0);
     });
 });
 
@@ -1045,6 +1044,10 @@ gameDialog.addEventListener("close", () => {
 });
 gameDialog.addEventListener("click", (event) => {
     if (event.target === gameDialog) gameDialog.close();
+});
+
+document.querySelector("#help-button").addEventListener("click", () => {
+    showToast(t("Use Job Explorer to browse careers, Compare to view them side by side, or your profile to update your MBTI."));
 });
 
 document.querySelector("#logout-button").addEventListener("click", async () => {

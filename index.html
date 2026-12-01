@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101326">
+    <script>
+        let savedTheme;
+        try { savedTheme = localStorage.getItem("careerverse-theme"); } catch {}
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    </script>
     <title>CareerVerse | Discover your future</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,14 +44,30 @@
 
     <header class="entry-header" id="entry-header">
         <div class="entry-width entry-nav">
-            <a href="#home" class="entry-brand" aria-label="CareerVerse home"><img src="art/landing/logo.svg" alt="" width="36" height="36"><span>CAREER<span class="entry-accent">VERSE</span><small>THE CAREER DISCOVERY RPG</small></span></a>
+            <a href="#home" class="entry-brand" data-page-link="home" aria-label="CareerVerse home"><img src="art/landing/logo.svg" alt="" width="36" height="36"><span>CAREER<span class="entry-accent">VERSE</span><small>THE CAREER DISCOVERY RPG</small></span></a>
             <nav class="entry-links" aria-label="Main navigation">
-                <a href="#home" aria-label="Home" title="Home" id="entry-home-link"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 2h4v2h3v3h3v3h3v3h-3v9h-6v-7h-4v7H4v-9H1v-3h3V7h3V4h3Z"/></svg></a>
-                <a href="#signup/explorer">Job Explorer</a>
-                <a href="#signup/game">Mini-game</a>
-                <a href="#signup/comparison">Compare</a>
+                <a href="#home" aria-label="Home" title="Home" id="entry-home-link" data-page-link="home" data-i18n-aria="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M10 2h4v2h3v3h3v3h3v3h-3v9h-6v-7h-4v7H4v-9H1v-3h3V7h3V4h3Z"/></svg></a>
+                <a href="#signup/explorer" data-guest-only>Job Explorer</a>
+                <a href="#signup/game" data-guest-only>Mini-game</a>
+                <a href="#signup/comparison" data-guest-only>Compare</a>
+                <button type="button" data-page-link="explorer" data-i18n="Job Explorer" data-member-only hidden>Job Explorer</button>
+                <button type="button" data-open-game data-i18n="Mini-game" data-member-only hidden>Mini-game</button>
+                <button type="button" data-page-link="comparison" data-i18n="Compare" data-member-only hidden>Compare</button>
+                <button type="button" id="help-button" data-i18n="Help" data-member-only hidden>Help</button>
             </nav>
-            <div class="entry-actions"><a class="entry-button" href="#login" data-i18n="Log in">Log in</a><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a></div>
+            <div class="entry-actions">
+                <select class="language-select" data-language-selector aria-label="Language" data-i18n-aria="Language" data-member-only hidden>
+                    <option value="en">EN</option>
+                    <option value="my">မြန်မာ</option>
+                </select>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+                    <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+                </button>
+                <a class="entry-button" href="#login" data-i18n="Log in" data-guest-only>Log in</a>
+                <a class="entry-button entry-primary" href="#signup" data-i18n="Sign up" data-guest-only>Sign up</a>
+                <button class="profile-shortcut" type="button" data-page-link="profile" aria-label="Settings &amp; MBTI" data-i18n-aria="Settings &amp; MBTI" data-member-only hidden><span class="avatar" id="topbar-avatar" aria-hidden="true">U</span></button>
+                <button class="entry-button" type="button" id="logout-button" data-i18n="Log Out" data-member-only hidden>Log Out</button>
+            </div>
         </div>
     </header>
 
@@ -234,45 +255,8 @@
         </section>
     </main>
 
-    <main class="workspace" id="workspace" hidden>
-        <aside class="sidebar">
-            <a class="workspace-brand" href="#home" data-page-link="home">
-                <span class="brand-mark" aria-hidden="true">✦</span>
-                CareerVerse
-            </a>
-            <nav class="side-nav" aria-label="Main navigation" data-i18n-aria="Main navigation">
-                <button class="nav-link active" type="button" data-page-link="home" data-i18n="Home"><span aria-hidden="true">⌂</span> Home</button>
-                <button class="nav-link" type="button" data-page-link="explorer" data-i18n="Career Explorer"><span aria-hidden="true">⌕</span> Career Explorer</button>
-                <button class="nav-link" type="button" data-open-game data-i18n="Day-in-the-Life"><span aria-hidden="true">◷</span> Day-in-the-Life</button>
-                <button class="nav-link" type="button" data-page-link="comparison" data-i18n="Comparison"><span aria-hidden="true">⇄</span> Comparison</button>
-                <button class="nav-link" type="button" data-page-link="profile" data-i18n="Settings & MBTI"><span aria-hidden="true">⚙</span> Settings &amp; MBTI</button>
-            </nav>
-            <div class="sidebar-bottom">
-                <div class="sidebar-profile">
-                    <span class="avatar" id="user-avatar">U</span>
-                    <span><strong id="sidebar-name">Your profile</strong><small id="sidebar-mbti">Career explorer</small></span>
-                </div>
-                <button class="nav-link" type="button" id="help-button" data-i18n="Help"><span aria-hidden="true">?</span> Help</button>
-                <button class="nav-link logout-link" type="button" id="logout-button" data-i18n="Log Out"><span aria-hidden="true">↪</span> Log Out</button>
-            </div>
-        </aside>
-
-        <section class="workspace-main">
-            <header class="topbar">
-                <span class="topbar-greeting" id="topbar-greeting">Your CareerVerse</span>
-                <div class="topbar-actions">
-                    <label class="sr-only" for="workspace-language" data-i18n="Language">Language</label>
-                    <select class="language-select" id="workspace-language" data-language-selector aria-label="Language" data-i18n-aria="Language">
-                        <option value="en">EN</option>
-                        <option value="my">မြန်မာ</option>
-                    </select>
-                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark mode">
-                        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-                    </button>
-                    <button class="profile-shortcut" type="button" data-page-link="profile" aria-label="Go to profile" data-i18n-aria="Go to profile"><span class="avatar small" id="topbar-avatar">U</span></button>
-                </div>
-            </header>
-
+    <main class="workspace entry-width" id="workspace" hidden>
+        <div class="workspace-main">
             <section class="page-view active" id="home-page" aria-labelledby="home-title">
                 <div class="welcome-banner entry-hero signed-in-hero">
                     <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
@@ -380,7 +364,7 @@
             </section>
 
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
-        </section>
+        </div>
     </main>
 
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
