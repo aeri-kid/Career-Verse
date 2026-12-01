@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added a twelve-avatar selection wall to onboarding and profile settings, updated the Myanmar location and education questions, and displayed selected avatars across the signed-in app
+- [x] Applied soft pink light-mode title bars in Job Explorer and Comparison
 - [x] Stabilized the language switch and authentication button sizes when switching between English and Burmese
 - [x] Restored the six individual category palettes in daylight and replaced the shaded discs with flat pixel suns
 - [x] Added shared light-mode daytime city art for Home and Job Explorer while preserving the original pixel layouts

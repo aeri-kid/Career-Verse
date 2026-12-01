@@ -239,7 +239,7 @@
                     <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
                     <div class="home-profile-panel" aria-label="Your profile and top career matches" data-i18n-aria="Your profile and top career matches">
                         <div class="home-profile-header">
-                            <span class="avatar home-profile-avatar" id="home-profile-avatar">U</span>
+                            <span class="avatar home-profile-avatar" id="home-profile-avatar" aria-hidden="true">U</span>
                             <div class="home-profile-identity">
                                 <p data-i18n="YOUR PROFILE">YOUR PROFILE</p>
                                 <strong id="home-profile-name">Your profile</strong>
@@ -327,19 +327,52 @@
                             <option value="Other" data-i18n="Other">Other</option>
                         </select>
                     </section>
-                    <section class="onboarding-step" data-onboarding-step data-field-label="Country of residence" aria-labelledby="question-5" hidden>
-                        <h1 id="question-5" tabindex="-1"><label for="onboarding-country" data-i18n="Where do you live?">Where do you live?</label></h1>
-                        <select id="onboarding-country" name="country" data-country-select autocomplete="country" required><option value="" data-i18n="Select a country">Select a country</option></select>
+                    <section class="onboarding-step" data-onboarding-step data-field-label="School type" data-for-education="school" aria-labelledby="question-school" hidden>
+                        <h1 id="question-school" tabindex="-1"><label for="onboarding-school_type" data-i18n="What type of school do you attend?">What type of school do you attend?</label></h1>
+                        <select id="onboarding-school_type" name="school_type" required>
+                            <option value="" data-i18n="Select school type">Select school type</option>
+                            <option value="Government School" data-i18n="Government School">Government School</option>
+                            <option value="International School" data-i18n="International School">International School</option>
+                            <option value="Private School" data-i18n="Private School">Private School</option>
+                        </select>
                     </section>
-                    <section class="onboarding-step" data-onboarding-step data-field-label="Dream destination or country" aria-labelledby="question-6" hidden>
-                        <h1 id="question-6" tabindex="-1"><label for="onboarding-dream_destination" data-i18n="What’s your dream destination or country?">What’s your dream destination or country?</label></h1>
-                        <input type="text" id="onboarding-dream_destination" name="dream_destination" maxlength="120">
-                        <p class="onboarding-hint" data-i18n="Optional">Optional</p>
+                    <section class="onboarding-step" data-onboarding-step data-field-label="University" data-for-education="undergraduate" aria-labelledby="question-university" hidden>
+                        <h1 id="question-university" tabindex="-1"><label for="onboarding-university" data-i18n="Which university do you attend?">Which university do you attend?</label></h1>
+                        <input type="text" id="onboarding-university" name="university" maxlength="120" required>
+                    </section>
+                    <section class="onboarding-step" data-onboarding-step data-field-label="Myanmar state or region" aria-labelledby="question-location" hidden>
+                        <h1 id="question-location" tabindex="-1"><label for="onboarding-myanmar_region" data-i18n="If you live in Myanmar, which state or region do you live in?">If you live in Myanmar, which state or region do you live in?</label></h1>
+                        <select id="onboarding-myanmar_region" name="myanmar_region" required>
+                            <option value="" data-i18n="Select your state or region">Select your state or region</option>
+                            <optgroup label="States" data-group-name="States">
+                                <option value="Chin State" data-i18n="Chin State">Chin State</option>
+                                <option value="Kachin State" data-i18n="Kachin State">Kachin State</option>
+                                <option value="Kayah State" data-i18n="Kayah State">Kayah State</option>
+                                <option value="Kayin State" data-i18n="Kayin State">Kayin State</option>
+                                <option value="Mon State" data-i18n="Mon State">Mon State</option>
+                                <option value="Rakhine State" data-i18n="Rakhine State">Rakhine State</option>
+                                <option value="Shan State" data-i18n="Shan State">Shan State</option>
+                            </optgroup>
+                            <optgroup label="Regions" data-group-name="Regions">
+                                <option value="Ayeyarwady Region" data-i18n="Ayeyarwady Region">Ayeyarwady Region</option>
+                                <option value="Bago Region" data-i18n="Bago Region">Bago Region</option>
+                                <option value="Magway Region" data-i18n="Magway Region">Magway Region</option>
+                                <option value="Mandalay Region" data-i18n="Mandalay Region">Mandalay Region</option>
+                                <option value="Sagaing Region" data-i18n="Sagaing Region">Sagaing Region</option>
+                                <option value="Tanintharyi Region" data-i18n="Tanintharyi Region">Tanintharyi Region</option>
+                                <option value="Yangon Region" data-i18n="Yangon Region">Yangon Region</option>
+                            </optgroup>
+                            <option value="Nay Pyi Taw Union Territory" data-i18n="Nay Pyi Taw Union Territory">Nay Pyi Taw Union Territory</option>
+                            <option value="I live outside Myanmar" data-i18n="I live outside Myanmar">I live outside Myanmar</option>
+                        </select>
+                    </section>
+                    <section class="onboarding-step avatar-step" data-onboarding-step aria-labelledby="avatar-question" hidden>
+                        <h1 id="avatar-question" tabindex="-1" data-i18n="Choose your avatar">Choose your avatar</h1>
+                        <div class="avatar-wall" role="group" aria-labelledby="avatar-question" data-avatar-wall></div>
                     </section>
                     <p id="onboarding-error" class="profile-error" role="alert" hidden></p>
                     <div class="profile-actions">
                         <button class="entry-button" type="button" id="onboarding-back" data-i18n="Back" hidden>Back</button>
-                        <button class="entry-button" type="button" id="onboarding-skip" data-i18n="Skip" hidden>Skip</button>
                         <button class="primary-action" id="onboarding-next" type="submit" data-i18n="Continue">Continue</button>
                     </div>
                 </form>
@@ -347,7 +380,15 @@
 
             <section class="page-view" id="profile-page" aria-labelledby="profile-title" hidden>
                 <div class="profile-heading">
-                    <h1 id="profile-title" tabindex="-1" data-i18n="Profile">Profile</h1>
+                    <div class="profile-identity-heading">
+                        <div class="profile-picture">
+                            <span class="avatar settings-avatar" id="settings-avatar" aria-hidden="true">U</span>
+                            <button type="button" class="avatar-edit" id="change-avatar" aria-label="Change avatar" data-i18n-aria="Change avatar">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm9-9 4 4"/></svg>
+                            </button>
+                        </div>
+                        <h1 id="profile-title" tabindex="-1" data-i18n="Profile">Profile</h1>
+                    </div>
                     <button class="entry-button" type="button" id="edit-profile" data-i18n="Edit profile">Edit profile</button>
                 </div>
                 <dl class="profile-details" id="profile-details"></dl>
@@ -438,7 +479,7 @@
                     </section>
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M6 1h4v1h2v5h-2v2H6V7H4V2h2zm-2 9h8v1h2v4H2v-4h2z"/></svg><span data-i18n="Home and profile">Home and profile</span></h2>
-                        <p data-i18n="Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile.">Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile.</p>
+                        <p data-i18n="Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.">Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.</p>
                     </section>
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M7 1h2v2h3v1h1v3h2v2h-2v3h-1v1H9v2H7v-2H4v-1H3V9H1V7h2V4h1V3h3zm1 3v3H5v2h3v3h1V9h3V7H9V4z"/></svg><span data-i18n="Job Explorer">Job Explorer</span></h2>
@@ -462,6 +503,18 @@
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
         </div>
     </main>
+
+    <dialog class="avatar-dialog onboarding-card" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
+        <form id="avatar-form">
+            <h2 id="avatar-dialog-title" data-i18n="Change avatar">Change avatar</h2>
+            <div class="avatar-wall" role="group" aria-labelledby="avatar-dialog-title" data-avatar-wall></div>
+            <p id="avatar-error" class="profile-error" role="alert" hidden></p>
+            <div class="profile-actions">
+                <button class="entry-button" type="button" id="cancel-avatar" data-i18n="Cancel">Cancel</button>
+                <button class="primary-action" type="submit" data-i18n="Save avatar">Save avatar</button>
+            </div>
+        </form>
+    </dialog>
 
     <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
         <button class="dialog-close" type="button" data-close-game aria-label="Close simulation" data-i18n-aria="Close simulation">×</button>
