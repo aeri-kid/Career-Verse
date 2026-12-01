@@ -61,6 +61,19 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
     font-size: clamp(84px, 13vw, 160px);
     line-height: 1;
 }
+html[data-theme="light"] :is(.explorer-world, .comparison-world) > .world-heading {
+    --world-text: #44233d;
+    border-color: #edbfd9;
+    background:
+        radial-gradient(circle at 82% 27%, #f6b6d7 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 59%, #eca6ce 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 74%, #f6b6d7 0 1px, transparent 2px),
+        radial-gradient(circle at 95% 17%, #eca6ce 0 1px, transparent 2px),
+        radial-gradient(ellipse at 90% 100%, #f8cde5, transparent 58%), #fff1f8;
+}
+html[data-theme="light"] :is(.explorer-world, .comparison-world) > .world-heading p { color: #64415d; }
+html[data-theme="light"] :is(.explorer-world, .comparison-world) > .world-heading::after { color: #db8ab535; }
+
 .world-banner { min-height: 192px; border-color: color-mix(in srgb, var(--accent) 42%, var(--world-border)); }
 .world-banner img, .collectible-art img {
     position: absolute;

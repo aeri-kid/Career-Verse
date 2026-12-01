@@ -88,12 +88,54 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Chin State": "ချင်းပြည်နယ်",
+    "Kachin State": "ကချင်ပြည်နယ်",
+    "Kayah State": "ကယားပြည်နယ်",
+    "Kayin State": "ကရင်ပြည်နယ်",
+    "Mon State": "မွန်ပြည်နယ်",
+    "Rakhine State": "ရခိုင်ပြည်နယ်",
+    "Shan State": "ရှမ်းပြည်နယ်",
+    "Ayeyarwady Region": "ဧရာဝတီတိုင်းဒေသကြီး",
+    "Bago Region": "ပဲခူးတိုင်းဒေသကြီး",
+    "Magway Region": "မကွေးတိုင်းဒေသကြီး",
+    "Mandalay Region": "မန္တလေးတိုင်းဒေသကြီး",
+    "Sagaing Region": "စစ်ကိုင်းတိုင်းဒေသကြီး",
+    "Tanintharyi Region": "တနင်္သာရီတိုင်းဒေသကြီး",
+    "Yangon Region": "ရန်ကုန်တိုင်းဒေသကြီး",
+    "Nay Pyi Taw Union Territory": "နေပြည်တော် ပြည်ထောင်စုနယ်မြေ",
+    "I live outside Myanmar": "မြန်မာနိုင်ငံပြင်ပတွင် နေထိုင်ပါသည်",
+    "States": "ပြည်နယ်များ",
+    "Regions": "တိုင်းဒေသကြီးများ",
+    "Myanmar state or region": "မြန်မာနိုင်ငံရှိ ပြည်နယ် သို့မဟုတ် တိုင်းဒေသကြီး",
+    "If you live in Myanmar, which state or region do you live in?": "မြန်မာနိုင်ငံတွင် နေထိုင်ပါက ဘယ်ပြည်နယ် သို့မဟုတ် တိုင်းဒေသကြီးမှာ နေထိုင်ပါသလဲ။",
+    "Select your state or region": "သင့်ပြည်နယ် သို့မဟုတ် တိုင်းဒေသကြီးကို ရွေးပါ",
+    "What type of school do you attend?": "သင် ဘယ်လိုကျောင်းအမျိုးအစားမှာ တက်နေပါသလဲ။",
+    "School type": "ကျောင်းအမျိုးအစား",
+    "Select school type": "ကျောင်းအမျိုးအစား ရွေးပါ",
+    "Government School": "အစိုးရကျောင်း",
+    "International School": "နိုင်ငံတကာကျောင်း",
+    "Private School": "ကိုယ်ပိုင်ကျောင်း",
+    "Which university do you attend?": "သင် ဘယ်တက္ကသိုလ်မှာ တက်နေပါသလဲ။",
+    "University": "တက္ကသိုလ်",
+    "Enter your university.": "သင့်တက္ကသိုလ်ကို ထည့်ပါ။",
+    "Choose your avatar": "သင့်ကိုယ်စားပြုပုံကို ရွေးပါ",
+    "Change avatar": "ကိုယ်စားပြုပုံ ပြောင်းရန်",
+    "Save avatar": "ကိုယ်စားပြုပုံ သိမ်းရန်",
+    "Avatar updated.": "ကိုယ်စားပြုပုံ ပြောင်းပြီးပါပြီ။",
+    "Choose an avatar to continue.": "ဆက်သွားရန် ကိုယ်စားပြုပုံတစ်ခု ရွေးပါ။",
+    "Office": "ရုံးဝန်ထမ်း",
+    "Lawyer": "ရှေ့နေ",
+    "Hoodie": "ခေါင်းစွပ်အင်္ကျီ",
+    "Engineer": "အင်ဂျင်နီယာ",
+    "Doctor": "ဆရာဝန်",
+    "Chemist": "ဓာတုဗေဒပညာရှင်",
+    "Choose your avatar · final step": "ကိုယ်စားပြုပုံ ရွေးပါ · နောက်ဆုံးအဆင့်",
     "NIGHT CITY": "ညမြို့တော်",
     "DAY CITY": "နေ့ခင်းမြို့တော်",
     "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
     "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
     "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",
-    "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။",
+    "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။ ကိုယ်စားပြုပုံ ပြောင်းရန် ပရိုဖိုင်ပုံဘေးရှိ ခဲတံခလုတ်ကို နှိပ်ပါ။",
     "Choose a category, then search or sort its careers. Flip a career card to read its responsibilities and education pathway. All career salaries below the category cards lists the lowest and highest U.S. incomes in USD. A missing amount is marked Not listed.": "ကဏ္ဍတစ်ခုကို ရွေးပြီး အလုပ်အကိုင်များကို ရှာဖွေပါ သို့မဟုတ် စီပါ။ တာဝန်များနှင့် ပညာရေးလမ်းကြောင်းကို ဖတ်ရန် အလုပ်အကိုင်ကတ်ကို လှန်ပါ။ ကဏ္ဍကတ်များအောက်ရှိ လစာစာရင်းတွင် အမေရိကန်၏ အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးဝင်ငွေများကို USD ဖြင့် ပြသပါသည်။ ဒေတာမရှိသော ပမာဏကို မဖော်ပြထားပါဟု ပြသပါသည်။",
     "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
     "Open LifeShift Workplace from Mini-game. Choose Hospital or Studio and follow the on-screen quest. Use the × at the top of the popup to return to FuturiSIM.": "ဂိမ်းတိုမှ LifeShift Workplace ကို ဖွင့်ပါ။ ဆေးရုံ သို့မဟုတ် စတူဒီယိုကို ရွေးပြီး ပြထားသော တာဝန်ကို လုပ်ဆောင်ပါ။ FuturiSIM သို့ ပြန်ရန် ပေါ်လာသော ဝင်းဒိုးထိပ်ရှိ × ကို နှိပ်ပါ။",
@@ -141,11 +183,6 @@ const burmeseTranslations = {
     "High school": "အထက်တန်း",
     "Undergraduate": "ဘွဲ့ကြို",
     "Other": "အခြား",
-    "Where do you live?": "သင် ဘယ်နိုင်ငံမှာ နေထိုင်ပါသလဲ။",
-    "Country of residence": "နေထိုင်သည့် နိုင်ငံ",
-    "Select a country": "နိုင်ငံ ရွေးပါ",
-    "What’s your dream destination or country?": "သင် သွားချင်တဲ့ နေရာ ဒါမှမဟုတ် နိုင်ငံက ဘယ်မှာလဲ။",
-    "Dream destination or country": "သွားချင်သည့် နေရာ သို့မဟုတ် နိုင်ငံ",
     "Optional": "မဖြည့်လည်း ရပါသည်",
     "Back": "နောက်သို့",
     "Cancel": "မလုပ်တော့ပါ",
@@ -649,8 +686,11 @@ function showAuth() {
     renderCareers();
     renderComparison();
     onboardingUserId = null;
+    onboardingStep = 0;
     onboardingForm.reset();
     closeProfileEditor();
+    if (avatarDialog.open) avatarDialog.close();
+    renderProfileAvatars("U");
     renderProfileDetails();
     renderTopMatches([], t("Choose your MBTI type to see career suggestions."));
     workspace.hidden = true;
@@ -673,6 +713,7 @@ function showWorkspace(user) {
             onboardingUserId = user.id;
             onboardingForm.reset();
             onboardingForm.elements.mbti.value = getUserProfile(user).mbti;
+            if (avatarOptions.has(metadata.avatar)) onboardingForm.elements.avatar.value = metadata.avatar;
             onboardingStep = 0;
             showFormError(onboardingError, "");
         }
@@ -685,6 +726,7 @@ function showWorkspace(user) {
 
     const finishedSetup = onboardingUserId === user.id;
     onboardingUserId = null;
+    onboardingStep = 0;
     onboardingForm.reset();
     renderAccountProfile();
     openWorkspaceDestination(finishedSetup);
@@ -692,8 +734,7 @@ function showWorkspace(user) {
 
 function renderAccountProfile() {
     const { displayName, mbti, initials } = getUserProfile(activeUser);
-    document.querySelector("#topbar-avatar").textContent = initials;
-    document.querySelector("#home-profile-avatar").textContent = initials;
+    renderProfileAvatars(initials, activeUser.user_metadata?.avatar);
     document.querySelector("#home-profile-name").textContent = displayName;
     document.querySelector("#home-profile-mbti").textContent = mbti
         ? t("MBTI · %mbti%", { mbti })
@@ -1084,7 +1125,6 @@ const onboardingForm = document.querySelector("#onboarding-form");
 const onboardingSteps = [...onboardingForm.querySelectorAll("[data-onboarding-step]")];
 const onboardingNext = document.querySelector("#onboarding-next");
 const onboardingBack = document.querySelector("#onboarding-back");
-const onboardingSkip = document.querySelector("#onboarding-skip");
 const onboardingError = document.querySelector("#onboarding-error");
 const profileForm = document.querySelector("#profile-form");
 const profileDetails = document.querySelector("#profile-details");
@@ -1094,23 +1134,59 @@ let onboardingStep = 0;
 let onboardingUserId = null;
 let onboardingSaving = false;
 
-const countryCodes = `
-    AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ
-    CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
-    GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM
-    JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP
-    MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY
-    QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN
-    TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW
-`.trim().split(/\s+/);
-let countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const avatarDialog = document.querySelector("#avatar-dialog");
+const avatarForm = document.querySelector("#avatar-form");
+const avatarError = document.querySelector("#avatar-error");
+const avatarEditButton = document.querySelector("#change-avatar");
+const avatarCancelButton = document.querySelector("#cancel-avatar");
+const schoolLevels = new Set(["Primary school", "Middle school", "High school"]);
+
+const avatarOptions = new Map([
+    ["office", "Office"], ["lawyer", "Lawyer"], ["hoodie", "Hoodie"],
+    ["engineer", "Engineer"], ["doctor", "Doctor"], ["chemistry", "Chemist"]
+].flatMap(([role, label]) => [
+    [`${role}_girl`, { label, variant: 1 }],
+    [`${role}_boy`, { label, variant: 2 }]
+]));
+
+document.querySelectorAll("[data-avatar-wall]").forEach((wall) => {
+    wall.innerHTML = [...avatarOptions].map(([id, { label, variant }]) => `
+        <label class="avatar-tile">
+            <input class="sr-only" type="radio" name="avatar" value="${id}" required>
+            <span class="avatar-tile-art"><img src="art/avatars/${id}.png" alt="" width="96" height="96" loading="lazy"></span>
+            <span class="avatar-tile-caption"><span data-i18n="${label}">${label}</span> ${variant}</span>
+        </label>`
+    ).join("");
+});
+
+function renderProfileAvatars(initials, avatar) {
+    for (const slot of document.querySelectorAll("#topbar-avatar, #home-profile-avatar, #settings-avatar")) {
+        if (avatarOptions.has(avatar)) {
+            const image = document.createElement("img");
+            image.src = `art/avatars/${avatar}.png`;
+            image.alt = "";
+            slot.replaceChildren(image);
+        } else {
+            slot.textContent = initials;
+        }
+    }
+}
+
+function matchesEducation(branch, education) {
+    return !branch || (branch === "school" ? schoolLevels.has(education) : education === "Undergraduate");
+}
+
+function getOnboardingSteps() {
+    const education = onboardingForm.elements.education.value;
+    return onboardingSteps.filter((step) => matchesEducation(step.dataset.forEducation, education));
+}
 
 const today = new Date();
 onboardingForm.elements.birth_date.max = [
     today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")
 ].join("-");
 
-const profileFields = onboardingSteps.map((step) => {
+const profileFields = onboardingSteps.filter((step) => step.dataset.fieldLabel).map((step) => {
     const control = step.querySelector("input, select").cloneNode(true);
     control.id = `profile-${control.name}`;
     control.required = false;
@@ -1124,18 +1200,10 @@ const profileFields = onboardingSteps.map((step) => {
     const testLink = step.querySelector("a");
     if (testLink) field.append(testLink.cloneNode(true));
     document.querySelector("#profile-fields").append(field);
-    return { name: control.name, label: step.dataset.fieldLabel };
+    return { control, field, name: control.name, label: step.dataset.fieldLabel, branch: step.dataset.forEducation };
 });
 
 function localizeProfileControls() {
-    countryNames = new Intl.DisplayNames([currentLanguage, "en"], { type: "region" });
-    const countries = countryCodes.map((code) => [code, countryNames.of(code)])
-        .sort((a, b) => a[1].localeCompare(b[1], currentLanguage));
-    document.querySelectorAll("[data-country-select]").forEach((select) => {
-        const current = select.value;
-        select.replaceChildren(select.options[0], ...countries.map(([code, name]) => new Option(name, code)));
-        select.value = current;
-    });
     document.querySelectorAll("[data-group-name]").forEach((group) => {
         group.label = t(group.dataset.groupName);
     });
@@ -1148,8 +1216,10 @@ function renderProfileDetails() {
     }
     const { displayName, mbti } = getUserProfile(activeUser);
     const values = { ...activeUser.user_metadata, display_name: displayName, mbti };
-    if (countryCodes.includes(values.country)) values.country = countryNames.of(values.country);
-    if (values.education) values.education = t(values.education);
+    const education = values.education;
+    for (const name of ["education", "school_type", "myanmar_region"]) {
+        if (values[name]) values[name] = t(values[name]);
+    }
     if (/^\d{4}-\d{2}-\d{2}$/.test(values.birth_date || "")) {
         const date = new Date(`${values.birth_date}T00:00:00Z`);
         if (!Number.isNaN(date.getTime())) {
@@ -1157,7 +1227,10 @@ function renderProfileDetails() {
         }
     }
 
-    const fields = [{ name: "display_name", label: "Profile name" }, ...profileFields];
+    const fields = [
+        { name: "display_name", label: "Profile name" },
+        ...profileFields.filter(({ branch }) => matchesEducation(branch, education))
+    ];
     profileDetails.replaceChildren(...fields.map(({ name, label }) => {
         const row = document.createElement("div");
         const term = document.createElement("dt");
@@ -1174,6 +1247,7 @@ function closeProfileEditor() {
     profileForm.hidden = true;
     profileDetails.hidden = false;
     editProfileButton.hidden = false;
+    avatarEditButton.disabled = false;
     profileError.hidden = true;
 }
 
@@ -1183,11 +1257,24 @@ editProfileButton.addEventListener("click", () => {
     for (const control of profileForm.querySelectorAll("[name]")) {
         control.value = values[control.name] || "";
     }
+    syncProfileEducation();
     profileDetails.hidden = true;
     editProfileButton.hidden = true;
+    avatarEditButton.disabled = true;
     profileForm.hidden = false;
     profileForm.elements.display_name.focus();
 });
+
+function syncProfileEducation() {
+    const education = profileForm.elements.education.value;
+    profileFields.forEach(({ control, field, branch }) => {
+        field.hidden = !matchesEducation(branch, education);
+        control.disabled = field.hidden;
+    });
+}
+
+profileForm.elements.education.addEventListener("change", syncProfileEducation);
+onboardingForm.elements.education.addEventListener("change", () => renderOnboardingStep());
 
 document.querySelector("#cancel-profile").addEventListener("click", () => {
     closeProfileEditor();
@@ -1195,20 +1282,23 @@ document.querySelector("#cancel-profile").addEventListener("click", () => {
 });
 
 function renderOnboardingStep(focus = false) {
-    onboardingSteps.forEach((step, index) => { step.hidden = index !== onboardingStep; });
-    const lastStep = onboardingStep === onboardingSteps.length - 1;
+    const steps = getOnboardingSteps();
+    const current = steps[onboardingStep];
+    const lastStep = current?.classList.contains("avatar-step");
+    onboardingSteps.forEach((step) => { step.hidden = step !== current; });
     onboardingNext.dataset.i18n = lastStep ? "Finish setup" : "Continue";
     onboardingNext.textContent = t(onboardingSaving ? "Saving profile..." : onboardingNext.dataset.i18n);
     onboardingNext.disabled = onboardingSaving;
     onboardingBack.disabled = onboardingSaving;
-    onboardingSkip.disabled = onboardingSaving;
     onboardingBack.hidden = onboardingStep === 0;
-    onboardingSkip.hidden = !lastStep;
-    document.querySelector("#onboarding-count").textContent = t("Question %step% of %total%", {
-        step: onboardingStep + 1, total: onboardingSteps.length
-    });
-    document.querySelector("#onboarding-progress").value = onboardingStep + 1;
-    if (focus) onboardingSteps[onboardingStep].querySelector("h1").focus();
+    const totalSteps = steps.length + (onboardingForm.elements.education.value ? 0 : 1);
+    document.querySelector("#onboarding-count").textContent = lastStep
+        ? t("Choose your avatar · final step")
+        : t("Question %step% of %total%", { step: onboardingStep + 1, total: totalSteps - 1 });
+    const progress = document.querySelector("#onboarding-progress");
+    progress.max = totalSteps;
+    progress.value = onboardingStep + 1;
+    if (focus) current?.querySelector("h1").focus();
 }
 
 function showFormError(element, message) {
@@ -1217,12 +1307,17 @@ function showFormError(element, message) {
 }
 
 function readProfileForm(form) {
-    return Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+    const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+    for (const { name, branch } of profileFields) {
+        if (branch && !matchesEducation(branch, values.education)) values[name] = null;
+    }
+    return values;
 }
 
 function validateProfileField(control) {
     const missingText = control.required && control.type === "text" && !control.value.trim();
-    control.setCustomValidity(missingText ? t("Enter your dream career.") : "");
+    const message = control.name === "university" ? "Enter your university." : "Enter your dream career.";
+    control.setCustomValidity(missingText ? t(message) : "");
     return control.reportValidity();
 }
 
@@ -1232,7 +1327,7 @@ async function saveAccountProfile(values) {
     return data.user;
 }
 
-async function finishOnboarding(skip = false) {
+async function finishOnboarding() {
     if (onboardingSaving || !onboardingUserId) return;
     const userId = onboardingUserId;
     onboardingSaving = true;
@@ -1240,7 +1335,6 @@ async function finishOnboarding(skip = false) {
     renderOnboardingStep();
     try {
         const values = readProfileForm(onboardingForm);
-        if (skip) values.dream_destination = "";
         const user = await saveAccountProfile({ ...values, onboarding_complete: true });
         if (activeUser?.id !== userId) return;
         showWorkspace(user);
@@ -1256,12 +1350,18 @@ async function finishOnboarding(skip = false) {
 onboardingForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (onboardingSaving) return;
-    const control = onboardingSteps[onboardingStep].querySelector("input, select");
-    if (!validateProfileField(control)) return;
-    if (onboardingStep === onboardingSteps.length - 1) {
+    const step = getOnboardingSteps()[onboardingStep];
+    if (step.classList.contains("avatar-step")) {
+        if (!avatarOptions.has(onboardingForm.elements.avatar.value)) {
+            showFormError(onboardingError, "Choose an avatar to continue.");
+            step.querySelector("input").focus();
+            return;
+        }
         finishOnboarding();
         return;
     }
+    const control = step.querySelector("input, select");
+    if (!validateProfileField(control)) return;
     onboardingStep += 1;
     renderOnboardingStep(true);
 });
@@ -1271,8 +1371,10 @@ onboardingBack.addEventListener("click", () => {
     onboardingStep -= 1;
     renderOnboardingStep(true);
 });
-onboardingSkip.addEventListener("click", () => finishOnboarding(true));
-onboardingForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
+onboardingForm.addEventListener("input", (event) => {
+    event.target.setCustomValidity("");
+    showFormError(onboardingError, "");
+});
 
 profileForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1307,6 +1409,44 @@ profileForm.addEventListener("submit", async (event) => {
     } finally {
         setButtonBusy(button, false, "Saving profile...");
         cancel.disabled = false;
+    }
+});
+
+avatarEditButton.addEventListener("click", () => {
+    avatarForm.reset();
+    const avatar = activeUser?.user_metadata?.avatar;
+    if (avatarOptions.has(avatar)) avatarForm.elements.avatar.value = avatar;
+    showFormError(avatarError, "");
+    avatarDialog.showModal();
+});
+
+avatarCancelButton.addEventListener("click", () => avatarDialog.close());
+avatarDialog.addEventListener("cancel", (event) => {
+    if (avatarCancelButton.disabled) event.preventDefault();
+});
+
+avatarForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const userId = activeUser?.id;
+    const avatar = avatarForm.elements.avatar.value;
+    const button = avatarForm.querySelector("[type='submit']");
+    if (!userId || button.disabled || !avatarOptions.has(avatar)) return;
+
+    showFormError(avatarError, "");
+    setButtonBusy(button, true, "Saving profile...");
+    avatarCancelButton.disabled = true;
+    try {
+        const user = await saveAccountProfile({ avatar });
+        if (activeUser?.id !== userId) return;
+        activeUser = user;
+        renderProfileAvatars(getUserProfile(user).initials, avatar);
+        avatarDialog.close();
+        showToast(t("Avatar updated."));
+    } catch {
+        if (activeUser?.id === userId) showFormError(avatarError, "Unable to update your profile. Please try again.");
+    } finally {
+        setButtonBusy(button, false, "Saving profile...");
+        avatarCancelButton.disabled = false;
     }
 });
 
