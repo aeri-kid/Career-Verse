@@ -455,6 +455,11 @@ document.querySelectorAll("[data-language-switch]").forEach((toggle) => {
 function applyTheme(theme) {
     const normalizedTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = normalizedTheme;
+    document.querySelectorAll("[data-city-art]").forEach((image) => {
+        const source = cityArtSource(image.dataset.cityArt);
+        if (image.getAttribute("src") !== source) image.src = source;
+    });
+
 
     const toggle = document.querySelector("#theme-toggle");
     const icon = toggle?.querySelector(".theme-toggle-icon");

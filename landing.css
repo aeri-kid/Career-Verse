@@ -106,6 +106,21 @@ body { background: var(--entry-bg); }
     font-size: 1rem;
     font-weight: 700;
 }
+.entry-auth-action {
+    flex: 0 0 auto;
+    inline-size: 5.25rem;
+    block-size: 43px;
+    padding-inline: 5px;
+    white-space: nowrap;
+}
+
+html[lang="my"] .entry-auth-action,
+html[lang="my"] .entry-auth :is(.submit, .google-button) {
+    font-family: "Noto Sans Myanmar", sans-serif;
+    font-size: .8rem;
+    line-height: 1.3;
+}
+
 .entry-button:hover, .entry-auth .google-button:hover { border-color: var(--entry-accent); background: var(--entry-hover); }
 .entry-button.entry-primary, .entry-auth .submit, .signed-in-hero .primary-action {
     color: #241b16;
@@ -140,7 +155,6 @@ body { background: var(--entry-bg); }
 .city-traffic i:nth-child(2) { top: 85%; background: linear-gradient(90deg, transparent, #f487ce); box-shadow: 0 0 10px #f487ce; animation-duration: 13s; animation-delay: -5s; }
 .city-traffic i:nth-child(3) { top: 68%; width: 9%; animation-duration: 17s; animation-delay: -9s; }
 .city-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a0e21f2, #0a0e21aa 45%, #0a0e2120 80%), linear-gradient(0deg, #0a0e2180, transparent 55%); }
-.daylight-palette { position: absolute; pointer-events: none; }
 .city-day-label { display: none; }
 
 html[data-theme="light"] .city-day-label { display: inline; }
@@ -172,10 +186,6 @@ html[data-theme="light"] :is(.entry-profile, .signed-in-hero .home-profile-panel
     background: #fff8fbed;
     border-color: var(--entry-border);
     box-shadow: 0 0 24px #b85d9b28, 5px 5px 0 #a2609335;
-}
-
-html[data-theme="light"] :is(.entry-world, .world-tile, .world-banner, .collectible-art) img {
-    filter: url(#daylight-city);
 }
 
 @keyframes entry-city-drift { from { transform: scale(1.02) translateX(-1%); } to { transform: scale(1.08) translateX(2%); } }
@@ -215,7 +225,7 @@ html[data-theme="light"] :is(.entry-world, .world-tile, .world-banner, .collecti
 .entry-world-grid li:nth-child(4) .entry-world { color: #89ebc0; }
 .entry-world-grid li:nth-child(5) .entry-world { color: #ffb484; }
 .entry-world-grid li:nth-child(6) .entry-world { color: #89dcff; }
-html[data-theme="light"] .entry-world-grid .entry-world { color: var(--entry-accent); }
+html[data-theme="light"] .entry-world-grid .entry-world { color: var(--light-accent); }
 .entry-world img { width: 100%; height: auto; aspect-ratio: 24 / 11; object-fit: cover; image-rendering: pixelated; }
 .entry-world div { padding: 12px 15px; }
 .entry-world h3 { margin: 0 0 5px; color: inherit; font-size: 1.2rem; }
@@ -286,9 +296,11 @@ html[data-theme="light"] .password-rules {
     position: relative;
     isolation: isolate;
     display: inline-grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    min-height: 36px;
+    flex: 0 0 auto;
+    inline-size: 8.125rem;
+    block-size: 36px;
     padding: 3px;
     border: 1px solid var(--entry-border);
     border-radius: 999px;
@@ -311,11 +323,12 @@ html[data-theme="light"] .password-rules {
 }
 
 .language-switch span {
-    padding-inline: 6px;
+    padding-inline: 2px;
     text-align: center;
     white-space: nowrap;
 }
 
+.language-switch span[lang="en"] { font-family: "Pixelify Sans", ui-monospace, monospace; }
 .language-switch span[lang="my"] { font-family: "Noto Sans Myanmar", sans-serif; }
 .language-switch[aria-checked="true"]::before { transform: translateX(100%); }
 .language-switch[aria-checked="false"] span[lang="en"],
@@ -346,7 +359,10 @@ html[data-theme="light"] .password-rules {
     .entry-width { width: calc(100% - 24px); }
     .entry-brand small { display: none; }
     .entry-nav > .entry-actions { flex-shrink: 1; gap: 5px; }
-    .entry-nav .entry-button { padding-inline: 8px; }
+    .entry-nav .entry-button { padding-inline: 4px; }
+    .entry-nav .entry-auth-action { inline-size: 4rem; }
+    .language-switch { inline-size: 7rem; }
+    html[lang="my"] .entry-nav .entry-auth-action { font-size: .6875rem; }
     .entry-world-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

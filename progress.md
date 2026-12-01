@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Stabilized the language switch and authentication button sizes when switching between English and Burmese
+- [x] Restored the six individual category palettes in daylight and replaced the shaded discs with flat pixel suns
 - [x] Added shared light-mode daytime city art for Home and Job Explorer while preserving the original pixel layouts
 - [x] Styled the Help manual as a pixel-game playbook with icons that adapt to light and dark mode
 - [x] Switched salary views to Supabase U.S. salary ranges in USD and added a bilingual user manual in Help

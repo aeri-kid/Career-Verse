@@ -20,17 +20,6 @@
 
 </head>
 <body>
-    <svg class="daylight-palette" width="0" height="0" aria-hidden="true" focusable="false">
-        <filter id="daylight-city" color-interpolation-filters="sRGB">
-            <feColorMatrix type="saturate" values="0"/>
-            <feComponentTransfer result="dayPalette">
-                <feFuncR type="table" tableValues="1 .94 .83 .73 .75 .86 .97 1 1"/>
-                <feFuncG type="table" tableValues=".95 .83 .68 .54 .51 .63 .71 .79 .89"/>
-                <feFuncB type="table" tableValues=".98 .91 .82 .72 .65 .69 .52 .44 .63"/>
-            </feComponentTransfer>
-            <feBlend in="SourceGraphic" in2="dayPalette" mode="soft-light"/>
-        </filter>
-    </svg>
     <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Preparing your FuturiSIM" data-i18n-aria="Preparing your FuturiSIM" hidden>
         <div class="loading-stage">
             <div class="loading-orbit" aria-hidden="true">
@@ -74,10 +63,10 @@
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
                     <span class="theme-toggle-icon" aria-hidden="true">☀</span>
                 </button>
-                <a class="entry-button" href="#login" data-i18n="Log in" data-guest-only>Log in</a>
-                <a class="entry-button entry-primary" href="#signup" data-i18n="Sign up" data-guest-only>Sign up</a>
+                <a class="entry-button entry-auth-action" href="#login" data-i18n="Log in" data-guest-only>Log in</a>
+                <a class="entry-button entry-auth-action entry-primary" href="#signup" data-i18n="Sign up" data-guest-only>Sign up</a>
                 <button class="profile-shortcut" type="button" data-page-link="profile" aria-label="Settings &amp; MBTI" data-i18n-aria="Settings &amp; MBTI" data-member-only hidden><span class="avatar" id="topbar-avatar" aria-hidden="true">U</span></button>
-                <button class="entry-button" type="button" id="logout-button" data-i18n="Log Out" data-member-only hidden>Log Out</button>
+                <button class="entry-button entry-auth-action" type="button" id="logout-button" data-i18n="Log Out" data-member-only hidden>Log Out</button>
             </div>
         </div>
     </header>
@@ -89,7 +78,7 @@
                 <p class="entry-kicker">✦ FuturiSIM / <span class="city-night-label" data-i18n="NIGHT CITY">NIGHT CITY</span><span class="city-day-label" data-i18n="DAY CITY">DAY CITY</span></p>
                 <h1 id="public-home-title" tabindex="-1" data-i18n="Discover your">Discover your<br><span class="entry-accent" data-i18n="career universe.">career universe.</span></h1>
                 <p data-i18n="Explore six career worlds, uncover what professionals do, and discover paths worth trying.">Explore six career worlds, uncover what professionals do, and discover paths worth trying.</p>
-                <div class="entry-actions"><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a><a class="entry-button" href="#login" data-i18n="Log in">Log in</a></div>
+                <div class="entry-actions"><a class="entry-button entry-auth-action entry-primary" href="#signup" data-i18n="Sign up">Sign up</a><a class="entry-button entry-auth-action" href="#login" data-i18n="Log in">Log in</a></div>
             </div>
             <aside class="entry-profile">
                 <p class="entry-kicker" data-i18n="PROFILE LOG">PROFILE LOG</p>
@@ -101,28 +90,28 @@
         <section class="entry-worlds" aria-labelledby="public-worlds-title">
             <h2 id="public-worlds-title" data-i18n="Six worlds to discover">Six worlds to discover</h2>
             <ul class="entry-world-grid">
-                <li><a class="entry-world" href="#signup/1">
-                    <img src="art/technology.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="technology" href="#signup/1">
+                    <img data-city-art="technology" src="art/technology.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Technology &amp; Data">Technology &amp; Data</h3><p data-i18n="Build software, protect systems, and turn data into discoveries.">Build software, protect systems, and turn data into discoveries.</p></div>
                 </a></li>
-                <li><a class="entry-world" href="#signup/2">
-                    <img src="art/business.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="business" href="#signup/2">
+                    <img data-city-art="business" src="art/business.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Business, Finance &amp; Law">Business, Finance &amp; Law</h3><p data-i18n="Guide organizations through financial, legal, and strategic decisions.">Guide organizations through financial, legal, and strategic decisions.</p></div>
                 </a></li>
-                <li><a class="entry-world" href="#signup/3">
-                    <img src="art/creative.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="creative" href="#signup/3">
+                    <img data-city-art="creative" src="art/creative.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Design, Media &amp; Creative">Design, Media &amp; Creative</h3><p data-i18n="Shape experiences, spaces, and stories that people remember.">Shape experiences, spaces, and stories that people remember.</p></div>
                 </a></li>
-                <li><a class="entry-world" href="#signup/4">
-                    <img src="art/health.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="health" href="#signup/4">
+                    <img data-city-art="health" src="art/health.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Healthcare &amp; Life Sciences">Healthcare &amp; Life Sciences</h3><p data-i18n="Care for people and study the science behind better health.">Care for people and study the science behind better health.</p></div>
                 </a></li>
-                <li><a class="entry-world" href="#signup/5">
-                    <img src="art/engineering.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="engineering" href="#signup/5">
+                    <img data-city-art="engineering" src="art/engineering.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Engineering &amp; Skilled Trades">Engineering &amp; Skilled Trades</h3><p data-i18n="Design, build, and improve the systems our world runs on.">Design, build, and improve the systems our world runs on.</p></div>
                 </a></li>
-                <li><a class="entry-world" href="#signup/6">
-                    <img src="art/society.png" alt="" width="192" height="88" loading="lazy">
+                <li><a class="entry-world" data-world="society" href="#signup/6">
+                    <img data-city-art="society" src="art/society.png" alt="" width="192" height="88" loading="lazy">
                     <div><h3 data-i18n="Education, Policy &amp; Society">Education, Policy &amp; Society</h3><p data-i18n="Teach, inform, and help communities make decisions.">Teach, inform, and help communities make decisions.</p></div>
                 </a></li>
             </ul>
