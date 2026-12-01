@@ -88,6 +88,8 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "NIGHT CITY": "ညမြို့တော်",
+    "DAY CITY": "နေ့ခင်းမြို့တော်",
     "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
     "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
     "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",

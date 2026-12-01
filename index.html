@@ -20,6 +20,17 @@
 
 </head>
 <body>
+    <svg class="daylight-palette" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="daylight-city" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer result="dayPalette">
+                <feFuncR type="table" tableValues="1 .94 .83 .73 .75 .86 .97 1 1"/>
+                <feFuncG type="table" tableValues=".95 .83 .68 .54 .51 .63 .71 .79 .89"/>
+                <feFuncB type="table" tableValues=".98 .91 .82 .72 .65 .69 .52 .44 .63"/>
+            </feComponentTransfer>
+            <feBlend in="SourceGraphic" in2="dayPalette" mode="soft-light"/>
+        </filter>
+    </svg>
     <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Preparing your FuturiSIM" data-i18n-aria="Preparing your FuturiSIM" hidden>
         <div class="loading-stage">
             <div class="loading-orbit" aria-hidden="true">
@@ -75,7 +86,7 @@
         <section class="entry-hero" aria-labelledby="public-home-title">
             <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
             <div class="entry-copy">
-                <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
+                <p class="entry-kicker">✦ FuturiSIM / <span class="city-night-label" data-i18n="NIGHT CITY">NIGHT CITY</span><span class="city-day-label" data-i18n="DAY CITY">DAY CITY</span></p>
                 <h1 id="public-home-title" tabindex="-1" data-i18n="Discover your">Discover your<br><span class="entry-accent" data-i18n="career universe.">career universe.</span></h1>
                 <p data-i18n="Explore six career worlds, uncover what professionals do, and discover paths worth trying.">Explore six career worlds, uncover what professionals do, and discover paths worth trying.</p>
                 <div class="entry-actions"><a class="entry-button entry-primary" href="#signup" data-i18n="Sign up">Sign up</a><a class="entry-button" href="#login" data-i18n="Log in">Log in</a></div>
@@ -122,7 +133,7 @@
         <section class="entry-auth-art" aria-labelledby="entry-auth-title">
             <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
             <div class="entry-copy">
-                <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
+                <p class="entry-kicker">✦ FuturiSIM / <span class="city-night-label" data-i18n="NIGHT CITY">NIGHT CITY</span><span class="city-day-label" data-i18n="DAY CITY">DAY CITY</span></p>
                 <h2 id="entry-auth-title" data-i18n="Discover your">Discover your <span class="entry-accent" data-i18n="career universe.">career universe.</span></h2>
                 <a class="entry-button" href="#home" data-i18n="Back to home">Back to home</a>
             </div>
@@ -256,7 +267,7 @@
                         </ol>
                     </div>
                     <div class="welcome-copy entry-copy">
-                        <p class="entry-kicker">✦ FuturiSIM / NIGHT CITY</p>
+                        <p class="entry-kicker">✦ FuturiSIM / <span class="city-night-label" data-i18n="NIGHT CITY">NIGHT CITY</span><span class="city-day-label" data-i18n="DAY CITY">DAY CITY</span></p>
                         <h1 id="home-title" data-i18n="Discover your">Discover your<br><span class="entry-accent" data-i18n="career universe.">career universe.</span></h1>
                         <p data-i18n="Explore your strengths, find careers that fit, and take your next step with confidence.">Explore your strengths, find careers that fit, and take your next step with confidence.</p>
                         <button class="primary-action" type="button" data-page-link="explorer" data-i18n="Explore careers">Explore careers <span aria-hidden="true">→</span></button>
