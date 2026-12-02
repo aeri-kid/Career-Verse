@@ -51,7 +51,7 @@
                 <a href="#signup/game" data-guest-only data-i18n="Mini-game">Mini-game</a>
                 <a href="#signup/comparison" data-guest-only data-i18n="Compare">Compare</a>
                 <button type="button" data-page-link="explorer" data-i18n="Job Explorer" data-member-only hidden>Job Explorer</button>
-                <button type="button" data-open-game data-i18n="Mini-game" data-member-only hidden>Mini-game</button>
+                <button type="button" data-page-link="game" data-i18n="Mini-game" data-member-only hidden>Mini-game</button>
                 <button type="button" data-page-link="comparison" data-i18n="Compare" data-member-only hidden>Compare</button>
                 <button type="button" data-page-link="help" data-i18n="Help" data-member-only hidden>Help</button>
             </nav>
@@ -404,6 +404,10 @@
                         <button class="primary-action profile-save" type="submit" data-i18n="Save profile">Save profile</button>
                     </div>
                 </form>
+                <section class="matches-section profile-matches" id="profile-game-results" aria-labelledby="profile-game-title" hidden>
+                    <h2 id="profile-game-title" data-i18n="Completed mini-game experiences">Completed mini-game experiences</h2>
+                    <ul></ul>
+                </section>
                 <section class="matches-section profile-matches" aria-labelledby="matches-title">
                     <div class="matches-header">
                         <div>
@@ -468,6 +472,14 @@
                 <p class="comparison-summary" id="comparison-summary" role="status" hidden></p>
             </section>
 
+            <section class="page-view" id="game-page" aria-labelledby="game-title" hidden>
+                <h1 id="game-title" class="sr-only" tabindex="-1" data-i18n="Mini-game">Mini-game</h1>
+                <div id="game-error" hidden>
+                    <p role="alert" data-i18n="The mini-game couldn't load. Please try again.">The mini-game couldn't load. Please try again.</p>
+                    <button class="world-button" id="retry-game" type="button" data-i18n="Retry">Retry</button>
+                </div>
+            </section>
+
             <section class="page-view help-page" id="help-page" aria-labelledby="help-title" hidden>
                 <header class="help-cover">
                     <h1 id="help-title" tabindex="-1" data-i18n="FuturiSIM user manual">FuturiSIM user manual</h1>
@@ -491,13 +503,14 @@
                     </section>
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M4 4h8v1h2v2h1v5h-3v-1h-2V9H6v2H4v1H1V7h1V5h2zm0 2v1H3v1h1v1h1V8h1V7H5V6zm6 1v1h1V7zm2 1v1h1V8z"/></svg><span data-i18n="Mini-game">Mini-game</span></h2>
-                        <p data-i18n="Open LifeShift Workplace from Mini-game. Choose Hospital or Studio and follow the on-screen quest. Use the × at the top of the popup to return to FuturiSIM.">Open LifeShift Workplace from Mini-game. Choose Hospital or Studio and follow the on-screen quest. Use the × at the top of the popup to return to FuturiSIM.</p>
+                        <p data-i18n="Open Mini-game and choose Hospital, Software Engineering, or Architecture. Follow the schedule and use the top navigation to return to other pages.">Open Mini-game and choose Hospital, Software Engineering, or Architecture. Follow the schedule and use the top navigation to return to other pages.</p>
                     </section>
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M7 1h2v3h3v3h3v2h-3v3H9v3H7v-3H4V9H1V7h3V4h3zm0 5v1H6v2h1v1h2V9h1V7H9V6z"/></svg><span data-i18n="Language and theme">Language and theme</span></h2>
                         <p data-i18n="Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.">Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.</p>
                     </section>
                 </div>
+                <p><span data-i18n="To report a website error,">To report a website error,</span> <a class="info-link" href="mailto:" data-i18n="email us">email us</a>.</p>
             </section>
 
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
@@ -514,12 +527,6 @@
                 <button class="primary-action" type="submit" data-i18n="Save avatar">Save avatar</button>
             </div>
         </form>
-    </dialog>
-
-    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
-        <button class="dialog-close" type="button" data-close-game aria-label="Close simulation" data-i18n-aria="Close simulation">×</button>
-        <h2 id="game-title">LifeShift Workplace</h2>
-        <iframe class="game-frame" title="LifeShift Workplace" sandbox="allow-scripts"></iframe>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -13,7 +13,6 @@ const loginForm = document.querySelector("#login-form");
 const toast = document.querySelector("#toast");
 const signupView = document.querySelector("#signup-view");
 const loginView = document.querySelector("#login-view");
-const gameDialog = document.querySelector("#game-dialog");
 const loadingScreen = document.querySelector("#loading-screen");
 
 const fallbackCareers = [
@@ -132,13 +131,20 @@ const burmeseTranslations = {
     "Choose your avatar · final step": "ကိုယ်စားပြုပုံ ရွေးပါ · နောက်ဆုံးအဆင့်",
     "NIGHT CITY": "ညမြို့တော်",
     "DAY CITY": "နေ့ခင်းမြို့တော်",
+    "To report a website error,": "ဝက်ဘ်ဆိုက် အမှားတစ်ခုကို တိုင်ကြားရန်",
+    "email us": "ကျွန်ုပ်တို့ထံ အီးမေးလ်ပို့ပါ",
     "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
     "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
     "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",
     "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။ ကိုယ်စားပြုပုံ ပြောင်းရန် ပရိုဖိုင်ပုံဘေးရှိ ခဲတံခလုတ်ကို နှိပ်ပါ။",
     "Choose a category, then search or sort its careers. Flip a career card to read its responsibilities and education pathway. All career salaries below the category cards lists the lowest and highest U.S. incomes in USD. A missing amount is marked Not listed.": "ကဏ္ဍတစ်ခုကို ရွေးပြီး အလုပ်အကိုင်များကို ရှာဖွေပါ သို့မဟုတ် စီပါ။ တာဝန်များနှင့် ပညာရေးလမ်းကြောင်းကို ဖတ်ရန် အလုပ်အကိုင်ကတ်ကို လှန်ပါ။ ကဏ္ဍကတ်များအောက်ရှိ လစာစာရင်းတွင် အမေရိကန်၏ အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးဝင်ငွေများကို USD ဖြင့် ပြသပါသည်။ ဒေတာမရှိသော ပမာဏကို မဖော်ပြထားပါဟု ပြသပါသည်။",
     "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
-    "Open LifeShift Workplace from Mini-game. Choose Hospital or Studio and follow the on-screen quest. Use the × at the top of the popup to return to FuturiSIM.": "ဂိမ်းတိုမှ LifeShift Workplace ကို ဖွင့်ပါ။ ဆေးရုံ သို့မဟုတ် စတူဒီယိုကို ရွေးပြီး ပြထားသော တာဝန်ကို လုပ်ဆောင်ပါ။ FuturiSIM သို့ ပြန်ရန် ပေါ်လာသော ဝင်းဒိုးထိပ်ရှိ × ကို နှိပ်ပါ။",
+    "Open Mini-game and choose Hospital, Software Engineering, or Architecture. Follow the schedule and use the top navigation to return to other pages.": "ဂိမ်းတိုကို ဖွင့်ပြီး ဆေးရုံ၊ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ သို့မဟုတ် ဗိသုကာကို ရွေးပါ။ အချိန်ဇယားအတိုင်း လုပ်ဆောင်ပြီး အခြားစာမျက်နှာများသို့ ပြန်ရန် အပေါ်ရှိ မီနူးကို သုံးပါ။",
+    "The mini-game couldn't load. Please try again.": "ဂိမ်းတိုကို ဖွင့်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
+    "Retry": "ထပ်ကြိုးစားပါ",
+    "Completed mini-game experiences": "ပြီးဆုံးထားသော ဂိမ်းတို အတွေ့အကြုံများ",
+    "Challenges completed: %count%": "ပြီးဆုံးထားသော စိန်ခေါ်မှုများ: %count%",
+    "Game progress could not be saved in this browser.": "ဤဘရောက်ဇာတွင် ဂိမ်းတိုးတက်မှုကို သိမ်း၍မရပါ။",
     "Language and theme": "ဘာသာစကားနှင့် အရောင်စနစ်",
     "Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.": "အင်တာဖေ့စ်ဘာသာစကား ပြောင်းရန် ထိပ်ဘားရှိ ENGLISH / မြန်မာ ခလုတ်ကို အသုံးပြုပါ။ အလင်းနှင့် အမှောင်မုဒ် ပြောင်းရန် နေ သို့မဟုတ် လ ပုံကို နှိပ်ပါ။",
     "Discover your": "သင့်ရဲ့",
@@ -474,6 +480,7 @@ function applyLanguage(language) {
     applyTheme(document.documentElement.dataset.theme);
     localizeProfileControls();
     if (activeUser) renderAccountProfile();
+    if (!document.querySelector("#profile-page").hidden) renderGameResults();
     if (onboardingUserId) renderOnboardingStep();
     document.title = workspace.hidden
         ? `${t("Welcome")} | FuturiSIM`
@@ -670,6 +677,7 @@ function loadCareerDataForUser(user) {
 
 function showAuth() {
     if (activeUser) oauthDestination = "";
+    closeGame();
     activeUser = null;
     matchRequestId += 1;
     careerDataUserId = null;
@@ -698,7 +706,10 @@ function showAuth() {
 }
 
 function showWorkspace(user) {
-    if (activeUser?.id !== user.id) restoreComparison(user.id);
+    if (activeUser?.id !== user.id) {
+        closeGame();
+        restoreComparison(user.id);
+    }
     activeUser = user;
     publicHome.hidden = true;
     authShell.hidden = true;
@@ -785,6 +796,7 @@ function updateHeader(signedIn) {
 
 function showPage(pageName) {
     if (onboardingUserId) pageName = "onboarding";
+    if (pageName !== "game") closeGame();
     closeProfileEditor();
     document.querySelectorAll(".page-view").forEach((page) => {
         const isCurrent = page.id === `${pageName}-page`;
@@ -797,6 +809,8 @@ function showPage(pageName) {
         else link.removeAttribute("aria-current");
     });
     renderComparisonTray(getComparisonCareers());
+    if (pageName === "game") mountGame();
+    if (pageName === "profile") renderGameResults();
 }
 
 function getStarterMatches(mbti) {
@@ -1495,20 +1509,145 @@ initExplorer();
 renderCareers();
 renderComparison();
 
+const gamePage = document.querySelector("#game-page");
+const gameError = document.querySelector("#game-error");
+const gameStorageKeys = [
+    "futurisim.tutorial", "futurisim.muted",
+    "futurisim.software.desk", "futurisim.results"
+];
+let gameSession = null;
+
+function gameProgressKey(userId, key) {
+    return `futurisim.game:${userId}:${key}`;
+}
+
+function renderGameResults() {
+    const section = document.querySelector("#profile-game-results");
+    const list = section.querySelector("ul");
+    list.replaceChildren();
+    section.hidden = true;
+    if (!activeUser) return;
+
+    let results;
+    try {
+        results = JSON.parse(localStorage.getItem(gameProgressKey(activeUser.id, "futurisim.results")));
+    } catch {
+        return;
+    }
+    if (!Array.isArray(results)) return;
+
+    const careerNames = new Map([
+        ["hospital", "Hospital"], ["software", "Software Engineering"], ["architecture", "Architecture"]
+    ]);
+    for (const result of results.slice().reverse()) {
+        if (!result?.completed || !careerNames.has(result.career)) continue;
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = t(careerNames.get(result.career));
+        const details = document.createElement("p");
+        details.textContent = t("Challenges completed: %count%", { count: result.challengesCompleted });
+        const skills = document.createElement("p");
+        skills.textContent = Array.isArray(result.skillsExplored) ? result.skillsExplored.map(skill => t(skill)).join(", ") : "";
+        const reflection = document.createElement("p");
+        reflection.textContent = typeof result.reflection === "string" ? t(result.reflection) : "";
+        item.append(title, details, skills, reflection);
+        list.append(item);
+    }
+    section.hidden = !list.childElementCount;
+}
+
+function closeGame() {
+    if (!gameSession) return;
+    const { frame, controller, timeout, resize, ready } = gameSession;
+    gameSession = null;
+    window.clearTimeout(timeout);
+    controller.abort();
+    resize.disconnect();
+    frame.remove();
+    if (!ready) finishLoading();
+}
+
+function mountGame() {
+    if (!activeUser || gameSession) return;
+    const user = activeUser;
+    const metadata = user.user_metadata || {};
+    // The site's legacy email-derived display name must stay out of the game.
+    const profile = {
+        name: getUserProfile({ ...user, email: undefined }).displayName,
+        avatarId: avatarOptions.has(metadata.avatar) ? metadata.avatar : "hoodie_boy"
+    };
+    for (const field of ["skin", "hair"]) {
+        if (typeof metadata[field] === "string" && /^#[0-9a-f]{6}$/i.test(metadata[field])) {
+            profile[field] = metadata[field];
+        }
+    }
+
+    const progress = {};
+    for (const key of gameStorageKeys) {
+        try {
+            progress[key] = JSON.parse(localStorage.getItem(gameProgressKey(user.id, key)));
+        } catch {
+            // Storage may be disabled or contain stale data.
+        }
+    }
+
+    const frame = document.createElement("iframe");
+    frame.className = "game-frame";
+    frame.title = "FuturiSIM Career Adventure";
+    const resize = new ResizeObserver(() => {
+        frame.style.setProperty("--game-top", `${Math.max(0, frame.getBoundingClientRect().top)}px`);
+    });
+    const controller = new AbortController();
+    const session = { frame, controller, resize, ready: false };
+    gameSession = session;
+    gameError.hidden = true;
+    frame.inert = true;
+    startLoading();
+
+    const fail = () => {
+        closeGame();
+        gameError.hidden = false;
+        gameError.querySelector("button").focus();
+    };
+    let profileSent = false;
+    window.addEventListener("message", (event) => {
+        if (event.origin !== location.origin || event.source !== frame.contentWindow ||
+            activeUser?.id !== user.id) return;
+
+        const data = event.data;
+        if (data?.type === "futurisim:request-profile" && !profileSent) {
+            profileSent = true;
+            frame.contentWindow.postMessage({ type: "futurisim:profile", profile, progress }, location.origin);
+        } else if (data?.type === "futurisim:ready" && profileSent && !session.ready) {
+            session.ready = true;
+            window.clearTimeout(session.timeout);
+            frame.inert = false;
+            finishLoading();
+            frame.contentDocument?.querySelector("#introEnter")?.focus({ preventScroll: true });
+        } else if (data?.type === "futurisim:error" && !session.ready) {
+            fail();
+        } else if (data?.type === "futurisim:save" && session.ready && gameStorageKeys.includes(data.key)) {
+            try {
+                localStorage.setItem(gameProgressKey(user.id, data.key), JSON.stringify(data.value));
+            } catch {
+                showToast(t("Game progress could not be saved in this browser."), true);
+            }
+        }
+    }, { signal: controller.signal });
+
+    session.timeout = window.setTimeout(fail, 12000);
+    frame.src = "art/game/FuturiSIM_welcome.html?embedded=1";
+    gamePage.append(frame);
+    resize.observe(entryHeader);
+}
+
 function openGame() {
-    if (gameDialog.open) return;
-    gameDialog.showModal();
-    gameDialog.querySelector("iframe").src = "career-life.html";
+    showPage("game");
+    window.scrollTo(0, 0);
 }
 
 document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", openGame));
-document.querySelectorAll("[data-close-game]").forEach((button) => button.addEventListener("click", () => gameDialog.close()));
-gameDialog.addEventListener("close", () => {
-    if (!gameDialog.open) gameDialog.querySelector("iframe").removeAttribute("src");
-});
-gameDialog.addEventListener("click", (event) => {
-    if (event.target === gameDialog) gameDialog.close();
-});
+document.querySelector("#retry-game").addEventListener("click", mountGame);
 
 document.querySelector("#logout-button").addEventListener("click", async () => {
     try {
@@ -1545,14 +1684,23 @@ renderGuestPage();
 
 const minimumLoadingDuration = 2400;
 
+let loadingFinishTimer;
+
+function startLoading() {
+    window.clearTimeout(loadingFinishTimer);
+    loadingScreen.classList.remove("is-finishing");
+    loadingScreen.hidden = false;
+}
+
 function finishLoading() {
+    window.clearTimeout(loadingFinishTimer);
     loadingScreen.classList.add("is-finishing");
-    window.setTimeout(() => {
+    loadingFinishTimer = window.setTimeout(() => {
         loadingScreen.hidden = true;
     }, 400);
 }
 
-loadingScreen.hidden = false;
+startLoading();
 
 if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((event, session) => {
@@ -1583,6 +1731,6 @@ if (supabaseClient) {
 }
 
 window.setTimeout(() => {
-    finishLoading();
+    if (!gameSession) finishLoading();
     if (!initialSessionResolved) showAuth();
 }, minimumLoadingDuration);
