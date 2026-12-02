@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Wired Vercel builds to the connected Supabase project and added a fresh catalog migration with read-only access and starter MBTI data
 - [x] Kept the Mini-game language switch in a fixed header position as English and Burmese labels reflow
 - [x] Added the English/Burmese switch to the Mini-game, localized all three career paths, sample documents, reference notes and tutorials, and adjusted Burmese text for small screens
 - [x] Added a circular touch joystick and an on-map Interact button, and removed the Mini-game’s bottom control strip

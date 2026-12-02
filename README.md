@@ -45,7 +45,11 @@ Open [the local site](http://127.0.0.1:3000). For Vercel, use the **Other** fram
 
 ## Supabase Signup Setup
 
-The signup form uses the Supabase project URL and public anon key configured in `app.js`. Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so no custom schema is needed. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
+Connect the new Supabase project in Vercel. The static build uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the integration. It also accepts their unprefixed equivalents or a legacy anon key. Check that those variables point to the new project in each Vercel environment you deploy. Redeploy after changing them. For local development, set the same two public variables, run `npm run build`, and serve the generated site with `python3 -m http.server 8000 --directory dist`. [Vercel Supabase integration](https://vercel.com/marketplace/supabase/supabase)
+
+Run [the career catalog migration](supabase/migrations/20261202000000_career_catalog.sql) once in the new project's SQL Editor. It creates the six catalog tables, read-only policies, six categories, four starter careers, and rankings for all 16 MBTI types. Add your real career and salary records separately. The starter data deliberately carries no salary amounts.
+
+Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so onboarding needs no additional tables. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
 
 Enable the Email and Google providers in Supabase Auth. To enable Google signup:
 
@@ -61,7 +65,7 @@ For delivery to users outside the Supabase project team, configure a custom SMTP
 
 After Supabase restores the signed-in session, FuturiSIM reads `careers`, `categories`, `career_salaries`, and `countries` for Career Explorer. The Home page maps the user's MBTI code from Supabase Auth metadata to `mbti_types`, then reads the top three ranked records from `mbti_career_matches`.
 
-Configure read-only Row Level Security (`SELECT`) policies for the authenticated role on `careers`, `categories`, `career_salaries`, `countries`, `mbti_types`, and `mbti_career_matches`. The app does not use a service-role key or read the legacy `users.password_hash` column. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
+The catalog migration grants signed-in users read-only access to the six catalog tables. Existing accounts and profile metadata belong to the old Supabase Auth project and require a separate migration if you want to carry them over. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
 
 The Explorer uses existing Supabase category IDs to associate careers with their category artwork. Card descriptions, responsibilities, skills, and work environments are editorial content in `career-details.js`. The comparison tray saves up to three career selections in the current browser for each signed-in account.
 

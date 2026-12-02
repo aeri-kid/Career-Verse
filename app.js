@@ -1,8 +1,6 @@
-const SUPABASE_URL = "https://cqlqycjmoiuwtdmezprn.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxbHF5Y2ptb2l1d3RkbWV6cHJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NjQ0MjMsImV4cCI6MjExMTM0MDQyM30.s0eHZ3b5kjFn_pP6fYi1EZYmMTG341zXmWmSDYWaOhE";
-
-const supabaseClient = window.supabase
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+const supabaseConfig = window.futurisimSupabase;
+const supabaseClient = window.supabase && supabaseConfig
+    ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.key)
     : null;
 const authShell = document.querySelector(".entry-auth");
 const publicHome = document.querySelector("#public-home");
