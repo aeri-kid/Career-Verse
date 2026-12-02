@@ -9,7 +9,7 @@ FuturiSIM is a student career exploration app. Vercel serves the static frontend
 | Layer | Technology | Role in FuturiSIM |
 | --- | --- | --- |
 | Frontend | HTML, CSS, and vanilla JavaScript | Renders the public site, onboarding, profile, Career Explorer, comparison, and Help. Includes English and Burmese interfaces and light and dark themes. |
-| Build and hosting | Node.js, npm, and Vercel | The build copies the site and assets into `dist/` and generates public Supabase configuration from the project defaults or Vercel environment overrides. Vercel serves the generated files. |
+| Build and hosting | Node.js, npm, and Vercel | The build copies the site and assets into `dist/` and generates public Supabase configuration from the public settings in the build script. Vercel serves the generated files. |
 | Authentication | Supabase Auth and Supabase JavaScript SDK v2 | Supports email and password sign-in and Google OAuth when configured. Stores onboarding answers and avatar selection in Auth user metadata. |
 | Career catalog | Supabase PostgreSQL and its Data API | Supplies career categories, education pathways, U.S. salary ranges in USD, and ranked MBTI career matches. |
 | Simulation | HTML Canvas, Pointer Events, and Web Audio | Runs Hospital, Software Engineering, and Architecture scenarios in a same-origin iframe. Supports a touch joystick, tap-to-interact, desktop keyboard controls, bilingual tutorials and documents, and fullscreen. |
@@ -19,7 +19,7 @@ FuturiSIM is a student career exploration app. Vercel serves the static frontend
 
 The browser uses the new Supabase project's URL and publishable key to initialize the SDK. After sign-in, Career Explorer reads `categories`, `careers`, `career_salaries`, and `countries`. The dashboard uses the saved MBTI code to query `mbti_types` and retrieve up to three ranked results from `mbti_career_matches`. Built-in sample careers and suggestions provide a fallback when catalog data is unavailable.
 
-The catalog migration enables row-level security on all six tables and grants signed-in users read-only access. The build accepts a publishable or legacy anon key and rejects secret and service-role keys. The site checks the iframe source and origin before sharing the signed-in player's game profile or accepting progress updates. [Catalog migration](supabase/migrations/20261202000000_career_catalog.sql) · [Build script](scripts/build.mjs)
+The catalog migration enables row-level security on all six tables and grants signed-in users read-only access. The build embeds the project URL and its public publishable key. The site checks the iframe source and origin before sharing the signed-in player's game profile or accepting progress updates. [Catalog migration](supabase/migrations/20261202000000_career_catalog.sql) · [Build script](scripts/build.mjs)
 
 ## Fresh database and deployment status
 

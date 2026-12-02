@@ -38,7 +38,7 @@ Open [the local site](http://127.0.0.1:3000). Serving `dist/` keeps the generate
 
 ## Supabase and Vercel Setup
 
-The checked-in `vercel.json` runs `npm run build` and publishes `dist/`. The build uses the default Supabase project when no overrides are set. To use a different database, set both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the same Vercel environment and redeploy. The build also supports unprefixed variables and legacy anon keys. [Vercel Supabase integration](https://vercel.com/marketplace/supabase/supabase)
+The checked-in `vercel.json` runs `npm run build` and publishes `dist/`. The build uses the public Supabase project URL and publishable key in `scripts/build.mjs`. Update the pair there and deploy a fresh build when moving to another database.
 
 Run [the career catalog migration](supabase/migrations/20261202000000_career_catalog.sql) once in the new project's SQL Editor. It creates the six catalog tables, read-only policies, six categories, four starter careers, and rankings for all 16 MBTI types. Add your real career and salary records separately. The starter data deliberately carries no salary amounts.
 
