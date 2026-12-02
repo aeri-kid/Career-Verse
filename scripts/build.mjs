@@ -1,11 +1,19 @@
 import { cp, mkdir, writeFile } from "node:fs/promises";
 
 const env = process.env;
-const url = (env.NEXT_PUBLIC_SUPABASE_URL || env.SUPABASE_URL || "").trim();
-const key = (
+const configuredUrl = (env.NEXT_PUBLIC_SUPABASE_URL || env.SUPABASE_URL || "").trim();
+const configuredKey = (
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_PUBLISHABLE_KEY ||
     env.NEXT_PUBLIC_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || ""
 ).trim();
+
+// These public values identify the default project and are included in the browser build.
+const { url, key } = configuredUrl || configuredKey
+    ? { url: configuredUrl, key: configuredKey }
+    : {
+        url: "https://jsbyeynieufbfapzkasu.supabase.co",
+        key: "sb_publishable_NMw_wab459k2AO8MJg3eAQ_cefrcnL7"
+    };
 
 function isPublicKey(value) {
     if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(value)) return true;
@@ -19,7 +27,7 @@ function isPublicKey(value) {
 }
 
 if (!URL.canParse(url) || new URL(url).protocol !== "https:" || !isPublicKey(key)) {
-    throw new Error("Set a Supabase HTTPS project URL and publishable (or legacy anon) key in the build environment.");
+    throw new Error("Supabase environment overrides require both an HTTPS project URL and a publishable (or legacy anon) key.");
 }
 
 const output = new URL("../dist/", import.meta.url);

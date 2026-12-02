@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Configured the new Supabase project as the default for static builds, with optional paired environment overrides
+- [x] Published the repository tech stack report and updated the README for the current feature set and Vercel–Supabase setup
 - [x] Wired Vercel builds to the connected Supabase project and added a fresh catalog migration with read-only access and starter MBTI data
 - [x] Kept the Mini-game language switch in a fixed header position as English and Burmese labels reflow
 - [x] Added the English/Burmese switch to the Mini-game, localized all three career paths, sample documents, reference notes and tutorials, and adjusted Burmese text for small screens

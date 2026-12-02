@@ -10,48 +10,41 @@
 
 ## The Problem
 
-Students often choose academic tracks and future careers with little practical insight into what a day on the job actually feels like, how their personality fits the work, or what education and local salary progression look like.
+Students often choose academic tracks and future careers with little practical insight into what a day on the job actually feels like, how their personality fits the work, or what educational preparation and salary ranges look like.
 
 ---
 
 ## Core Features
 
-1. **MBTI Onboarding & Profile Dashboard:** Create an account and complete the profile setup (including an MBTI selector, test link, and avatar picker) to enter the app and view the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
-2. **Career Explorer:** Explore six illustrated categories from Supabase. Search and filter careers, flip their cards for education pathways and role details, and view the lowest and highest listed incomes by region.
-3. **Mini-game:** Explore a simulated workday in Hospital, Software Engineering, or Architecture from the signed-in Mini-game tab.
-4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Salary ranges use listed U.S. salaries in USD.
+1. **Onboarding and dashboard** — Sign up by email or Google, choose an avatar and MBTI type, and see up to three ranked career matches.
+2. **Career Explorer** — Browse six illustrated categories, search careers, review education pathways, and sort by highest listed U.S. income. Salary ranges are shown in USD where data is available.
+3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data.
+4. **Mini-game** — Try a simulated day in Hospital, Software Engineering, or Architecture. On mobile, drag the circular joystick and tap **Interact**. The game’s **ENGLISH / မြန်မာ** switch also translates tutorials, tasks, quizzes, and documents.
 
----
+## Tech Stack
 
-## Tech Stack & Budget Strategy
-
-Designed to stay within a **$0–$20 total hackathon budget**:
-* **Frontend:** Static HTML, CSS, and JavaScript served directly from the repository root. The app can be deployed to Vercel as a static site.
-* **Auth & Database:** **Supabase** Free Tier (Authentication + PostgreSQL storage + cached AI outputs)
-* **AI Layer:** Fast, low-cost LLM via server-side API routes with response caching in Supabase and deterministic JSON fallbacks
-* **Design:** Figma / Canva (Free Student Plans)
-
----
+FuturiSIM uses static HTML, CSS, and JavaScript, a Node.js build, Vercel hosting, and Supabase Auth and PostgreSQL. The same-origin Mini-game uses HTML Canvas and stores progress in the current browser. The project targets a **$0–$20 hackathon budget**. See the [tech stack report](TECH_STACK_REPORT.md) for the architecture, data flow, and verification status.
 
 ## Run Locally
 
-From the repository root, run the static site over HTTP.
+Build and serve the generated files. The build uses the project’s default public Supabase configuration.
 
 ```bash
-python3 -m http.server 3000 --bind 127.0.0.1
+npm run build
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local site](http://127.0.0.1:3000). For Vercel, use the **Other** framework preset, the repository root, and a blank build command. Serve the site and the `art/` directory together so the game iframe shares the site's origin.
+Open [the local site](http://127.0.0.1:3000). Serving `dist/` keeps the generated Supabase configuration and game assets available on the same origin.
 
-## Supabase Signup Setup
+## Supabase and Vercel Setup
 
-Connect the new Supabase project in Vercel. The static build uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the integration. It also accepts their unprefixed equivalents or a legacy anon key. Check that those variables point to the new project in each Vercel environment you deploy. Redeploy after changing them. For local development, set the same two public variables, run `npm run build`, and serve the generated site with `python3 -m http.server 8000 --directory dist`. [Vercel Supabase integration](https://vercel.com/marketplace/supabase/supabase)
+The checked-in `vercel.json` runs `npm run build` and publishes `dist/`. The build uses the default Supabase project when no overrides are set. To use a different database, set both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the same Vercel environment and redeploy. The build also supports unprefixed variables and legacy anon keys. [Vercel Supabase integration](https://vercel.com/marketplace/supabase/supabase)
 
 Run [the career catalog migration](supabase/migrations/20261202000000_career_catalog.sql) once in the new project's SQL Editor. It creates the six catalog tables, read-only policies, six categories, four starter careers, and rankings for all 16 MBTI types. Add your real career and salary records separately. The starter data deliberately carries no salary amounts.
 
 Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so onboarding needs no additional tables. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
 
-Enable the Email and Google providers in Supabase Auth. To enable Google signup:
+Enable the Email and Google providers in Supabase Auth. Configure Google sign-in in the new project as follows.
 
 1. In Google Cloud Console, create a Web OAuth client and add your Supabase project's callback URL (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized redirect URI.
 2. In Supabase, open **Authentication → Providers → Google**, enable the provider, and enter the Google client ID and client secret.
@@ -76,11 +69,11 @@ The Explorer uses existing Supabase category IDs to associate careers with their
 - `index.html` uses the existing Mini-game tab and Home shortcut. `app.js` creates the iframe only when the signed-in game page opens, then removes it when the user leaves or signs out. `styles.css` sizes it below the existing navigation and keeps scrolling inside the game.
 - `art/game/FuturiSIM_welcome.html?embedded=1` hosts the supplied game and its original artwork. The app checks the sender's origin and iframe window before replying to `futurisim:request-profile` with the display name, avatar ID, and valid optional skin and hair hex values. It reuses the existing site loader and fade transition until `futurisim:ready`. Asset failures and a 12-second timeout show a Retry button.
 - The avatar mapping uses the same ID on both sides for all twelve avatars: `chemistry_boy`, `chemistry_girl`, `doctor_boy`, `doctor_girl`, `engineer_boy`, `engineer_girl`, `hoodie_boy`, `hoodie_girl`, `lawyer_boy`, `lawyer_girl`, `office_boy`, and `office_girl`. Older profiles without a saved avatar use `hoodie_boy`. Customization inside an embedded session applies only to that play session.
-- Completed workdays, challenge counts, skills explored, and reflections appear in Profile. The site stores them alongside tutorial completion, mute preference, and optional desk quiz progress in browser storage keyed to the Supabase account ID. The current backend has no career-results store. Results stay on the browser that saved them, and leaving during an unfinished workday resets that workday when the game reopens.
+- Completed workdays, challenge counts, skills explored, and reflections appear in Profile. The site stores them alongside tutorial completion, language and mute preferences, and optional desk quiz progress in browser storage keyed to the Supabase account ID. Results stay in the browser that saved them. Leaving during an unfinished workday resets that workday when the game reopens.
 
 Headless Chrome checks over localhost with mock Supabase accounts covered deferred loading, timeout and Retry, all twelve avatars, first-time and returning tutorials, all three workdays, schedule updates, medical documents and quizzes, a software desk quiz, architecture cost questions, breaks and energy, mute, reflections, account isolation, keyboard movement, and navigation. The host and frame fit a 320 px mobile viewport without horizontal overflow. Vercel production and live Supabase authentication still need a deployed build to verify.
 
 ## Hackathon Build Plan & Demo Checklist
 
 * **Time Allocation:** Setup & Planning (10%), Core Build (50%), Game / Day-in-the-Life (20%), Polish & Bug Fixing (10%), Demo Prep (10%) — with a **feature freeze at ~80%** of available time.
-* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches & compatibility → explore/sort careers by salary & check the pathway → compare up to three careers → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.
+* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches → explore/sort careers by salary & check the pathway → compare up to three careers → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.
