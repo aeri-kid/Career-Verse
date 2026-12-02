@@ -18,7 +18,7 @@ Students often choose academic tracks and future careers with little practical i
 
 1. **MBTI Onboarding & Profile Dashboard:** Create an account and complete the profile setup (including an MBTI selector, test link, and avatar picker) to enter the app and view the Dashboard showing `UserName Profile`, `MBTI`, `Your Top Match` cards, `Career Compatibility` percentage, and a `Start Simulation` shortcut.
 2. **Career Explorer:** Explore six illustrated categories from Supabase. Search and filter careers, flip their cards for education pathways and role details, and view the lowest and highest listed incomes by region.
-3. **Day-in-the-Life Simulator:** Pick a career from the job dropdown and step through an interactive workday scenario (5–7 scenes, 2–3 choices per scene).
+3. **Mini-game:** Explore a simulated workday in Hospital, Software Engineering, or Architecture from the signed-in Mini-game tab.
 4. **Career Comparison:** Save up to three careers from different categories in the comparison tray and view their details and salary ranges side by side. Salary ranges use listed U.S. salaries in USD.
 
 ---
@@ -26,74 +26,22 @@ Students often choose academic tracks and future careers with little practical i
 ## Tech Stack & Budget Strategy
 
 Designed to stay within a **$0–$20 total hackathon budget**:
-* **Frontend & API Routes:** Next.js (App Router) + Tailwind CSS (hosted on **Vercel** Free Hobby Tier)
+* **Frontend:** Static HTML, CSS, and JavaScript served directly from the repository root. The app can be deployed to Vercel as a static site.
 * **Auth & Database:** **Supabase** Free Tier (Authentication + PostgreSQL storage + cached AI outputs)
 * **AI Layer:** Fast, low-cost LLM via server-side API routes with response caching in Supabase and deterministic JSON fallbacks
 * **Design:** Figma / Canva (Free Student Plans)
 
 ---
 
-## Project Structure
+## Run Locally
 
-```text
-careerverse/
-├── app/
-│   ├── (auth)/
-│   │   └── login/page.tsx          # Sign In / Log In
-│   ├── (dashboard)/
-│   │   ├── layout.tsx              # Shared sidebar + top bar (EN, Dark Mode, Profile)
-│   │   ├── page.tsx                # Dashboard (Profile, Top Matches, Compatibility, Simulator CTA)
-│   │   ├── explorer/page.tsx       # Career Explorer + High School->University->Workspace + Salary & Sorting
-│   │   ├── simulator/page.tsx      # Day-in-the-Life interactive scenario player
-│   │   ├── comparison/page.tsx     # Compare 2 Careers + AI Recommendation (CA1 / CA2)
-│   │   └── settings/page.tsx       # Settings & MBTI editor
-│   └── api/
-│       ├── compare/route.ts        # AI Career Comparison endpoint (cached + fallback)
-│       └── simulate/route.ts       # AI Story Scene endpoint (cached + fallback)
-├── data/
-│   ├── careers.json                # Seed data for 5-8 researched careers
-│   └── fallback-story.json         # Deterministic 5-7 scene story for demo reliability
-├── lib/
-│   ├── supabase.ts                 # Supabase client helpers
-│   └── ai.ts                       # LLM wrapper + prompt templates + schema validation
-├── AGENTS.md
-├── progress.md
-├── README.md
-└── spec.md
-```
-
----
-
-## Quick Start
-
-### 1. Clone & Install
+From the repository root, run the static site over HTTP.
 
 ```bash
-git clone <your-repo-url>
-cd careerverse
-npm install
+python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env.local` (never commit `.env.local` to GitHub):
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-AI_API_KEY=your_llm_api_key
-```
-
-### 3. Run Locally
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
----
+Open [the local site](http://127.0.0.1:3000). For Vercel, use the **Other** framework preset, the repository root, and a blank build command. Serve the site and the `art/` directory together so the game iframe shares the site's origin.
 
 ## Supabase Signup Setup
 
@@ -118,6 +66,15 @@ Configure read-only Row Level Security (`SELECT`) policies for the authenticated
 The Explorer uses existing Supabase category IDs to associate careers with their category artwork. Card descriptions, responsibilities, skills, and work environments are editorial content in `career-details.js`. The comparison tray saves up to three career selections in the current browser for each signed-in account.
 
 ---
+
+## Mini-game Integration
+
+- `index.html` uses the existing Mini-game tab and Home shortcut. `app.js` creates the iframe only when the signed-in game page opens, then removes it when the user leaves or signs out. `styles.css` sizes it below the existing navigation and keeps scrolling inside the game.
+- `art/game/FuturiSIM_welcome.html?embedded=1` hosts the supplied game and its original artwork. The app checks the sender's origin and iframe window before replying to `futurisim:request-profile` with the display name, avatar ID, and valid optional skin and hair hex values. It reuses the existing site loader and fade transition until `futurisim:ready`. Asset failures and a 12-second timeout show a Retry button.
+- The avatar mapping uses the same ID on both sides for all twelve avatars: `chemistry_boy`, `chemistry_girl`, `doctor_boy`, `doctor_girl`, `engineer_boy`, `engineer_girl`, `hoodie_boy`, `hoodie_girl`, `lawyer_boy`, `lawyer_girl`, `office_boy`, and `office_girl`. Older profiles without a saved avatar use `hoodie_boy`. Customization inside an embedded session applies only to that play session.
+- Completed workdays, challenge counts, skills explored, and reflections appear in Profile. The site stores them alongside tutorial completion, mute preference, and optional desk quiz progress in browser storage keyed to the Supabase account ID. The current backend has no career-results store. Results stay on the browser that saved them, and leaving during an unfinished workday resets that workday when the game reopens.
+
+Headless Chrome checks over localhost with mock Supabase accounts covered deferred loading, timeout and Retry, all twelve avatars, first-time and returning tutorials, all three workdays, schedule updates, medical documents and quizzes, a software desk quiz, architecture cost questions, breaks and energy, mute, reflections, account isolation, keyboard movement, and navigation. The host and frame fit a 320 px mobile viewport without horizontal overflow. Vercel production and live Supabase authentication still need a deployed build to verify.
 
 ## Hackathon Build Plan & Demo Checklist
 

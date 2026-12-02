@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Integrated the supplied FuturiSIM career game into the signed-in Mini-game tab with the shared site loader, profile avatars, and browser-local results under Profile
+- [x] Verified the three workdays, all twelve avatars, account isolation, navigation, mobile width, and loading timeout and retry in local Chrome with mock accounts
 - [x] Added an email link placeholder for reporting website errors in Help
 - [x] Added a twelve-avatar selection wall to onboarding and profile settings, updated the Myanmar location and education questions, and displayed selected avatars across the signed-in app
 - [x] Applied soft pink light-mode title bars in Job Explorer and Comparison
@@ -54,6 +56,7 @@
 - [x] Added editable profile name and MBTI settings, retained Google’s name as the initial profile name, and displayed the top three matches on Home and Profile
 
 ## In Progress
+- [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
 - [ ] Verifying authenticated Supabase row visibility/RLS and seeding the career and MBTI match tables
 - [ ] Selecting 5–8 careers and splitting research across the team
 
