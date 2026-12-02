@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Kept the Mini-game language switch in a fixed header position as English and Burmese labels reflow
 - [x] Added the English/Burmese switch to the Mini-game, localized all three career paths, sample documents, reference notes and tutorials, and adjusted Burmese text for small screens
 - [x] Added a circular touch joystick and an on-map Interact button, and removed the Mini-game’s bottom control strip
 - [x] Added outward and inward arrow controls for Mini-game fullscreen, with a viewport fallback for browsers that block native fullscreen

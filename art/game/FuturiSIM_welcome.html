@@ -48,6 +48,14 @@
     .casegrid { grid-template-columns: minmax(0, 1fr); }
     .dialog { max-height: calc(100dvh - 30px); overflow-wrap: anywhere; }
 }
+body > header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    block-size: 72px;
+    padding-block: 8px;
+}
+body > header .tag { font-size: clamp(.65rem, 2.5vw, .75rem); }
+body > header .spacer { display: none; }
 .game-language {
     --entry-border: #7083a6;
     --entry-raised: #182235;
@@ -57,10 +65,29 @@
 }
 .game-language button { line-height: 1; }
 .game-language button:is(:hover, :focus-visible) { background: var(--entry-raised); }
-#introCard > .game-language { display: flex; justify-content: flex-end; }
-.dialog-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+#introCard > .game-language {
+    position: fixed;
+    inset: 12px 12px auto auto;
+}
+#introCard { margin-top: 36px; }
+#timeline > .timecell { border-left: 0; }
+#timeline > .game-language {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 0 0 6px;
+    border-left: 0;
+}
+.modal { align-items: start; }
+.dialog-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+.dialog-heading .game-language { grid-column: 2; grid-row: 1; }
 .dialog-heading h2 { min-width: 0; margin: 0; font-size: clamp(1.05rem, 4vw, 1.5rem); }
-.dialog { overflow-wrap: anywhere; }
+.dialog { overflow-wrap: anywhere; scrollbar-gutter: stable; }
 .hud > * { max-width: 100%; }
 .codepanel, .deskgrid > *, .casegrid > * { min-width: 0; }
 .codepanel pre { overflow: auto; }
@@ -76,19 +103,22 @@ html[lang="my"] :is(.dialog, #timeline b) { overflow-wrap: normal; }
 html[lang="my"] #introWelcome h1 { font-size: clamp(1.15rem, 4vw, 2rem); }
 html[lang="my"] #timeline b { font-size: clamp(.75rem, 2.5vw, .92rem); line-height: 1.7; }
 html[lang="my"] #timelineClock { font-size: clamp(.8rem, 3vw, 1.05rem) !important; }
-html[lang="my"] :is(.hud button, #interact, #timelineFull) { font-size: clamp(.75rem, 2.7vw, .9rem); }
+.hud button, #timelineFull { font-size: clamp(.75rem, 2.7vw, .9rem); }
+html[lang="my"] #interact { font-size: clamp(.75rem, 2.7vw, .9rem); }
 html[lang="my"] #timelineFull { white-space: normal; }
 @media (max-width: 600px) {
     #timeline { grid-template-columns: minmax(62px, .7fr) repeat(2, minmax(0, 1fr)); }
     .hud { gap: 7px; padding: 8px; }
     .hud button { padding: 5px 7px; }
     .dialog { padding: 14px; }
+    .dialog-heading { grid-template-columns: minmax(0, 1fr); }
+    .dialog-heading .game-language { grid-column: 1; justify-self: end; }
     .game-language .language-switch { font-size: .72rem; }
     html[lang="my"] .docline { flex-direction: column; gap: 2px; padding-block: 8px; }
     html[lang="my"] .docline > span { font-size: .82rem; }
     html[lang="my"] .docpaper { font-size: .9rem; }
 }
-</style></head><body><section id="gameIntro" role="dialog" aria-modal="true" aria-label="Welcome to FuturiSIM"><div id="introCard"><div class="game-language"></div><div class="logo">FuturiSIM</div><div id="introLoading" role="status"><p class="pixel">LOADING YOUR FUTURE...</p><div class="loadingTrack" aria-hidden="true"><i></i></div></div><div id="introWelcome" hidden><h1>WELCOME!<br>EXPLORE YOUR FUTURE.</h1><img id="introAvatar" alt="Your selected game character"><div id="introName"></div><p>Three careers. Three worlds. One future full of possibilities.</p><button class="primary pixel" id="introEnter">START EXPLORING ▶</button></div></div></section><header><span class="logo">FuturiSIM</span><span class="tag">YOUR FUTURE • ONE DAY AT A TIME</span><span class="spacer"></span></header><main><section class="timeline" id="timeline" aria-label="Always visible career schedule" aria-live="polite"><div class="timecell"><small>IN-GAME TIME</small><b id="timelineClock">LOBBY</b><span id="timelineProgress">Choose a career</span></div><div class="nowcell"><small>▶ CURRENT TASK</small><b id="nowTask">Choose your career desk</b></div><div class="nextcell"><small>UP NEXT →</small><b id="nextTask">Start your working day</b></div><button id="timelineFull" type="button" title="View full daily schedule">▤ Full schedule</button></section><div class="hud"><img id="portrait" alt="Player avatar"><div class="identity"><b id="name"></b><br><small id="role"></small></div><div><small>ENERGY <b id="energyText">100%</b></small><div class="energy"><i id="energyBar"></i></div></div><div class="spacer"></div><b id="clock" class="pixel">09:00</b><button id="customize">Avatar</button><button id="sound" aria-label="Toggle sound">🔊</button><button id="help">Tutorial</button><button id="home" hidden>Career lobby</button><button id="medicalLibrary">▤ Medical library</button><button id="deskQuizzes" hidden>⌨ Desk Quizzes</button><div class="game-language"></div></div><div class="stage"><canvas id="world" width="1200" height="896" aria-label="Top-down career simulation map"></canvas><div id="toast" class="toast"></div><div id="joystick" aria-hidden="true"><span id="joystickThumb"></span></div><button id="interact" class="primary" type="button">Interact</button></div><div class="objective"><div><small> CURRENT OBJECTIVE </small><br><strong id="objective"></strong><br><small id="hint"></small></div></div></main><div class="modal" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog-heading"><h2 id="modalTitle"></h2><div class="game-language"></div></div><div id="modalBody"></div><div class="footer" id="modalFooter"></div></section></div>
+</style></head><body><section id="gameIntro" role="dialog" aria-modal="true" aria-label="Welcome to FuturiSIM"><div id="introCard"><div class="game-language"></div><div class="logo">FuturiSIM</div><div id="introLoading" role="status"><p class="pixel">LOADING YOUR FUTURE...</p><div class="loadingTrack" aria-hidden="true"><i></i></div></div><div id="introWelcome" hidden><h1>WELCOME!<br>EXPLORE YOUR FUTURE.</h1><img id="introAvatar" alt="Your selected game character"><div id="introName"></div><p>Three careers. Three worlds. One future full of possibilities.</p><button class="primary pixel" id="introEnter">START EXPLORING ▶</button></div></div></section><header><span class="logo">FuturiSIM</span><span class="tag">YOUR FUTURE • ONE DAY AT A TIME</span><span class="spacer"></span></header><main><section class="timeline" id="timeline" aria-label="Always visible career schedule"><div class="game-language"></div><div class="timecell" aria-live="polite"><small>IN-GAME TIME</small><b id="timelineClock">LOBBY</b><span id="timelineProgress">Choose a career</span></div><div class="nowcell" aria-live="polite"><small>▶ CURRENT TASK</small><b id="nowTask">Choose your career desk</b></div><div class="nextcell" aria-live="polite"><small>UP NEXT →</small><b id="nextTask">Start your working day</b></div><button id="timelineFull" type="button" title="View full daily schedule">▤ Full schedule</button></section><div class="hud"><img id="portrait" alt="Player avatar"><div class="identity"><b id="name"></b><br><small id="role"></small></div><div><small>ENERGY <b id="energyText">100%</b></small><div class="energy"><i id="energyBar"></i></div></div><div class="spacer"></div><b id="clock" class="pixel">09:00</b><button id="customize">Avatar</button><button id="sound" aria-label="Toggle sound">🔊</button><button id="help">Tutorial</button><button id="home" hidden>Career lobby</button><button id="medicalLibrary">▤ Medical library</button><button id="deskQuizzes" hidden>⌨ Desk Quizzes</button></div><div class="stage"><canvas id="world" width="1200" height="896" aria-label="Top-down career simulation map"></canvas><div id="toast" class="toast"></div><div id="joystick" aria-hidden="true"><span id="joystickThumb"></span></div><button id="interact" class="primary" type="button">Interact</button></div><div class="objective"><div><small> CURRENT OBJECTIVE </small><br><strong id="objective"></strong><br><small id="hint"></small></div></div></main><div class="modal" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog-heading"><h2 id="modalTitle"></h2><div class="game-language"></div></div><div id="modalBody"></div><div class="footer" id="modalFooter"></div></section></div>
 <template id="gameLanguageSwitch">
     <button class="language-switch" type="button" role="switch" aria-checked="false" aria-label="Myanmar language">
         <span lang="en" aria-hidden="true">ENGLISH</span>
