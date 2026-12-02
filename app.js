@@ -139,7 +139,7 @@ const burmeseTranslations = {
     "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။ ကိုယ်စားပြုပုံ ပြောင်းရန် ပရိုဖိုင်ပုံဘေးရှိ ခဲတံခလုတ်ကို နှိပ်ပါ။",
     "Choose a category, then search or sort its careers. Flip a career card to read its responsibilities and education pathway. All career salaries below the category cards lists the lowest and highest U.S. incomes in USD. A missing amount is marked Not listed.": "ကဏ္ဍတစ်ခုကို ရွေးပြီး အလုပ်အကိုင်များကို ရှာဖွေပါ သို့မဟုတ် စီပါ။ တာဝန်များနှင့် ပညာရေးလမ်းကြောင်းကို ဖတ်ရန် အလုပ်အကိုင်ကတ်ကို လှန်ပါ။ ကဏ္ဍကတ်များအောက်ရှိ လစာစာရင်းတွင် အမေရိကန်၏ အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးဝင်ငွေများကို USD ဖြင့် ပြသပါသည်။ ဒေတာမရှိသော ပမာဏကို မဖော်ပြထားပါဟု ပြသပါသည်။",
     "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
-    "Open Mini-game and choose Hospital, Software Engineering, or Architecture. Follow the schedule and use the top navigation to return to other pages.": "ဂိမ်းတိုကို ဖွင့်ပြီး ဆေးရုံ၊ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ သို့မဟုတ် ဗိသုကာကို ရွေးပါ။ အချိန်ဇယားအတိုင်း လုပ်ဆောင်ပြီး အခြားစာမျက်နှာများသို့ ပြန်ရန် အပေါ်ရှိ မီနူးကို သုံးပါ။",
+    "Open Mini-game and choose Hospital, Software Engineering, or Architecture. Use the in-game ENGLISH / မြန်မာ switch to change the language of the tutorials, documents, and tasks. On a phone, drag the circular joystick to move and tap Interact near a desk or task marker.": "ဂိမ်းတိုကို ဖွင့်ပြီး ဆေးရုံ၊ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ သို့မဟုတ် ဗိသုကာကို ရွေးပါ။ ကစားနည်း၊ စာရွက်စာတမ်းများနှင့် တာဝန်များ၏ ဘာသာစကားကို ဂိမ်းထဲရှိ ENGLISH / မြန်မာ ခလုတ်ဖြင့် ပြောင်းနိုင်ပါသည်။ ဖုန်းတွင် စက်ဝိုင်းပုံ လှုပ်ရှားခလုတ်ကို ဆွဲ၍ ရွေ့လျားပါ။ စားပွဲ သို့မဟုတ် တာဝန်အမှတ်အသား နားရောက်လျှင် «လုပ်ဆောင်မည်» ကို နှိပ်ပါ။",
     "The mini-game couldn't load. Please try again.": "ဂိမ်းတိုကို ဖွင့်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
     "Enter fullscreen": "မျက်နှာပြင်အပြည့် ဖွင့်ရန်",
     "Exit fullscreen": "မျက်နှာပြင်အပြည့်မှ ထွက်ရန်",
@@ -1517,7 +1517,7 @@ const gameError = document.querySelector("#game-error");
 const gameToolbar = document.querySelector("#game-toolbar");
 const gameFullscreen = document.querySelector("#game-fullscreen");
 const gameStorageKeys = [
-    "futurisim.tutorial", "futurisim.muted",
+    "futurisim.tutorial", "futurisim.muted", "futurisim.language",
     "futurisim.software.desk", "futurisim.results"
 ];
 let gameSession = null;
@@ -1673,7 +1673,7 @@ function mountGame() {
         const data = event.data;
         if (data?.type === "futurisim:request-profile" && !profileSent) {
             profileSent = true;
-            frame.contentWindow.postMessage({ type: "futurisim:profile", profile, progress }, location.origin);
+            frame.contentWindow.postMessage({ type: "futurisim:profile", profile, progress, language: currentLanguage }, location.origin);
         } else if (data?.type === "futurisim:ready" && profileSent && !session.ready) {
             session.ready = true;
             window.clearTimeout(session.timeout);
