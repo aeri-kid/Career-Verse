@@ -474,6 +474,14 @@
 
             <section class="page-view" id="game-page" aria-labelledby="game-title" hidden>
                 <h1 id="game-title" class="sr-only" tabindex="-1" data-i18n="Mini-game">Mini-game</h1>
+                <div class="game-toolbar" id="game-toolbar" hidden>
+                    <button class="game-fullscreen" id="game-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path class="game-expand-icon" d="M9 4H4v5m0-5 6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m10 1v5h-5m5 0-6-6"/>
+                            <path class="game-collapse-icon" d="M4 4l6 6m-5 0h5V5m10-1-6 6m5 0h-5V5M4 20l6-6m-5 0h5v5m10 1-6-6m5 0h-5v5"/>
+                        </svg>
+                    </button>
+                </div>
                 <div id="game-error" hidden>
                     <p role="alert" data-i18n="The mini-game couldn't load. Please try again.">The mini-game couldn't load. Please try again.</p>
                     <button class="world-button" id="retry-game" type="button" data-i18n="Retry">Retry</button>
