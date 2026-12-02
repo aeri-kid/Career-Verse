@@ -1,0 +1,47 @@
+.language-switch {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    flex: 0 0 auto;
+    inline-size: 8.125rem;
+    block-size: 36px;
+    padding: 3px;
+    border: 1px solid var(--entry-border);
+    border-radius: 999px;
+    background: var(--entry-raised);
+    color: var(--entry-muted);
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.language-switch::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px auto 3px 3px;
+    width: calc((100% - 6px) / 2);
+    border-radius: inherit;
+    background: var(--entry-accent);
+    transition: transform .2s ease;
+}
+
+.language-switch span {
+    padding-inline: 2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.language-switch span[lang="en"] { font-family: "Pixelify Sans", ui-monospace, monospace; }
+.language-switch span[lang="my"] { font-family: "Noto Sans Myanmar", sans-serif; }
+.language-switch[aria-checked="true"]::before { transform: translateX(100%); }
+.language-switch[aria-checked="false"] span[lang="en"],
+.language-switch[aria-checked="true"] span[lang="my"] { color: var(--entry-bg); }
+@media (max-width: 600px) {
+    .game-language .language-switch { inline-size: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .language-switch::before { transition: none; }
+}
