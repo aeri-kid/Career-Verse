@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2"
   }
