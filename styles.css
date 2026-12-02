@@ -965,6 +965,52 @@ html[data-theme="dark"] .help-page {
 #workspace:has(#game-page.active) { padding-bottom: 0; }
 #workspace:has(#game-page.active) #comparison-tray { display: none; }
 #game-error { padding-block: 24px; }
+.game-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    background: #101522;
+    padding: 4px 8px;
+}
+
+.game-toolbar[hidden] { display: none; }
+
+.game-fullscreen {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #26354e;
+    color: #f4f5ff;
+    border: 2px solid #4b5e80;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.game-fullscreen:is(:hover, :focus-visible) { border-color: #99f5c8; }
+.game-collapse-icon,
+.game-fullscreen.is-expanded .game-expand-icon { display: none; }
+.game-fullscreen.is-expanded .game-collapse-icon { display: inline; }
+
+#game-page:is(:fullscreen, .is-viewport-expanded) {
+    display: flex;
+    flex-direction: column;
+    background: #101522;
+}
+
+#game-page.is-viewport-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+body:has(#game-page.is-viewport-expanded) { overflow: hidden; }
+
+#game-page:is(:fullscreen, .is-viewport-expanded) .game-frame {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
 .game-frame {
     display: block;
     width: 100%;

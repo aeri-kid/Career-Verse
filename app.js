@@ -141,6 +141,8 @@ const burmeseTranslations = {
     "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
     "Open Mini-game and choose Hospital, Software Engineering, or Architecture. Follow the schedule and use the top navigation to return to other pages.": "ဂိမ်းတိုကို ဖွင့်ပြီး ဆေးရုံ၊ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ သို့မဟုတ် ဗိသုကာကို ရွေးပါ။ အချိန်ဇယားအတိုင်း လုပ်ဆောင်ပြီး အခြားစာမျက်နှာများသို့ ပြန်ရန် အပေါ်ရှိ မီနူးကို သုံးပါ။",
     "The mini-game couldn't load. Please try again.": "ဂိမ်းတိုကို ဖွင့်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
+    "Enter fullscreen": "မျက်နှာပြင်အပြည့် ဖွင့်ရန်",
+    "Exit fullscreen": "မျက်နှာပြင်အပြည့်မှ ထွက်ရန်",
     "Retry": "ထပ်ကြိုးစားပါ",
     "Completed mini-game experiences": "ပြီးဆုံးထားသော ဂိမ်းတို အတွေ့အကြုံများ",
     "Challenges completed: %count%": "ပြီးဆုံးထားသော စိန်ခေါ်မှုများ: %count%",
@@ -477,6 +479,7 @@ function applyLanguage(language) {
         toggle.setAttribute("aria-checked", String(currentLanguage === "my"));
     });
 
+    updateGameFullscreen();
     applyTheme(document.documentElement.dataset.theme);
     localizeProfileControls();
     if (activeUser) renderAccountProfile();
@@ -1511,6 +1514,8 @@ renderComparison();
 
 const gamePage = document.querySelector("#game-page");
 const gameError = document.querySelector("#game-error");
+const gameToolbar = document.querySelector("#game-toolbar");
+const gameFullscreen = document.querySelector("#game-fullscreen");
 const gameStorageKeys = [
     "futurisim.tutorial", "futurisim.muted",
     "futurisim.software.desk", "futurisim.results"
@@ -1556,6 +1561,55 @@ function renderGameResults() {
     section.hidden = !list.childElementCount;
 }
 
+function updateGameFullscreen() {
+    const expanded = document.fullscreenElement === gamePage || gamePage.classList.contains("is-viewport-expanded");
+    const label = t(expanded ? "Exit fullscreen" : "Enter fullscreen");
+    gameFullscreen.classList.toggle("is-expanded", expanded);
+    gameFullscreen.setAttribute("aria-label", label);
+    gameFullscreen.title = label;
+}
+
+function exitGameFullscreen() {
+    gamePage.classList.remove("is-viewport-expanded");
+    if (document.fullscreenElement === gamePage) {
+        return document.exitFullscreen().catch(updateGameFullscreen);
+    }
+    updateGameFullscreen();
+}
+
+gameFullscreen.addEventListener("click", async () => {
+    if (!gameSession?.ready) return;
+    if (gameFullscreen.classList.contains("is-expanded")) {
+        await exitGameFullscreen();
+        return;
+    }
+
+    const session = gameSession;
+    if (document.fullscreenEnabled && gamePage.requestFullscreen) {
+        try {
+            await gamePage.requestFullscreen();
+            if (gameSession !== session) await exitGameFullscreen();
+            return;
+        } catch {
+            // Browser policy or device support can prevent native fullscreen.
+        }
+    }
+    if (gameSession === session) {
+        gamePage.classList.add("is-viewport-expanded");
+        updateGameFullscreen();
+    }
+});
+
+function handleGameFullscreenEscape(event) {
+    if (event.key === "Escape" && gamePage.classList.contains("is-viewport-expanded")) {
+        exitGameFullscreen();
+    }
+}
+
+document.addEventListener("keydown", handleGameFullscreenEscape);
+document.addEventListener("fullscreenchange", updateGameFullscreen);
+updateGameFullscreen();
+
 function closeGame() {
     if (!gameSession) return;
     const { frame, controller, timeout, resize, ready } = gameSession;
@@ -1563,6 +1617,8 @@ function closeGame() {
     window.clearTimeout(timeout);
     controller.abort();
     resize.disconnect();
+    exitGameFullscreen();
+    gameToolbar.hidden = true;
     frame.remove();
     if (!ready) finishLoading();
 }
@@ -1622,6 +1678,8 @@ function mountGame() {
             session.ready = true;
             window.clearTimeout(session.timeout);
             frame.inert = false;
+            gameToolbar.hidden = false;
+            frame.contentDocument?.addEventListener("keydown", handleGameFullscreenEscape, { signal: controller.signal });
             finishLoading();
             frame.contentDocument?.querySelector("#introEnter")?.focus({ preventScroll: true });
         } else if (data?.type === "futurisim:error" && !session.ready) {
@@ -1639,6 +1697,7 @@ function mountGame() {
     frame.src = "art/game/FuturiSIM_welcome.html?embedded=1";
     gamePage.append(frame);
     resize.observe(entryHeader);
+    resize.observe(gameToolbar);
 }
 
 function openGame() {
