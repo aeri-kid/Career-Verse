@@ -52,21 +52,8 @@ async function loadExplorerCatalog() {
 
     const categories = (categoryRows.data || []).map(({ id, name }) => ({ id: String(id), name }));
     const categoryNames = new Map(categories.map(({ id, name }) => [id, name]));
-    const catalogCareers = (careerRows.data || []).map((row) => ({
-        id: `catalog:${row.id}`,
-        categoryId: String(row.category_id),
-        category: categoryNames.get(String(row.category_id)),
-        slug: row.slug,
-        name: row.title,
-        rank: row.category_rank,
-        description: row.description,
-        responsibilities: row.description,
-        growth: row.demand_growth_pct,
-        projectionStart: row.projection_start_year,
-        projectionEnd: row.projection_end_year,
-        geography: row.projection_geography,
-        simulation: careerSimulations.get(row.slug)
-    }));
+    const catalogCareers = (careerRows.data || []).map((row) =>
+        catalogCareer(row, categoryNames.get(String(row.category_id))));
     explorerCatalog = {
         categories,
         careers: catalogCareers,
@@ -81,6 +68,24 @@ async function loadExplorerCatalog() {
     explorerLoading = false;
     renderCareers();
     renderComparison();
+}
+
+function catalogCareer(row, category) {
+    return {
+        id: `catalog:${row.id}`,
+        categoryId: String(row.category_id),
+        category,
+        slug: row.slug,
+        name: row.title,
+        rank: row.category_rank,
+        description: row.description,
+        responsibilities: row.description,
+        growth: row.demand_growth_pct,
+        projectionStart: row.projection_start_year,
+        projectionEnd: row.projection_end_year,
+        geography: row.projection_geography,
+        simulation: careerSimulations.get(row.slug)
+    };
 }
 
 function worldArt(categoryId) {
@@ -214,21 +219,26 @@ function renderGrowth(career) {
     </div>`;
 }
 
+function renderCareerArt(career) {
+    const art = worldArt(career.categoryId);
+    const variant = Number(career.id.split(":")[1]) % 6;
+    return `<div class="collectible-art">
+        <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88">
+        <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
+    </div>`;
+}
+
 function renderCareerCard(career, flipped) {
     const id = escapeHTML(career.id);
     const detailId = `details-${id}`;
     const name = escapeHTML(career.name);
     const art = worldArt(career.categoryId);
-    const variant = Number(career.id.split(":")[1]) % 6;
     const suggestions = explorerCatalog.mbti.filter(({ category_id }) => String(category_id) === career.categoryId)
         .map(({ mbti_type }) => mbti_type).join(", ");
-    return `<article class="collectible-card${flipped ? " is-flipped" : ""}" data-world="${art}" data-career="${id}" aria-label="${name}">
+    return `<article class="collectible-card${flipped ? " is-flipped" : ""}" data-world="${art}" data-career="${id}" tabindex="-1" aria-label="${name}">
         <div class="collectible-turn">
             <div class="collectible-face collectible-front"${flipped ? ' inert aria-hidden="true"' : ""}>
-                <div class="collectible-art">
-                    <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88">
-                    <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
-                </div>
+                ${renderCareerArt(career)}
                 <div class="collectible-front-copy">
                     <span class="world-category">${escapeHTML(t("Category rank"))} #${career.rank}</span>
                     <h2>${name}</h2>
@@ -251,7 +261,7 @@ function renderCareerCard(career, flipped) {
     </article>`;
 }
 
-function selectCategory(id) {
+function selectCategory(id, careerId) {
     const previous = selectedCategoryId;
     selectedCategoryId = id;
     document.querySelector("#career-search").value = "";
@@ -259,7 +269,13 @@ function selectCategory(id) {
     document.querySelector("#career-grid").replaceChildren();
     renderCareers();
     if (!document.querySelector("#category-detail").hidden) {
-        document.querySelector("#category-title").focus();
+        const career = careerId && document.getElementById(`details-${careerId}`)?.closest(".collectible-card");
+        if (career) {
+            career.focus({ preventScroll: true });
+            career.scrollIntoView({ block: "center" });
+        } else {
+            document.querySelector("#category-title").focus();
+        }
     } else {
         const previousTile = [...document.querySelectorAll("[data-category]")].find((tile) => tile.dataset.category === previous);
         (previousTile || document.querySelector("#category-breadcrumb")).focus();

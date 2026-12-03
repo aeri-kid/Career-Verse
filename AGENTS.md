@@ -8,6 +8,7 @@
 - **Build only what is requested** for the current feature/screen. Do not add unrequested libraries or over-engineer.
 - **Career Explorer data:** Read the existing `careers`, `career_categories`, `category_mbti`, `job_demand_rankings`, and `research_sources` tables. Use the populated catalog without recreating tables, reseeding data, or changing authentication.
 - **Career Explorer presentation:** Keep the six illustrated category designs. Display the Myanmar 2026 leaderboard separately from employment growth projections. Label each projection with its geography and years.
+- **Profile recommendations:** Use the existing Profile section and the populated `mbti_career_recommendations` table. Show three ranked suggestions for the saved MBTI, reuse Explorer art and growth labels, and link each match to its career. Keep the suggestions exploratory and leave the database schema intact.
 - **Shared Navigation & Top Bar:**
   - Sidebar: `Home`, `Career Explorer`, `Day-in-the-Life`, `Comparison`, plus `Settings & MBTI`, `Log Out`, `Help` (and optional mascot/picture area).
   - Top bar: Language selector (`EN` default), Dark mode toggle, and Profile shortcut.
