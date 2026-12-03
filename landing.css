@@ -61,7 +61,21 @@ body { background: var(--entry-bg); }
     align-items: center;
 }
 .entry-nav { min-height: 74px; gap: 14px; justify-content: space-between; }
-.entry-links { min-width: 0; gap: 5px; overflow-x: auto; }
+.entry-links {
+    --nav-scroll-thumb: color-mix(in srgb, var(--entry-muted) 55%, var(--entry-header));
+    min-width: 0;
+    gap: 5px;
+    overflow-x: auto;
+    padding-block: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--nav-scroll-thumb) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+    .entry-links { scrollbar-width: auto; scrollbar-color: auto; }
+    .entry-links::-webkit-scrollbar { height: 4px; }
+    .entry-links::-webkit-scrollbar-thumb { background: var(--nav-scroll-thumb); border-radius: 4px; }
+    .entry-links::-webkit-scrollbar-track { background: transparent; }
+}
 .entry-links > :is(a, button) { flex: 0 0 auto; }
 .entry-header .entry-links :focus-visible { outline-offset: -3px; }
 .entry-nav > .entry-actions { flex-shrink: 0; row-gap: 5px; }

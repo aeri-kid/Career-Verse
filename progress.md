@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Slimmed the navigation scrollbar and added clearance below the labels
 - [x] Placed Explorer rankings beside the categories on desktop and kept Help reachable in the scrollable navigation
 - [x] Added a desktop Interact keyboard hint and close buttons to the Mini-game Avatar and Schedule popups
 - [x] Illustrated 90 role-specific pixel characters and shared the portraits between Career Explorer and Profile
