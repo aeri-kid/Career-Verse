@@ -230,7 +230,7 @@ html[data-theme="light"] :is(.entry-profile, .signed-in-hero .home-profile-panel
 .entry-identity { display: flex; align-items: center; gap: 12px; }
 .entry-identity img { image-rendering: pixelated; }
 
-.entry-worlds { margin-top: 34px; }
+.entry-worlds, .entry-landing > .public-leaderboard { margin-top: 34px; }
 .entry-worlds-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; }
 .entry-worlds h2 { margin: 0; color: var(--entry-text); font-size: 2rem; }
 #public-worlds-motion { cursor: pointer; }
