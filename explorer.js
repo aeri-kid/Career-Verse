@@ -8,14 +8,79 @@ const categoryWorlds = {
     6: { art: "society", description: "Teach, inform, and help communities make better decisions." }
 };
 
-let careerCategories = [];
-let selectedCategoryId = null;
 let comparisonSelection = [];
+let selectedCategoryId = null;
+let explorerCatalog = null;
+let explorerLoading = false;
+let explorerRequest = 0;
+let rankingsExpanded = false;
 
-function categoriesFromCareers(catalog) {
-    const categories = new Map(catalog.filter(({ categoryId }) => categoryId)
-        .map(({ categoryId, category }) => [categoryId, { id: categoryId, name: category }]));
-    return [...categories.values()].sort((a, b) => Number(a.id) - Number(b.id));
+const careerSimulations = new Map([
+    ["software-developers-1", "software"],
+    ["physicians-and-surgeons-4", "hospital"]
+]);
+
+function resetExplorer() {
+    explorerRequest += 1;
+    explorerCatalog = null;
+    explorerLoading = false;
+    rankingsExpanded = false;
+    selectedCategoryId = null;
+    document.querySelector("#career-search").value = "";
+    document.querySelector("#career-sort").value = "rank";
+}
+
+async function loadExplorerCatalog() {
+    const request = ++explorerRequest;
+    explorerLoading = true;
+    renderCareers();
+    const read = async (query) => {
+        try {
+            return await query;
+        } catch {
+            return { error: true };
+        }
+    };
+    const [careerRows, categoryRows, mbtiRows, rankings, sources] = await Promise.all([
+        read(supabaseClient.from("careers").select("id,category_id,title,category_rank,description,demand_growth_pct,projection_start_year,projection_end_year,projection_geography,slug").order("category_id").order("category_rank")),
+        read(supabaseClient.from("career_categories").select("id,name").order("id")),
+        read(supabaseClient.from("category_mbti").select("category_id,mbti_type").order("mbti_type")),
+        read(supabaseClient.from("job_demand_rankings").select("rank,job_field").eq("country", "Myanmar").eq("data_year", 2026).order("rank").limit(10)),
+        read(supabaseClient.from("research_sources").select("id,name,url,notes").order("id"))
+    ]);
+    if (request !== explorerRequest) return;
+
+    const categories = (categoryRows.data || []).map(({ id, name }) => ({ id: String(id), name }));
+    const categoryNames = new Map(categories.map(({ id, name }) => [id, name]));
+    const catalogCareers = (careerRows.data || []).map((row) => ({
+        id: `catalog:${row.id}`,
+        categoryId: String(row.category_id),
+        category: categoryNames.get(String(row.category_id)),
+        slug: row.slug,
+        name: row.title,
+        rank: row.category_rank,
+        description: row.description,
+        responsibilities: row.description,
+        growth: row.demand_growth_pct,
+        projectionStart: row.projection_start_year,
+        projectionEnd: row.projection_end_year,
+        geography: row.projection_geography,
+        simulation: careerSimulations.get(row.slug)
+    }));
+    explorerCatalog = {
+        categories,
+        careers: catalogCareers,
+        mbti: mbtiRows.data || [],
+        rankings: rankings.data || [],
+        sources: sources.data || [],
+        catalogError: Boolean(categoryRows.error || careerRows.error),
+        mbtiError: Boolean(mbtiRows.error),
+        rankingsError: Boolean(rankings.error),
+        sourcesError: Boolean(sources.error)
+    };
+    explorerLoading = false;
+    renderCareers();
+    renderComparison();
 }
 
 function worldArt(categoryId) {
@@ -26,10 +91,6 @@ function cityArtSource(world) {
     return document.documentElement.dataset.theme === "light"
         ? `art/day/${world}.svg`
         : `art/${world}.png`;
-}
-
-function salaryAvailable(salary) {
-    return Number.isFinite(salary?.entry) || Number.isFinite(salary?.senior);
 }
 
 function salaryRange(career) {
@@ -52,95 +113,115 @@ function careerFacts(career) {
 }
 
 function renderCareers() {
-    const category = careerCategories.find(({ id }) => id === selectedCategoryId);
-    const note = document.querySelector("#career-data-note");
-    const messages = {
-        loading: "Connecting to the career database...",
-        empty: "No career rows are visible to this signed-in account. Check the careers data and its RLS SELECT policy. Showing sample careers.",
-        error: "Could not load careers from the database: %error% Showing sample careers."
-    };
-    note.hidden = careerDataState === "ready";
-    note.textContent = note.hidden ? "" : t(messages[careerDataState], { error: careerDataError });
-
-    document.querySelector("#world-heading").hidden = Boolean(category);
-    document.querySelector("#category-detail").hidden = !category;
-    const grid = document.querySelector("#category-grid");
-    grid.hidden = Boolean(category);
-    const salaryList = document.querySelector("#all-salaries");
-    salaryList.hidden = Boolean(category) || careerDataState === "loading" || !careers.length;
-    if (!salaryList.hidden) {
-        const sortedCareers = [...careers].sort((a, b) => a.name.localeCompare(b.name, currentLanguage));
-        document.querySelector("#all-salary-rows").innerHTML = sortedCareers.map(({ name, salary }) =>
-            `<tr>
-                <th scope="row">${escapeHTML(name)}</th>
-                <td>${escapeHTML(formatSalary(salary?.entry))}</td>
-                <td>${escapeHTML(formatSalary(salary?.senior))}</td>
-            </tr>`
-        ).join("");
-    }
-    if (category) {
-        renderCategory(category);
-    } else {
-        grid.innerHTML = careerCategories.map(({ id, name }) => {
-            const count = careers.filter((career) => career.categoryId === id).length;
-            return `<article class="world-tile" data-world="${worldArt(id)}">
-                <img class="world-tile-art" data-city-art="${worldArt(id)}" src="${cityArtSource(worldArt(id))}" alt="" width="192" height="88">
-                <div class="world-tile-body">
-                    <h2>${escapeHTML(name)}</h2>
-                    <p>${escapeHTML(t(categoryWorlds[id]?.description || "Discover the careers in this category."))}</p>
-                    <div class="world-tile-actions"><span>${escapeHTML(t(count === 1 ? "%count% career" : "%count% careers", { count }))}</span>
-                        <button class="world-button" type="button" data-category="${escapeHTML(id)}" aria-label="${escapeHTML(t("Explore %category%", { category: name }))}">${escapeHTML(t("Explore category"))}</button>
-                    </div>
-                </div>
-            </article>`;
-        }).join("");
-    }
-    syncComparisonButtons();
-}
-
-function renderCategory(category) {
+    const category = explorerCatalog?.categories.find(({ id }) => id === selectedCategoryId);
+    const explorerLabel = escapeHTML(t("Career Explorer"));
     const breadcrumb = document.querySelector("#category-breadcrumb");
     breadcrumb.innerHTML = `<button type="button" data-category-home>${escapeHTML(t("Home"))}</button>
-        <span aria-hidden="true">/</span><button type="button" data-all-categories>${escapeHTML(t("Career Explorer"))}</button>
-        <span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(category.name)}</span>`;
-    const banner = document.querySelector("#category-banner");
-    banner.dataset.world = worldArt(category.id);
-    banner.innerHTML = `<img data-city-art="${worldArt(category.id)}" src="${cityArtSource(worldArt(category.id))}" alt="" width="192" height="88">
-        <div><h1 id="category-title" tabindex="-1">${escapeHTML(category.name)}</h1>
-        <p>${escapeHTML(t(categoryWorlds[category.id]?.description || "Discover the careers in this category."))}</p></div>`;
-    renderCategoryCareers();
+        <span aria-hidden="true">/</span>${category
+        ? `<button type="button" data-all-categories>${explorerLabel}</button>
+            <span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(category.name)}</span>`
+        : `<span aria-current="page">${explorerLabel}</span>`}`;
+    document.querySelector("#explorer-overview").hidden = Boolean(category);
+    document.querySelector("#category-detail").hidden = !category;
+    if (category) {
+        document.querySelector("#category-title").textContent = category.name;
+        renderCategoryCareers();
+        return;
+    }
+
+    renderRankings();
+    const status = document.querySelector("#explorer-status");
+    const catalog = explorerCatalog;
+    status.textContent = explorerLoading ? t("Loading career categories…")
+        : !catalog || catalog.catalogError ? t("Career categories could not be loaded.")
+        : !catalog.categories.length ? t("No career categories are available.") : "";
+    status.hidden = !status.textContent;
+    document.querySelector("#explorer-retry").hidden = explorerLoading ||
+        !(!catalog || catalog.catalogError || catalog.mbtiError || catalog.rankingsError || catalog.sourcesError);
+    document.querySelector("#category-grid").innerHTML = catalog?.catalogError ? "" :
+        (catalog?.categories || []).map((item) => renderCategoryCard(item,
+            catalog.careers.filter(({ categoryId }) => categoryId === item.id).length)).join("");
+}
+
+function renderRankings() {
+    const rankings = explorerCatalog?.rankings || [];
+    const status = document.querySelector("#market-status");
+    status.textContent = explorerLoading ? t("Loading Myanmar rankings…")
+        : !explorerCatalog || explorerCatalog.rankingsError ? t("Myanmar rankings could not be loaded.")
+        : !rankings.length ? t("No Myanmar rankings are available.") : "";
+    status.hidden = !status.textContent;
+    document.querySelector("#market-table").hidden = !rankings.length;
+    document.querySelector("#market-rows").innerHTML = rankings.slice(0, rankingsExpanded ? 10 : 5)
+        .map(({ rank, job_field: field }) => `<tr>
+            <td><span class="market-rank">${rank <= 3 ? `<span class="pixel-trophy" data-medal="${rank}" aria-hidden="true"></span>` : ""}${escapeHTML(rank)}</span></td>
+            <th scope="row">${escapeHTML(field)}</th>
+        </tr>`).join("");
+    const toggle = document.querySelector("#market-toggle");
+    toggle.hidden = rankings.length <= 5;
+    toggle.setAttribute("aria-expanded", String(rankingsExpanded));
+    toggle.textContent = t(rankingsExpanded ? "Show Top 5" : "View All Rankings");
+
+    const sources = (explorerCatalog?.sources || []).filter(({ url }) => /^https?:\/\//i.test(url));
+    document.querySelector("#market-references").hidden = !sources.length;
+    document.querySelector("#market-sources").innerHTML = sources.map(({ name, url, notes }) =>
+        `<li><a href="${escapeHTML(url)}">${escapeHTML(name)}</a>${notes ? ` — ${escapeHTML(notes)}` : ""}</li>`
+    ).join("");
+    const sourcesStatus = document.querySelector("#market-sources-status");
+    sourcesStatus.hidden = !explorerCatalog?.sourcesError;
+    sourcesStatus.textContent = sourcesStatus.hidden ? "" : t("Research references could not be loaded.");
 }
 
 function renderCategoryCareers() {
-    const query = document.querySelector("#career-search").value.trim().toLowerCase();
-    const sortBySalary = document.querySelector("#salary-sort").value === "salary";
-    const requireSalary = document.querySelector("#salary-filter").checked;
-    const matches = careers.filter((career) => career.categoryId === selectedCategoryId
-        && [career.name, career.description, career.skills].join(" ").toLowerCase().includes(query)
-        && (!requireSalary || salaryAvailable(career.salary)));
-    matches.sort((a, b) => {
-        if (sortBySalary) {
-            const aSalary = a.salary?.senior ?? -Infinity;
-            const bSalary = b.salary?.senior ?? -Infinity;
-            if (aSalary !== bSalary) return bSalary - aSalary;
-        }
-        return a.name.localeCompare(b.name);
-    });
-
+    const query = document.querySelector("#career-search").value.trim().toLocaleLowerCase();
+    const order = document.querySelector("#career-sort").value;
     const grid = document.querySelector("#career-grid");
-    const flippedIds = new Set(Array.from(grid.querySelectorAll(".is-flipped"), (card) => card.dataset.career));
-    grid.innerHTML = matches.map((career) => renderCareerCard(career, flippedIds.has(career.id))).join("");
-    document.querySelector("#career-count").textContent = t(matches.length === 1 ? "%count% career" : "%count% careers", { count: matches.length });
-    document.querySelector("#career-empty").hidden = matches.length > 0;
+    const flipped = new Set(Array.from(grid.querySelectorAll(".is-flipped"), (card) => card.dataset.career));
+    const matches = explorerCatalog.careers.filter(({ categoryId, name, description }) =>
+        categoryId === selectedCategoryId && [name, description].some((text) => text.toLocaleLowerCase().includes(query)));
+    if (order === "growth") matches.sort((a, b) => b.growth - a.growth || a.rank - b.rank);
+    else if (order === "name") matches.sort((a, b) => a.name.localeCompare(b.name, currentLanguage));
+    else matches.sort((a, b) => a.rank - b.rank);
+    grid.innerHTML = matches.map((career) => renderCareerCard(career, flipped.has(career.id))).join("");
+    document.querySelector("#career-count").textContent = matches.length
+        ? t(matches.length === 1 ? "%count% career" : "%count% careers", { count: matches.length })
+        : t("No careers match that search. Try another keyword.");
     syncComparisonButtons();
+}
+
+// Preserve the existing category tiles and their artwork.
+function renderCategoryCard({ id, name }, count) {
+    return `<article class="world-tile" data-world="${worldArt(id)}">
+        <img class="world-tile-art" data-city-art="${worldArt(id)}" src="${cityArtSource(worldArt(id))}" alt="" width="192" height="88">
+        <div class="world-tile-body">
+            <h2>${escapeHTML(name)}</h2>
+            <p>${escapeHTML(t(categoryWorlds[id]?.description || "Discover the careers in this category."))}</p>
+            <div class="world-tile-actions"><span>${escapeHTML(t(count === 1 ? "%count% career" : "%count% careers", { count }))}</span>
+                <button class="world-button" type="button" data-category="${escapeHTML(id)}" aria-label="${escapeHTML(t("Explore %category%", { category: name }))}">${escapeHTML(t("Explore category"))}</button>
+            </div>
+        </div>
+    </article>`;
+}
+
+function renderGrowth(career) {
+    const tone = career.growth > 0 ? "positive" : career.growth < 0 ? "negative" : "zero";
+    const growth = new Intl.NumberFormat(currentLanguage === "my" ? "my-MM" : "en", {
+        style: "percent", signDisplay: "exceptZero"
+    }).format(career.growth / 100);
+    return `<div class="career-projection">
+        <span>${escapeHTML(t("Projected employment growth"))}</span>
+        <strong data-growth="${tone}">${escapeHTML(growth)}</strong>
+        <small>${escapeHTML(career.geography)} · ${career.projectionStart}–${career.projectionEnd}</small>
+    </div>`;
 }
 
 function renderCareerCard(career, flipped) {
     const id = escapeHTML(career.id);
+    const detailId = `details-${id}`;
     const name = escapeHTML(career.name);
     const art = worldArt(career.categoryId);
-    const variant = (Number(career.id) || career.slug.length) % 6;
-    const category = escapeHTML(career.category);
+    const variant = Number(career.id.split(":")[1]) % 6;
+    const suggestions = explorerCatalog.mbti.filter(({ category_id }) => String(category_id) === career.categoryId)
+        .map(({ mbti_type }) => mbti_type).join(", ");
     return `<article class="collectible-card${flipped ? " is-flipped" : ""}" data-world="${art}" data-career="${id}" aria-label="${name}">
         <div class="collectible-turn">
             <div class="collectible-face collectible-front"${flipped ? ' inert aria-hidden="true"' : ""}>
@@ -148,43 +229,59 @@ function renderCareerCard(career, flipped) {
                     <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88">
                     <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
                 </div>
-                <div class="collectible-front-copy"><span class="world-category">${category}</span><h2>${name}</h2>${salaryRange(career)}</div>
+                <div class="collectible-front-copy">
+                    <span class="world-category">${escapeHTML(t("Category rank"))} #${career.rank}</span>
+                    <h2>${name}</h2>
+                    ${renderGrowth(career)}
+                    <button type="button" class="world-button world-button-secondary" data-flip aria-expanded="${flipped}" aria-controls="${detailId}"><span aria-hidden="true">↻</span> ${escapeHTML(t("Flip card"))}</button>
+                </div>
             </div>
-            <div class="collectible-face collectible-back" id="details-${id}" tabindex="0" aria-label="${escapeHTML(t("Details for %career%", { career: career.name }))}"${flipped ? "" : ' inert aria-hidden="true"'}>
+            <div class="collectible-face collectible-back" id="${detailId}" tabindex="0" aria-label="${escapeHTML(t("Details for %career%", { career: career.name }))}"${flipped ? "" : ' inert aria-hidden="true"'}>
+                <button type="button" class="world-button world-button-secondary" data-flip><span aria-hidden="true">↻</span> ${escapeHTML(t("Flip Back"))}</button>
                 <h2>${name}</h2>
-                ${career.description ? `<p>${escapeHTML(career.description)}</p>` : ""}
-                ${careerFacts(career)}
+                ${renderGrowth(career)}
+                <p class="career-description">${escapeHTML(career.description)}</p>
+                <p><strong>${escapeHTML(t("Category MBTI suggestions"))}</strong><br>${escapeHTML(suggestions || t(explorerCatalog.mbtiError ? "MBTI suggestions could not be loaded." : "Not listed"))}</p>
             </div>
         </div>
         <div class="collectible-actions">
-            <button type="button" class="world-button" data-flip aria-expanded="${flipped}" aria-controls="details-${id}"><span aria-hidden="true">↻</span> <span data-flip-label>${escapeHTML(t(flipped ? "Show front" : "Flip card"))}</span></button>
             <button type="button" class="world-button world-button-secondary" data-compare-career="${id}" aria-pressed="false">${escapeHTML(t("Add to comparison"))}</button>
+            ${career.simulation ? `<button type="button" class="world-button" data-simulation="${career.simulation}">${escapeHTML(t("Play Simulation"))}</button>` : ""}
         </div>
     </article>`;
 }
 
-function selectCategory(id, search = "") {
+function selectCategory(id) {
+    const previous = selectedCategoryId;
     selectedCategoryId = id;
-    document.querySelector("#career-search").value = search;
-    document.querySelector("#salary-filter").checked = false;
+    document.querySelector("#career-search").value = "";
+    document.querySelector("#career-sort").value = "rank";
     document.querySelector("#career-grid").replaceChildren();
     renderCareers();
-    document.querySelector(id ? "#category-title" : "#explorer-title")?.focus();
+    if (!document.querySelector("#category-detail").hidden) {
+        document.querySelector("#category-title").focus();
+    } else {
+        const previousTile = [...document.querySelectorAll("[data-category]")].find((tile) => tile.dataset.category === previous);
+        (previousTile || document.querySelector("#category-breadcrumb")).focus();
+    }
 }
 
 function flipCareerCard(button) {
     const card = button.closest(".collectible-card");
     const flipped = card.classList.toggle("is-flipped");
-    for (const [selector, hidden] of [[".collectible-front", flipped], [".collectible-back", !flipped]]) {
-        const face = card.querySelector(selector);
-        face.inert = hidden;
-        if (hidden) face.setAttribute("aria-hidden", "true");
-        else face.removeAttribute("aria-hidden");
-        if (!hidden) face.scrollTop = 0;
-    }
-    if (flipped) card.querySelector(".collectible-back").focus({ preventScroll: true });
-    button.setAttribute("aria-expanded", String(flipped));
-    button.querySelector("[data-flip-label]").textContent = t(flipped ? "Show front" : "Flip card");
+    const front = card.querySelector(".collectible-front");
+    const back = card.querySelector(".collectible-back");
+    front.inert = flipped;
+    back.inert = !flipped;
+    front.setAttribute("aria-hidden", String(flipped));
+    back.setAttribute("aria-hidden", String(!flipped));
+    front.querySelector("[data-flip]").setAttribute("aria-expanded", String(flipped));
+    back.scrollTop = 0;
+    (flipped ? back : front.querySelector("[data-flip]")).focus({ preventScroll: true });
+}
+
+function comparisonCatalog() {
+    return [...(explorerCatalog?.careers || []), ...careers];
 }
 
 function restoreComparison(userId) {
@@ -199,14 +296,17 @@ function restoreComparison(userId) {
 }
 
 function toggleComparisonCareer(id) {
-    if (!careers.some((career) => career.id === id)) return;
+    const availableIds = new Set(comparisonCatalog().map((career) => career.id));
+    if (!availableIds.has(id)) return;
     if (comparisonSelection.includes(id)) {
         comparisonSelection = comparisonSelection.filter((selected) => selected !== id);
-    } else if (comparisonSelection.length < 3) {
-        comparisonSelection.push(id);
     } else {
-        showToast(t("You can compare up to three careers. Remove one to add another."), true);
-        return;
+        const availableSelection = comparisonSelection.filter((selected) => availableIds.has(selected));
+        if (availableSelection.length >= 3) {
+            showToast(t("You can compare up to three careers. Remove one to add another."), true);
+            return;
+        }
+        comparisonSelection = [...availableSelection, id];
     }
 
     if (activeUser) {
@@ -230,13 +330,15 @@ function syncComparisonButtons() {
 }
 
 function getComparisonCareers() {
-    return comparisonSelection.map((id) => careers.find((career) => career.id === id)).filter(Boolean);
+    const catalog = comparisonCatalog();
+    return comparisonSelection.map((id) => catalog.find((career) => career.id === id)).filter(Boolean);
 }
 
 function renderComparisonTray(selected) {
     const tray = document.querySelector("#comparison-tray");
-    const active = !document.querySelector("#explorer-page").hidden || !document.querySelector("#comparison-page").hidden;
-    tray.hidden = !document.querySelector("#onboarding-page").hidden || (!active && selected.length === 0);
+    const explorerOpen = !document.querySelector("#explorer-page").hidden;
+    const comparisonOpen = !document.querySelector("#comparison-page").hidden;
+    tray.hidden = !document.querySelector("#onboarding-page").hidden || (!explorerOpen && !comparisonOpen && selected.length === 0);
     tray.innerHTML = `<div class="tray-heading"><strong>${escapeHTML(t("Comparison tray"))}</strong> <span role="status">${escapeHTML(t("%count% of 3 selected", { count: selected.length }))}</span></div>
         <ul class="tray-items">${selected.map(({ id, name }) => `<li>${escapeHTML(name)} <button class="tray-remove" type="button" data-remove-career="${escapeHTML(id)}" aria-label="${escapeHTML(t("Remove %career%", { career: name }))}">×</button></li>`).join("")}</ul>
         <button type="button" class="world-button" data-view-comparison${selected.length < 2 ? " disabled" : ""}>${escapeHTML(t("Compare careers"))}</button>`;
@@ -246,12 +348,13 @@ function renderComparison() {
     const selected = getComparisonCareers();
     const picker = document.querySelector("#comparison-career");
     const previousValue = picker.value;
-    const available = careers.filter(({ id }) => !comparisonSelection.includes(id));
+    const catalog = explorerCatalog?.careers.length ? explorerCatalog.careers : careers;
+    const available = catalog.filter(({ id }) => !comparisonSelection.includes(id));
     picker.innerHTML = `<option value="">${escapeHTML(t("Choose a career"))}</option>` + available.map(({ id, name }) =>
         `<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`
     ).join("");
     if (available.some(({ id }) => id === previousValue)) picker.value = previousValue;
-    const pickerDisabled = comparisonSelection.length >= 3 || !available.length;
+    const pickerDisabled = selected.length >= 3 || !available.length;
     picker.disabled = pickerDisabled;
     document.querySelector("#comparison-picker button").disabled = pickerDisabled || !picker.value;
 
@@ -260,7 +363,7 @@ function renderComparison() {
     if (selected.length > 1) results.tabIndex = 0;
     else results.removeAttribute("tabindex");
     results.innerHTML = selected.length ? selected.map(renderComparisonCard).join("") :
-        `<p class="comparison-placeholder">${escapeHTML(t("Add careers from the Explorer or the menu above."))}</p>`;
+        `<p class="comparison-placeholder">${escapeHTML(t("Add careers from the menu above."))}</p>`;
     renderComparisonSummary(selected);
     syncComparisonAnalysis(selected);
     renderComparisonTray(selected);
@@ -364,38 +467,44 @@ function renderComparisonCard(career) {
     return `<article class="world-comparison-card" data-world="${worldArt(career.categoryId)}">
         <span class="world-category">${escapeHTML(career.category)}</span>
         <h2>${escapeHTML(career.name)}</h2>
-        ${salaryRange(career)}
+        ${career.geography ? renderGrowth(career) : salaryRange(career)}
         ${career.description ? `<p>${escapeHTML(career.description)}</p>` : ""}
-        ${careerFacts(career)}
+        ${career.geography ? "" : careerFacts(career)}
     </article>`;
 }
 
 function initExplorer() {
     analysisButton.addEventListener("click", analyseCareers);
+    document.querySelector("#explorer-retry").addEventListener("click", () => {
+        if (supabaseClient && activeUser) loadExplorerCatalog();
+    });
+    document.querySelector("#market-toggle").addEventListener("click", () => {
+        rankingsExpanded = !rankingsExpanded;
+        renderRankings();
+    });
     document.querySelector("#category-grid").addEventListener("click", (event) => {
         const button = event.target.closest("[data-category]");
         if (button) selectCategory(button.dataset.category);
     });
-    document.querySelector("#category-breadcrumb").addEventListener("click", (event) => {
-        if (event.target.closest("[data-all-categories]")) {
-            const previous = selectedCategoryId;
-            selectCategory(null);
-            Array.from(document.querySelectorAll("[data-category]")).find((button) => button.dataset.category === previous)?.focus();
-        }
-        if (event.target.closest("[data-category-home]")) {
-            showPage("home");
-            document.querySelector('[data-page-link="home"]').focus();
-        }
-    });
+    document.querySelector("#category-detail [data-all-categories]").addEventListener("click", () => selectCategory(null));
     document.querySelector("#career-search").addEventListener("input", renderCategoryCareers);
-    for (const selector of ["#salary-sort", "#salary-filter"]) {
-        document.querySelector(selector).addEventListener("change", renderCategoryCareers);
-    }
+    document.querySelector("#career-sort").addEventListener("change", renderCategoryCareers);
     document.querySelector("#career-grid").addEventListener("click", (event) => {
         const flip = event.target.closest("[data-flip]");
         if (flip) flipCareerCard(flip);
         const compare = event.target.closest("[data-compare-career]");
         if (compare) toggleComparisonCareer(compare.dataset.compareCareer);
+        const simulation = event.target.closest("[data-simulation]");
+        if (simulation) openGame(simulation.dataset.simulation);
+    });
+    document.querySelector("#category-breadcrumb").addEventListener("click", (event) => {
+        if (event.target.closest("[data-all-categories]")) {
+            selectCategory(null);
+        }
+        if (event.target.closest("[data-category-home]")) {
+            showPage("home");
+            document.querySelector('[data-page-link="home"]').focus();
+        }
     });
     document.querySelector("#comparison-tray").addEventListener("click", (event) => {
         const remove = event.target.closest("[data-remove-career]");

@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Connected Career Explorer to the populated Supabase catalog, added the Myanmar leaderboard and cited references, and restored the six category designs with flippable growth cards, comparison, and simulation links. Verified 90 live records and tested the Explorer flow in Chrome with a mock sign-in
+- [x] Reset Career Explorer to its breadcrumb navigation and preserved the category and career card designs for reuse
 - [x] Added AI Analysis to Compare for education, Myanmar pay, work demands, and hiring demand using the Career Counsellor API key
 - [x] Updated the Career Counsellor branding, topic guidance, and 50-word validation in the chat and API
 - [x] Added the floating Career Counsellor, mascot introduction, sign-in gate, and AI endpoint with Supabase caching and starter tips
@@ -71,12 +73,12 @@
 ## In Progress
 - [ ] Apply the Career Counsellor migration and configure the server-side AI credentials for live replies on Vercel
 - [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
-- [ ] Verifying authenticated Supabase row visibility/RLS and seeding the career and MBTI match tables
+- [ ] Verify authenticated access to the existing Home MBTI match tables
 - [ ] Selecting 5–8 careers and splitting research across the team
 
 ## Next Up (In Order)
 1. Lock tech stack and deploy initial app to Vercel.
-2. Verify read-only RLS access and seed Supabase career, salary, country, and MBTI match records.
+2. Verify Home MBTI matches on the deployed Supabase project.
 3. Continue expanding the initial Auth/MBTI onboarding, Dashboard, Career Explorer, and Career Comparison UI.
 4. Build Day-in-the-Life with one hardcoded 5–7 scene story (2–3 choices per scene), then connect `/api/compare` and `/api/simulate` with Supabase caching and fallbacks.
 5. Hit feature freeze at ~80% time; polish mobile layout, loading/error states, and dark mode; test on phone and venue Wi-Fi; record a backup demo video and rehearse the 3-minute demo.

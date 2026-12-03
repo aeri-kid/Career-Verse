@@ -6,15 +6,14 @@
 
 ## Scope & Architecture Rules
 - **Build only what is requested** for the current feature/screen. Do not add unrequested libraries or over-engineer.
-- **No standalone Salary page:** Lowest and highest listed income, region filtering, and **sorting by career salary** belong inside **Career Explorer**, alongside the `High School -> University -> Workspace` pathway roadmap.
-- **Show MMK Rate for each country on top right corner right below the sort, in the career explorer**
-- **Inside the career explorer, when a salary is hovered, it must show the salary times MMK rate value, of the salary in myanmar kyats**
+- **Career Explorer data:** Read the existing `careers`, `career_categories`, `category_mbti`, `job_demand_rankings`, and `research_sources` tables. Use the populated catalog without recreating tables, reseeding data, or changing authentication.
+- **Career Explorer presentation:** Keep the six illustrated category designs. Display the Myanmar 2026 leaderboard separately from employment growth projections. Label each projection with its geography and years.
 - **Shared Navigation & Top Bar:**
   - Sidebar: `Home`, `Career Explorer`, `Day-in-the-Life`, `Comparison`, plus `Settings & MBTI`, `Log Out`, `Help` (and optional mascot/picture area).
   - Top bar: Language selector (`EN` default), Dark mode toggle, and Profile shortcut.
 - **Core Pages & Flows:**
   - Sign In / Log In with 16-types MBTI selector/link -> Dashboard (`UserName Profile`, `MBTI`, `Your Top Match`, `Career Compatibility`, `Start Simulation`).
-  - Career Explorer (job/region filter, salary sorting, High School -> University -> Workspace roadmap, lowest and highest listed income).
+  - Career Explorer (Myanmar leaderboard and references, six categories, searchable collectible cards, rank/growth/name sorting, comparison, and matching simulation links).
   - Mini-game (same-origin embedded career simulation using the shared loader and signed-in profile). Keep game progress scoped to the current account and keep avatar changes inside the game separate from the site profile.
   - Career Comparison (`CA` vs `CB`, `Compare` action, `AI Recommendation`, and `CA1` / `CA2` cards).
   - Ask for Country

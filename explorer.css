@@ -350,3 +350,70 @@ html[data-theme="light"] .collectible-art img { filter: none; }
 #comparison-analysis-status:empty, #comparison-analysis-reply:empty { display: none; }
 #comparison-analysis-status { color: var(--world-muted); }
 #comparison-analysis-reply { margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+
+.market-leaderboard {
+    margin-bottom: 28px;
+    padding: clamp(12px, 3vw, 25px);
+    border: 2px solid var(--accent);
+    background: var(--world-surface);
+    box-shadow: 4px 4px 0 var(--world-border);
+}
+.market-leaderboard h2, #category-list-title, #category-title {
+    font-family: var(--entry-font);
+    overflow-wrap: anywhere;
+}
+.market-leaderboard h2 { margin: 0 0 16px; }
+.market-leaderboard table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+}
+.market-leaderboard th, .market-leaderboard td {
+    padding: 10px clamp(6px, 2vw, 16px);
+    border-bottom: 1px solid var(--world-border);
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.market-leaderboard thead { background: var(--world-raised, #29213d); }
+.market-leaderboard tbody th { font-weight: 500; }
+.market-leaderboard th:first-child { width: 6rem; }
+.market-rank { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.pixel-trophy {
+    width: 26px;
+    height: 26px;
+    background: var(--medal);
+    clip-path: polygon(20% 8%,80% 8%,80% 20%,100% 20%,100% 48%,88% 48%,88% 60%,70% 60%,70% 70%,56% 70%,56% 84%,74% 84%,74% 96%,26% 96%,26% 84%,44% 84%,44% 70%,30% 70%,30% 60%,12% 60%,12% 48%,0 48%,0 20%,20% 20%);
+}
+.pixel-trophy[data-medal="1"] { --medal: #c89515; }
+.pixel-trophy[data-medal="2"] { --medal: #8798ae; }
+.pixel-trophy[data-medal="3"] { --medal: #ac683e; }
+#market-toggle { margin-top: 14px; }
+.market-references { margin-top: 16px; color: var(--world-muted); overflow-wrap: anywhere; }
+.market-references summary { cursor: pointer; font-weight: 700; }
+.market-references ul { margin-bottom: 0; padding-inline-start: 1.5rem; }
+.market-references a { color: var(--accent); text-decoration: underline; }
+#explorer-retry { margin-top: 14px; }
+#category-detail .explorer-controls label { display: grid; gap: 5px; }
+#category-detail .explorer-controls :is(input, select) { min-width: 0; width: 100%; min-height: 42px; }
+.explorer-world .collectible-card { border: 2px solid var(--accent); border-radius: 6px; box-shadow: 3px 3px 0 var(--world-border); }
+.explorer-world .collectible-face { border-radius: 4px 4px 0 0; }
+.explorer-world .collectible-front-copy > button { align-self: start; margin-top: auto; }
+.explorer-world .collectible-back > button { margin-bottom: 4px; }
+.career-projection {
+    display: grid;
+    gap: 3px;
+    padding: 9px;
+    margin: 0 0 12px;
+    background: var(--world-raised, #29213d);
+    border: 1px solid var(--world-border);
+    overflow-wrap: anywhere;
+}
+.career-projection span, .career-projection small { font-size: .8125rem; color: var(--world-muted); }
+.career-projection strong { font-size: 1.25rem; }
+.career-projection [data-growth="positive"] { color: #86efac; }
+.career-projection [data-growth="negative"] { color: #fca5a5; }
+.career-projection [data-growth="zero"] { color: #d1d5db; }
+html[data-theme="light"] .career-projection [data-growth="positive"] { color: #166534; }
+html[data-theme="light"] .career-projection [data-growth="negative"] { color: #991b1b; }
+html[data-theme="light"] .career-projection [data-growth="zero"] { color: #4b5563; }
+.career-description { white-space: pre-wrap; overflow-wrap: anywhere; }

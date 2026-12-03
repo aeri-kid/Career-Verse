@@ -198,7 +198,7 @@ const skillsExplored = {
     architecture: ['Floor planning', 'Interior design', 'Cost estimation']
 }[career];
 r.push({career,completed:true,challengesCompleted,skillsExplored,firstCorrect,quizAttempts,meetings,rests,energy,reflection:sel.value,date:new Date().toISOString()});save('futurisim.results',r);lobby()},true],['Close',close]])}
-let tutorialStep=0;const tutorial=[['Welcome to Future Lab','Explore a working day in three professions. Choose any of your 12 avatars.'],['Movement','Drag the circular joystick on a touchscreen. You can also tap the floor or use WASD or the arrow keys.'],['Choose a career','Approach one of the three desks in the lobby, then tap Interact. On a keyboard, E also works.'],['Follow your schedule','The gold marker shows your current task. Open Full schedule to see the full day.'],['Talk and solve challenges','Approach the marker to meet coworkers, answer quizzes and complete tasks.'],['Look after energy','Lunch and scheduled breaks restore energy.'],['Make it yours','Change hair, skin and avatar at any time. Toggle sound using the speaker, and in software engineering try the optional desk quizzes.']];function tutorialShow(i=0){tutorialStep=i;let d=body();d.append(el('p',message('STEP {0} / {1}',i+1,tutorial.length),'current'),el('p',tutorial[i][1]));modal(tutorial[i][0],d,[[i===tutorial.length-1?'Enter Future Lab':'Next',()=>{if(i===tutorial.length-1){save('futurisim.tutorial',true);close()}else tutorialShow(i+1)},true],['Skip',()=>{save('futurisim.tutorial',true);close()}]])}
+let tutorialStep=0;const tutorial=[['Welcome to Future Lab','Explore a working day in three professions. Choose any of your 12 avatars.'],['Movement','Drag the circular joystick on a touchscreen. You can also tap the floor or use WASD or the arrow keys.'],['Choose a career','Approach one of the three desks in the lobby, then tap Interact. On a keyboard, E also works.'],['Follow your schedule','The gold marker shows your current task. Open Full schedule to see the full day.'],['Talk and solve challenges','Approach the marker to meet coworkers, answer quizzes and complete tasks.'],['Look after energy','Lunch and scheduled breaks restore energy.'],['Make it yours','Change hair, skin and avatar at any time. Toggle sound using the speaker, and in software engineering try the optional desk quizzes.']];function tutorialShow(i=0,onDone=close){tutorialStep=i;let d=body();d.append(el('p',message('STEP {0} / {1}',i+1,tutorial.length),'current'),el('p',tutorial[i][1]));modal(tutorial[i][0],d,[[i===tutorial.length-1?'Enter Future Lab':'Next',()=>{if(i===tutorial.length-1){save('futurisim.tutorial',true);onDone()}else tutorialShow(i+1,onDone)},true],['Skip',()=>{save('futurisim.tutorial',true);onDone()}]])}
 function allowed(x,y){if(!career)return x>90&&x<1110&&y>160&&y<810&&!lobbyDesks.some(d=>x>d.x-120&&x<d.x+120&&y>d.y-50&&y<d.y+70);let b=bounds[career];if(x<b[0]||x>b[2]||y<b[1]||y>b[3])return false;return !obstacles[career].some(r=>x>r[0]+8&&x<r[2]-8&&y>r[1]+8&&y<r[3]-8)}
 function drawSprite(id,x,y,scale=1,custom=false,walk=false){let s=custom?sprite(id,prefs.skin,prefs.hair):sprite(id);if(!s)return;let w=62*scale,h=80*scale;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(x,y+1,w*.28,6,0,0,Math.PI*2);ctx.fill();ctx.drawImage(s,x-w/2,y-h+(walk?Math.sin(performance.now()/70)*2:0),w,h)}function label(text,x,y,color='#fff',localize=true){
     const my=locale.language==='my';
@@ -283,7 +283,18 @@ if (embedded) {
         revealWelcome();
     });
 }
-$('introEnter').onclick=()=>{$('gameIntro').hidden=true;keys={};tone(660,.12);if(!read('futurisim.tutorial',false))tutorialShow();else $('interact').focus()};
+$('introEnter').onclick = () => {
+    $('gameIntro').hidden = true;
+    keys = {};
+    tone(660, .12);
+    const requestedCareer = embedded && params.get('career');
+    const enter = () => {
+        if (Object.hasOwn(CAREERS, requestedCareer)) startCareer(requestedCareer);
+        else { close(); $('interact').focus(); }
+    };
+    if (!read('futurisim.tutorial', false)) tutorialShow(0, enter);
+    else enter();
+};
 if (embedded) window.parent.postMessage({ type: 'futurisim:request-profile' }, location.origin);
 Promise.all(Object.values(img).map(image => image.decode())).then(() => {
     assetsReady = true;

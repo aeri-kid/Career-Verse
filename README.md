@@ -4,7 +4,7 @@
 > **A future with purpose.**  
 > Explore meaningful careers and imagine how your strengths can help communities thrive.
 
-**FuturiSIM** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring education roadmaps and U.S. salary ranges in USD with salary sorting directly inside Career Explorer, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
+**FuturiSIM** is a student-focused career exploration web application and interactive *Day-in-the-Life* simulator built for our hackathon. It helps students move past guesswork by matching their MBTI personality type with real-world careers, exploring the Myanmar job rankings and browsing career growth projections, comparing up to three careers side by side, and experiencing a realistic workday through branching scenarios.
 
 ---
 
@@ -17,7 +17,7 @@ Students often choose academic tracks and future careers with little practical i
 ## Core Features
 
 1. **Onboarding and dashboard** — Sign up by email or Google, choose an avatar and MBTI type, and see up to three ranked career matches.
-2. **Career Explorer** — Browse six illustrated categories, search careers, review education pathways, and sort by highest listed U.S. income. Salary ranges are shown in USD where data is available.
+2. **Career Explorer** — Browse the 2026 Myanmar job leaderboard and six illustrated categories. Search careers, flip cards for descriptions and MBTI suggestions, and sort by category rank, projected growth, or name.
 3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data. **AI Analysis** uses the Career Counsellor server configuration to compare education paths, possible Myanmar pay, work demands, and job demand. If live analysis is unavailable, Compare shows a summary based on the career cards.
 4. **Mini-game** — Try a simulated day in Hospital, Software Engineering, or Architecture. On mobile, drag the circular joystick and tap **Interact**. The game’s **ENGLISH / မြန်မာ** switch also translates tutorials, tasks, quizzes, and documents.
 
@@ -56,7 +56,7 @@ Open [the local site](http://127.0.0.1:3000). Serving `dist/` keeps the generate
 
 The checked-in `vercel.json` runs `npm run build` and publishes `dist/`. The build uses the public Supabase project URL and publishable key in `scripts/build.mjs`. Update the pair there and deploy a fresh build when moving to another database.
 
-Run [the career catalog migration](supabase/migrations/20261202000000_career_catalog.sql) once in the new project's SQL Editor. It creates the six catalog tables, read-only policies, six categories, four starter careers, and rankings for all 16 MBTI types. Add your real career and salary records separately. The starter data deliberately carries no salary amounts.
+Use the already populated Supabase project for Career Explorer. Its catalog requires read access to the five tables below. The older starter catalog migration documents the previous schema and should not be applied to the populated database.
 
 Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so onboarding needs no additional tables. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
 
@@ -72,13 +72,12 @@ For delivery to users outside the Supabase project team, configure a custom SMTP
 
 ## Career Explorer Data
 
-After Supabase restores the signed-in session, FuturiSIM reads `careers`, `categories`, `career_salaries`, and `countries` for Career Explorer. The Home page maps the user's MBTI code from Supabase Auth metadata to `mbti_types`, then reads the top three ranked records from `mbti_career_matches`.
+After sign-in, Career Explorer reads `careers`, `career_categories`, `category_mbti`, `job_demand_rankings`, and `research_sources` from Supabase. The six categories contain 15 careers each. The leaderboard filters to Myanmar and 2026, starts with five rows, and includes the catalog’s research references.
 
-The catalog migration grants signed-in users read-only access to the six catalog tables. Existing accounts and profile metadata belong to the old Supabase Auth project and require a separate migration if you want to carry them over. If the authenticated queries return no visible rows, the UI explains that and shows clearly labeled sample career suggestions.
+Each collectible card shows the employment projection’s geography and years as stored in Supabase. The current data labels the U.S. projections as BLS-attributed and unverified. The comparison tray saves up to three careers per signed-in account in the current browser. Software Developers and Physicians and Surgeons can launch the matching Software Engineering and Hospital simulations. All three simulations, including Architecture, are available from the Mini-game tab.
 
-The Explorer uses existing Supabase category IDs to associate careers with their category artwork. Card descriptions, responsibilities, skills, and work environments are editorial content in `career-details.js`. The comparison tray saves up to three career selections in the current browser for each signed-in account.
+The Home page still uses its existing MBTI match flow and starter suggestions.
 
----
 
 ## Mini-game Integration
 
@@ -92,4 +91,4 @@ Headless Chrome checks over localhost with mock Supabase accounts covered deferr
 ## Hackathon Build Plan & Demo Checklist
 
 * **Time Allocation:** Setup & Planning (10%), Core Build (50%), Game / Day-in-the-Life (20%), Polish & Bug Fixing (10%), Demo Prep (10%) — with a **feature freeze at ~80%** of available time.
-* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches → explore/sort careers by salary & check the pathway → compare up to three careers → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.
+* **3-Minute Demo Flow:** Pick a student and MBTI type → view top matches → open the Myanmar rankings and sort careers by projected growth → compare up to three careers → play a Day-in-the-Life scenario → share what to build next (more careers, more regions/countries, and a teacher/counselor dashboard), with a working fallback and backup screen recording ready.
