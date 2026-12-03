@@ -25,11 +25,17 @@ Students often choose academic tracks and future careers with little practical i
 
 - **About Us** (/about) is a public introduction to the project, its goals, and the career tools.
 - **Members** (/team) is a public character selector with six creator profiles. Select a card, use the arrow keys within the selector, or use Previous and Next.
-- The shared footer links to public pages and signed-in tools. Website support is available at futurisim4u@gmail.com from the footer and Help.
+- The shared footer links to public pages and signed-in tools. Use the footer’s email link to report website errors to futurisim4u@gmail.com.
 
 The pages share the main HTML shell. The build serves it at both public routes. `community.css` handles the responsive layout and scroll-linked pixel reveal. Reduced-motion preferences disable the reveal animations.
 
 Edit `team-members.js` to add approved names, roles, biographies, skills, contributions, and public social links. Add portraits under `art/team/` and set each member’s `avatar` to its path, for example `art/team/member-01.png`. Empty or missing portraits use the bundled silhouette.
+
+## Career Counsellor
+
+The **ASK CAREER COUNSELLOR** button stays in the bottom-left corner. Visitors can meet the mascot and follow the sign-in or sign-up links. Signed-in students can ask about careers, education and professional development, with a limit of 50 words per message. Conversation history stays in the current browser tab and clears on sign-out or account change.
+
+The static build includes the mascot and starter tips. To enable live replies on Vercel, apply the Career Counsellor migration to the same Supabase project used by the site. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `AI_API_KEY` as server-side environment variables. The endpoint verifies the Supabase session, caches model replies by account and conversation, and caps uncached requests at 500 per UTC month. If live replies are unavailable or the quota is reached, the chat shows an error message and can offer a starter tip for career and education questions.
 
 ## Tech Stack
 
