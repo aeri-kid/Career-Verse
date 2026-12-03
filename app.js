@@ -65,12 +65,6 @@ const fallbackCareers = [
     }
 ];
 
-const fallbackMatchOrders = {
-    analysts: ["software-engineer", "product-designer", "ux-researcher"],
-    diplomats: ["ux-researcher", "product-designer", "environmental-scientist"],
-    sentinels: ["software-engineer", "environmental-scientist", "ux-researcher"],
-    explorers: ["product-designer", "software-engineer", "environmental-scientist"]
-};
 const mbtiGroups = {
     INTJ: "analysts", INTP: "analysts", ENTJ: "analysts", ENTP: "analysts",
     INFJ: "diplomats", INFP: "diplomats", ENFJ: "diplomats", ENFP: "diplomats",
@@ -78,17 +72,23 @@ const mbtiGroups = {
     ISTP: "explorers", ISFP: "explorers", ESTP: "explorers", ESFP: "explorers"
 };
 let careers = fallbackCareers;
-let mbtiTypes = [];
-let mbtiDataError = "";
-let careerDataState = "loading";
 let careerDataUserId = null;
 let careerDataLoadPromise = null;
 let activeUser = null;
 let matchRequestId = 0;
+let matchState = { status: "no-mbti", matches: [] };
 let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Your Career Matches": "သင့်အတွက် အကြံပြု အလုပ်အကိုင်များ",
+    "Take the personality test, then save your MBTI result in Edit profile.": "ကိုယ်ရည်ကိုယ်သွေး စမ်းသပ်ချက်ကို ဖြေပြီး ပရိုဖိုင်ပြင်ရန်တွင် သင့် MBTI ရလဒ်ကို သိမ်းပါ။",
+    "Career suggestions are unavailable for this MBTI type.": "ဤ MBTI အမျိုးအစားအတွက် အကြံပြု အလုပ်အကိုင်များ မရရှိသေးပါ။",
+    "Career suggestions could not be loaded.": "အကြံပြု အလုပ်အကိုင်များကို ရယူ၍မရပါ။",
+    "Explore these %mbti% career suggestions as starting points for your own interests.": "သင့်စိတ်ဝင်စားမှုများကို ရှာဖွေရန် ဤ %mbti% အလုပ်အကိုင် အကြံပြုချက်များမှ စတင်လေ့လာပါ။",
+    "Explore Career": "အလုပ်အကိုင်ကို လေ့လာရန်",
+    "Explore career: %career%": "%career% အလုပ်အကိုင်ကို လေ့လာရန်",
+    "Explore All Careers": "အလုပ်အကိုင်အားလုံးကို လေ့လာရန်",
     "Top 10 In-Demand Jobs in Myanmar — 2026": "မြန်မာနိုင်ငံတွင် ဝယ်လိုအားအများဆုံး အလုပ်အကိုင် ၁၀ မျိုး — ၂၀၂၆",
     "Rank": "အဆင့်",
     "Job field": "လုပ်ငန်းကဏ္ဍ",
@@ -543,7 +543,7 @@ function applyLanguage(language) {
     if (!activeUser) renderGuestPage();
     else renderCommunityPage();
     renderCareers();
-    if (activeUser && !onboardingUserId) loadTopMatches(activeUser);
+    renderTopMatches();
     renderComparison();
 }
 
@@ -673,33 +673,12 @@ async function loadCareerData(userId) {
         throw new Error("Supabase is unavailable.");
     }
 
-    const careerQuery = supabaseClient.from("careers")
+    const { data, error } = await supabaseClient.from("careers")
         .select(CAREER_SELECT)
         .order("career_name");
-    const mbtiQuery = supabaseClient.from("mbti_types").select("id,code,title");
-    const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }] =
-        await Promise.all([careerQuery, mbtiQuery]);
     if (userId !== careerDataUserId) return;
-
-    if (typeError) {
-        mbtiDataError = typeError.message;
-    } else {
-        mbtiTypes = typeRows || [];
-    }
-
-    if (careerError) {
-        careerDataState = "error";
-        careers = fallbackCareers;
-    } else if (careerRows?.length) {
-        careers = careerRows.map(normalizeCareer);
-        careerDataState = "ready";
-    } else {
-        careers = fallbackCareers;
-        careerDataState = "empty";
-    }
-
+    careers = !error && data?.length ? data.map(normalizeCareer) : fallbackCareers;
     renderComparison();
-    if (activeUser) loadTopMatches(activeUser);
 }
 
 function loadCareerDataForUser(user) {
@@ -707,14 +686,10 @@ function loadCareerDataForUser(user) {
     if (careerDataUserId === user.id) return careerDataLoadPromise;
 
     careerDataUserId = user.id;
-    careerDataState = "loading";
-    mbtiDataError = "";
     const legacyLoad = loadCareerData(user.id).catch(() => {
         if (careerDataUserId !== user.id) return;
-        careerDataState = "error";
         careers = fallbackCareers;
         renderComparison();
-        if (activeUser) loadTopMatches(activeUser);
     });
     careerDataLoadPromise = Promise.all([legacyLoad, loadExplorerCatalog()]);
     return careerDataLoadPromise;
@@ -728,9 +703,6 @@ function showAuth() {
     careerDataUserId = null;
     careerDataLoadPromise = null;
     careers = fallbackCareers;
-    mbtiTypes = [];
-    mbtiDataError = "";
-    careerDataState = "loading";
     resetExplorer();
     restoreComparison(null);
     renderCareers();
@@ -742,7 +714,8 @@ function showAuth() {
     if (avatarDialog.open) avatarDialog.close();
     renderProfileAvatars("U");
     renderProfileDetails();
-    renderTopMatches([], t("Choose your MBTI type to see career suggestions."));
+    matchState = { status: "no-mbti", matches: [] };
+    renderTopMatches();
     workspace.hidden = true;
     renderGuestPage();
 }
@@ -808,13 +781,8 @@ function renderAccountProfile() {
     document.querySelector("#home-profile-mbti").textContent = mbti
         ? t("MBTI · %mbti%", { mbti })
         : t("MBTI not set");
-    document.querySelector("#home-top-careers-heading").textContent = mbti
-        ? t("3 most compatible careers for %mbti%", { mbti })
-        : t("Your 3 most compatible careers");
+    document.querySelector("#home-top-careers-heading").textContent = t("Your Career Matches");
     renderProfileDetails();
-    document.querySelector("#matches-summary").textContent = mbti
-        ? t("Based on your %mbti% personality type.", { mbti })
-        : t("Choose your MBTI type to see career suggestions.");
 }
 
 function openWorkspaceDestination(finishedSetup) {
@@ -874,89 +842,81 @@ function showPage(pageName) {
     if (pageName === "profile") renderGameResults();
 }
 
-function getStarterMatches(mbti) {
-    const group = mbtiGroups[mbti] || "analysts";
-    const preferredSlugs = fallbackMatchOrders[group];
-    const ordered = preferredSlugs.map((slug) =>
-        careers.find((career) => career.slug === slug)
-        || fallbackCareers.find((career) => career.slug === slug)
-    ).filter(Boolean);
-    const unique = [...new Map([...ordered, ...careers].map((career) => [career.slug, career])).values()];
-    return unique.slice(0, 3).map((career, index) => ({
-        career,
-        rank: index + 1,
-        reason: ""
-    }));
-}
-
-function renderTopMatches(matches, status) {
+function renderTopMatches() {
+    const { status, matches, mbti } = matchState;
     const matchContainer = document.querySelector("#top-matches");
-    const matchStatus = document.querySelector("#matches-summary");
     const homeMatchList = document.querySelector("#home-top-careers");
-    matchStatus.textContent = status;
-    if (!matches.length) {
-        matchContainer.innerHTML = `<p class="match-state">${escapeHTML(t("Choose an MBTI type above to see your career matches."))}</p>`;
-        homeMatchList.innerHTML = `<li class="home-match-empty"><span>${escapeHTML(t("No matches yet"))}</span><button type="button" class="text-action" data-profile-link>${escapeHTML(t("Set up your profile →"))}</button></li>`;
+    const summary = document.querySelector("#matches-summary");
+    const messages = {
+        "no-mbti": "Take the personality test, then save your MBTI result in Edit profile.",
+        loading: "Loading your career matches...",
+        empty: "Career suggestions are unavailable for this MBTI type.",
+        error: "Career suggestions could not be loaded."
+    };
+    summary.textContent = status === "ready"
+        ? t("Explore these %mbti% career suggestions as starting points for your own interests.", { mbti })
+        : t(messages[status]);
+    matchContainer.setAttribute("aria-busy", String(status === "loading"));
+    document.querySelector("#matches-test").hidden = status !== "no-mbti";
+    document.querySelector("#matches-retry").hidden = status !== "error";
+    if (status !== "ready") {
+        matchContainer.innerHTML = status === "loading" ? Array.from({ length: 3 }, (_, index) =>
+            `<div class="recommendation-skeleton" data-rank="${index + 1}" aria-hidden="true"><span></span><span></span><span></span></div>`
+        ).join("") : "";
+        homeMatchList.innerHTML = status === "no-mbti"
+            ? `<li class="home-match-empty"><span>${escapeHTML(t("No matches yet"))}</span><button type="button" class="text-action" data-profile-link>${escapeHTML(t("Set up your profile →"))}</button></li>`
+            : `<li class="home-match-empty">${escapeHTML(t(messages[status]))}</li>`;
         return;
     }
 
-    homeMatchList.innerHTML = matches.slice(0, 3).map(({ career, rank }, index) => `
+    homeMatchList.innerHTML = matches.map(({ career, rank }) => `
         <li>
-            <span class="home-match-rank">${escapeHTML(String(rank || index + 1).padStart(2, "0"))}</span>
+            <span class="home-match-rank">${String(rank).padStart(2, "0")}</span>
             <button type="button" class="home-match-career" data-match-career="${escapeHTML(career.id)}">${escapeHTML(career.name)}</button>
         </li>`).join("");
-    matchContainer.innerHTML = matches.map(({ career, rank, reason }) => `
-        <article class="match-card">
-            <div class="match-card-top"><span class="match-rank">0${rank}</span><span class="career-category">${escapeHTML(career.category)}</span></div>
-            <h3>${escapeHTML(career.name)}</h3>
-            <p>${escapeHTML(reason || career.description || career.path || t("Explore this career and see how it fits your interests."))}</p>
-            <button type="button" class="text-action" data-match-career="${escapeHTML(career.id)}">${escapeHTML(t("Explore this career →"))}</button>
+    matchContainer.innerHTML = matches.map(({ career, rank, rationale }) => `
+        <article class="recommendation-card" data-rank="${rank}" data-world="${worldArt(career.categoryId)}">
+            ${renderCareerArt(career)}
+            <div class="recommendation-copy">
+                <span class="recommendation-rank">#${rank}</span>
+                <span class="world-category">${escapeHTML(career.category)}</span>
+                <h3>${escapeHTML(career.name)}</h3>
+                ${renderGrowth(career)}
+                <p>${escapeHTML(rationale)}</p>
+                <button type="button" class="world-button" data-match-career="${escapeHTML(career.id)}"
+                    aria-label="${escapeHTML(t("Explore career: %career%", { career: career.name }))}">${escapeHTML(t("Explore Career"))}</button>
+            </div>
         </article>`).join("");
 }
 
 async function loadTopMatches(user) {
     const requestId = ++matchRequestId;
-    const mbti = String(user.user_metadata?.mbti || "").toUpperCase();
-    if (!mbti) {
-        renderTopMatches([], t("Add your MBTI type to discover career suggestions."));
-        return;
-    }
+    const mbti = getUserProfile(user).mbti;
+    matchState = { mbti, status: mbti ? "loading" : "no-mbti", matches: [] };
+    renderTopMatches();
+    if (!mbti) return;
 
-    const mbtiType = mbtiTypes.find((type) => String(type.code || "").toUpperCase() === mbti);
-    if (mbtiDataError) {
-        const starterMatches = getStarterMatches(mbti);
-        renderTopMatches(starterMatches, t("Could not load MBTI data: %error% Showing starter suggestions.", { error: mbtiDataError }));
-        return;
-    }
-
-    if (supabaseClient && mbtiType) {
-        const { data, error } = await supabaseClient.from("mbti_career_matches")
-            .select(`match_rank,match_reason,careers!inner(${CAREER_SELECT})`)
-            .eq("mbti_id", mbtiType.id)
-            .order("match_rank", { ascending: true })
+    try {
+        const { data, error } = await supabaseClient.from("mbti_career_recommendations")
+            .select("recommendation_rank,rationale,careers!inner(id,title,category_id,demand_growth_pct,projection_start_year,projection_end_year,projection_geography,career_categories!inner(name))")
+            .eq("mbti_type", mbti)
+            .order("recommendation_rank")
             .limit(3);
         if (requestId !== matchRequestId) return;
-        if (error) {
-            const starterMatches = getStarterMatches(mbti);
-            renderTopMatches(starterMatches, t("Database unavailable: %error% Showing starter suggestions for %mbti%.", { error: error.message, mbti }));
-            return;
-        }
-        if (data?.length) {
-            const matches = data.map((match, index) => ({
-                career: normalizeCareer(getRelation(match.careers)),
-                rank: match.match_rank || index + 1,
-                reason: match.match_reason || ""
-            }));
-            renderTopMatches(matches, t("Top matches ranked for your %mbti% profile.", { mbti }));
-            return;
-        }
+        if (error) throw error;
+        const matches = (data || []).map(({ recommendation_rank, rationale, careers: row }) => ({
+            career: catalogCareer(row, row.career_categories.name),
+            rank: recommendation_rank,
+            rationale
+        }));
+        const complete = matches.length === 3 && new Set(matches.map(({ career }) => career.id)).size === 3
+            && matches.every(({ rank }, index) => rank === index + 1);
+        matchState = { mbti, status: complete ? "ready" : "empty", matches: complete ? matches : [] };
+    } catch {
+        if (requestId !== matchRequestId) return;
+        matchState = { mbti, status: "error", matches: [] };
     }
-
-    const starterMatches = getStarterMatches(mbti);
-    const starterStatus = careerDataState === "loading"
-        ? t("Connecting to career data. Showing starter suggestions for %mbti% in the meantime.", { mbti })
-        : t("No ranked matches are visible for %mbti%. Check mbti_types and mbti_career_matches data and their RLS SELECT policies. Showing starter suggestions.", { mbti });
-    renderTopMatches(starterMatches, starterStatus);
+    renderTopMatches();
 }
 
 document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
@@ -1564,15 +1524,28 @@ function formatSalary(amount) {
     }).format(amount);
 }
 
-function openMatchedCareer(button) {
-    if (!button) return;
-    const career = careers.find((item) => item.id === button.dataset.matchCareer);
+async function openMatchedCareer(button) {
+    const career = matchState.matches.find(({ career }) => career.id === button?.dataset.matchCareer)?.career;
+    if (!career) return;
+    const userId = activeUser?.id;
     showPage("explorer");
-    selectCategory(career?.categoryId || null);
+    selectCategory(career.categoryId, career.id);
+    if (explorerLoading) {
+        await careerDataLoadPromise;
+        if (activeUser?.id === userId && !document.querySelector("#explorer-page").hidden
+            && selectedCategoryId === career.categoryId) selectCategory(career.categoryId, career.id);
+    }
 }
 
 document.querySelector("#top-matches").addEventListener("click", (event) => {
     openMatchedCareer(event.target.closest("[data-match-career]"));
+});
+document.querySelector("#matches-retry").addEventListener("click", () => {
+    if (activeUser) loadTopMatches(activeUser);
+});
+document.querySelector("#explore-all-careers").addEventListener("click", () => {
+    showPage("explorer");
+    selectCategory(null);
 });
 document.querySelector("#home-top-careers").addEventListener("click", (event) => {
     if (event.target.closest("[data-profile-link]")) {

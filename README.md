@@ -76,7 +76,11 @@ After sign-in, Career Explorer reads `careers`, `career_categories`, `category_m
 
 Each collectible card shows the employment projection’s geography and years as stored in Supabase. The current data labels the U.S. projections as BLS-attributed and unverified. The comparison tray saves up to three careers per signed-in account in the current browser. Software Developers and Physicians and Surgeons can launch the matching Software Engineering and Hospital simulations. All three simulations, including Architecture, are available from the Mini-game tab.
 
-The Home page still uses its existing MBTI match flow and starter suggestions.
+## MBTI Career Recommendations
+
+The existing **Your Career Matches** section on Profile and the compact Home list read the saved Supabase Auth MBTI result. They query the populated `mbti_career_recommendations` table for ranks 1–3 and join `careers` on `career_id` and `career_categories` on the career’s category ID. Profile shows the stored rationale and the career’s employment growth, geography, and projection period. The suggestions help students explore interests and carry no suitability score.
+
+Saving a different MBTI result refreshes the matches. Each card opens the corresponding career in Explorer, and the section offers a personality-test link when the profile has no saved result.
 
 
 ## Mini-game Integration

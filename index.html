@@ -254,7 +254,7 @@
                             <button class="profile-edit-link" type="button" data-page-link="profile" data-i18n="Go to profile">Go to profile</button>
                         </div>
                         <div class="home-top-careers-heading">
-                            <strong id="home-top-careers-heading" data-i18n="Your 3 most compatible careers">Your 3 most compatible careers</strong>
+                            <strong id="home-top-careers-heading" data-i18n="Your Career Matches">Your Career Matches</strong>
                             <span aria-hidden="true">✦</span>
                         </div>
                         <ol class="home-top-careers" id="home-top-careers" aria-live="polite">
@@ -414,17 +414,17 @@
                     <h2 id="profile-game-title" data-i18n="Completed mini-game experiences">Completed mini-game experiences</h2>
                     <ul></ul>
                 </section>
-                <section class="matches-section profile-matches" aria-labelledby="matches-title">
+                <section class="matches-section profile-matches career-recommendations" aria-labelledby="matches-title">
                     <div class="matches-header">
                         <div>
-                            <p class="eyebrow" data-i18n="A PERSONALIZED START">A PERSONALIZED START</p>
-                            <h2 id="matches-title" data-i18n="Your 3 most compatible careers">Your 3 most compatible careers</h2>
-                            <p id="matches-summary">Choose your MBTI type to see career suggestions.</p>
+                            <h2 id="matches-title" data-i18n="Your Career Matches">Your Career Matches</h2>
+                            <p id="matches-summary" role="status"></p>
                         </div>
                     </div>
-                    <div class="match-cards" id="top-matches" aria-live="polite">
-                        <p class="match-state" data-i18n="Loading your career matches...">Loading your career matches...</p>
-                    </div>
+                    <a class="info-link" id="matches-test" href="https://www.16personalities.com/" target="_blank" rel="noopener noreferrer" data-i18n="Take the MBTI test" hidden>Take the MBTI test</a>
+                    <button class="world-button" id="matches-retry" type="button" data-i18n="Retry" hidden>Retry</button>
+                    <div class="match-cards" id="top-matches"></div>
+                    <button class="world-button world-button-secondary" id="explore-all-careers" type="button" data-i18n="Explore All Careers">Explore All Careers</button>
                 </section>
             </section>
 
