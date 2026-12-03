@@ -58,7 +58,7 @@ The checked-in `vercel.json` runs `npm run build` and publishes `dist/`. The bui
 
 Use the already populated Supabase project for Career Explorer. Its catalog requires read access to the five tables below. The older starter catalog migration documents the previous schema and should not be applied to the populated database.
 
-Signup stores the submitted name in Supabase Auth. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so onboarding needs no additional tables. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
+Email signup asks for an email and password. Once the user has an authenticated session, onboarding collects date of birth, MBTI, dream career, education with a school-type or university follow-up, Myanmar state or region where applicable, and one of twelve avatars. The quiz saves these fields in the user's Supabase Auth record (`auth.users` user metadata), so onboarding needs no additional tables. The Profile page opens in read-only view. Use Edit profile to update answers or the pencil beside the avatar to choose a new one. Never put the service-role key in frontend code.
 
 Enable the Email and Google providers in Supabase Auth. Configure Google sign-in in the new project as follows.
 
@@ -66,7 +66,9 @@ Enable the Email and Google providers in Supabase Auth. Configure Google sign-in
 2. In Supabase, open **Authentication → Providers → Google**, enable the provider, and enter the Google client ID and client secret.
 3. In **Authentication → URL Configuration**, set the Site URL and add the app's local and deployed URLs to the redirect URL allow list. The app redirects back to the current page after Google authorization.
 
-The public homepage has **Sign up** and **Log in** links. Both screens offer **Continue with Google** through Supabase OAuth alongside email and password. The homepage and auth screens use the supplied city artwork and Pixelify Sans from Google Fonts. A successful authorization returns to FuturiSIM; provider errors are shown in the app. If email confirmation is enabled, email signups with a pending confirmation return to the login screen with the email address filled in. **Resend verification email** requests a new link for that address.
+The public homepage has **Sign up** and **Log in** links. Both screens offer **Continue with Google** through Supabase OAuth alongside email and password. The homepage and auth screens use the supplied city artwork and Pixelify Sans from Google Fonts. A successful authorization returns to FuturiSIM; provider errors are shown in the app.
+
+Disable **Confirm email** in the Supabase Email provider settings for immediate email signup. This setting is controlled by the Supabase project. In **Authentication → URL Configuration**, allow the deployed site’s `/?reset-password=1` recovery URL. **Forgot password?** sends a recovery link, and the recovery page lets the user choose a new password. The gear on Profile opens **Change password**, which asks for the current password.
 
 For delivery to users outside the Supabase project team, configure a custom SMTP sender in the project's Authentication settings. Supabase's built-in sender is limited to team addresses and two messages per hour. Check the Auth logs for delivery errors, and confirm the project's Site URL points to the deployed FuturiSIM site. [Supabase SMTP setup](https://supabase.com/docs/guides/auth/auth-smtp)
 

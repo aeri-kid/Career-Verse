@@ -1232,3 +1232,24 @@ html[data-theme="dark"] .comparison-placeholder strong,
 html[data-theme="dark"] .dialog-close {
     color: var(--text-primary);
 }
+
+.profile-heading-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.account-settings {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+}
+
+.password-dialog { width: min(440px, calc(100% - 24px)); }
+.password-dialog .field { margin-bottom: 14px; }
+.password-dialog [hidden] { display: none !important; }
+#password-dialog-error { color: var(--error); }

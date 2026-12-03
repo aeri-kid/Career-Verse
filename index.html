@@ -173,14 +173,6 @@
 
                     <form id="signup-form">
                         <div class="form-grid">
-                            <div class="field">
-                                <label for="first-name" data-i18n="First name">First name</label>
-                                <input id="first-name" name="firstName" type="text" placeholder="Alex" data-i18n-placeholder="Alex" autocomplete="given-name" required>
-                            </div>
-                            <div class="field">
-                                <label for="last-name" data-i18n="Last name">Last name</label>
-                                <input id="last-name" name="lastName" type="text" placeholder="Morgan" data-i18n-placeholder="Morgan" autocomplete="family-name" required>
-                            </div>
                             <div class="field full">
                                 <label for="signup-email" data-i18n="Email address">Email address</label>
                                 <input id="signup-email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required>
@@ -248,8 +240,7 @@
                     </form>
 
                     <div class="confirmation-help">
-                        <button class="info-link" id="resend-confirmation" type="button" data-i18n="Resend verification email">Resend verification email</button>
-                        <p id="confirmation-status" role="status" hidden></p>
+                        <button class="info-link" id="forgot-password" type="button" data-i18n="Forgot password?" aria-haspopup="dialog">Forgot password?</button>
                     </div>
                     <p class="signin"><span data-i18n="New to FuturiSIM?">New to FuturiSIM?</span> <a href="#signup" data-auth-switch="signup" data-i18n="Create an account">Create an account</a></p>
                 </div>
@@ -414,7 +405,12 @@
                         </div>
                         <h1 id="profile-title" tabindex="-1" data-i18n="Profile">Profile</h1>
                     </div>
-                    <button class="entry-button" type="button" id="edit-profile" data-i18n="Edit profile">Edit profile</button>
+                    <div class="profile-heading-actions">
+                        <button class="entry-button" type="button" id="edit-profile" data-i18n="Edit profile">Edit profile</button>
+                        <button class="entry-button account-settings" type="button" id="account-settings" aria-label="Account settings" data-i18n-aria="Account settings" aria-haspopup="dialog">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="m20.1 13.7 1.1 1.9-2 3.4-2.2-.1-1.7 1-.9 2H9.6l-.9-2-1.7-1-2.2.1-2-3.4 1.1-1.9v-1.9l-1.1-1.9 2-3.4 2.2.1 1.7-1 .9-2h4.8l.9 2 1.7 1 2.2-.1 2 3.4-1.1 1.9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill-rule="evenodd"/></svg>
+                        </button>
+                    </div>
                 </div>
                 <dl class="profile-details" id="profile-details"></dl>
                 <form class="profile-form" id="profile-form" hidden>
@@ -683,6 +679,36 @@
             <button class="world-button" id="roadmap-retry" type="button" data-i18n="Retry" hidden>Retry</button>
             <ol class="roadmap-stages" id="roadmap-stages"></ol>
         </div>
+    </dialog>
+
+    <dialog class="avatar-dialog onboarding-card password-dialog" id="password-dialog" aria-labelledby="password-dialog-title">
+        <h2 id="password-dialog-title"></h2>
+        <form id="password-form">
+            <div class="field" id="reset-email-field" hidden>
+                <label for="reset-email" data-i18n="Email address">Email address</label>
+                <input id="reset-email" type="email" autocomplete="email" required disabled>
+            </div>
+            <div class="field" id="current-password-field" hidden>
+                <label for="current-password" data-i18n="Current password">Current password</label>
+                <input id="current-password" type="password" autocomplete="current-password" required disabled>
+            </div>
+            <div id="new-password-fields" hidden>
+                <div class="field">
+                    <label for="new-password" data-i18n="New password">New password</label>
+                    <input id="new-password" type="password" autocomplete="new-password" minlength="8" aria-describedby="new-password-rule" required disabled>
+                    <small id="new-password-rule" data-i18n="Use at least 8 characters, including a capital letter and a number.">Use at least 8 characters, including a capital letter and a number.</small>
+                </div>
+                <div class="field">
+                    <label for="confirm-password" data-i18n="Confirm new password">Confirm new password</label>
+                    <input id="confirm-password" type="password" autocomplete="new-password" required disabled>
+                </div>
+            </div>
+            <p id="password-dialog-error" role="alert" hidden></p>
+            <div class="profile-actions">
+                <button class="entry-button" type="button" id="cancel-password" data-i18n="Cancel">Cancel</button>
+                <button class="entry-button entry-primary" type="submit" id="submit-password"></button>
+            </div>
+        </form>
     </dialog>
 
     <dialog class="avatar-dialog onboarding-card" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
