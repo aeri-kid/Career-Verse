@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Moved the public Myanmar job-demand rankings below the category carousel
 - [x] Added an auto-scrolling public carousel for the six category previews with manual scrolling in either direction
 - [x] Renamed the public Members navigation and related website copy to Creators
 - [x] Displayed four Career Explorer career cards per row on desktop
