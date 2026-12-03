@@ -1016,6 +1016,74 @@ document.querySelectorAll("[data-entry-motion]").forEach((button) => {
     });
 });
 
+function initPublicWorldCarousel() {
+    const carousel = document.querySelector("#public-worlds-carousel");
+    const motionButton = document.querySelector("#public-worlds-motion");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = false;
+    let pointer = null;
+    let direction = 1;
+    let lastPosition = carousel.scrollLeft;
+    let resumeAt = 0;
+
+    function pauseForInput() {
+        resumeAt = performance.now() + 650;
+    }
+
+    motionButton.addEventListener("click", () => {
+        paused = !paused;
+        motionButton.dataset.i18n = paused ? "Resume animation" : "Pause animation";
+        translateElement(motionButton);
+    });
+    function syncMotionPreference() {
+        motionButton.hidden = reducedMotion.matches;
+    }
+    reducedMotion.addEventListener("change", syncMotionPreference);
+    syncMotionPreference();
+
+    carousel.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        pointer = { id: event.pointerId, x: event.clientX, left: carousel.scrollLeft, mouse: event.pointerType === "mouse" };
+        pauseForInput();
+        if (pointer.mouse) {
+            carousel.setPointerCapture(event.pointerId);
+            carousel.classList.add("is-dragging");
+        }
+    });
+    carousel.addEventListener("pointermove", (event) => {
+        if (pointer?.id !== event.pointerId || !pointer.mouse) return;
+        carousel.scrollLeft = pointer.left + pointer.x - event.clientX;
+    });
+    function release(event) {
+        if (pointer?.id !== event.pointerId) return;
+        pointer = null;
+        carousel.classList.remove("is-dragging");
+        pauseForInput();
+    }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    carousel.addEventListener("lostpointercapture", release);
+    carousel.addEventListener("wheel", pauseForInput, { passive: true });
+    carousel.addEventListener("scroll", () => {
+        if (carousel.scrollLeft !== lastPosition) pauseForInput();
+    }, { passive: true });
+
+    window.setInterval(() => {
+        if (document.hidden || publicHome.hidden || paused || reducedMotion.matches || pointer
+            || carousel.matches(":focus-visible") || performance.now() < resumeAt) return;
+        const bounds = carousel.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+        const end = carousel.scrollWidth - carousel.clientWidth;
+        if (end <= 0) return;
+        if (carousel.scrollLeft <= 0) direction = 1;
+        else if (carousel.scrollLeft >= end - 1) direction = -1;
+        carousel.scrollLeft += direction;
+        lastPosition = carousel.scrollLeft;
+    }, 40);
+}
+
+initPublicWorldCarousel();
+
 const signupPassword = document.querySelector("#signup-password");
 const signupPasswordRules = [...document.querySelectorAll("[data-password-rule]")];
 
