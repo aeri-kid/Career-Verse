@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Renamed the public Members navigation and related website copy to Creators
 - [x] Displayed four Career Explorer career cards per row on desktop
 - [x] Slimmed the navigation scrollbar and added clearance below the labels
 - [x] Placed Explorer rankings beside the categories on desktop and kept Help reachable in the scrollable navigation
