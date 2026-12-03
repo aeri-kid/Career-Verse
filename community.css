@@ -1,5 +1,7 @@
 /* The shared footer uses the same palette in both themes. */
 .site-footer {
+    position: relative;
+    z-index: 1;
     border-top: 1px solid var(--primary-light);
     background:
         radial-gradient(ellipse 52% 135% at 6% 105%, color-mix(in srgb, var(--primary) 32%, transparent), transparent 74%),

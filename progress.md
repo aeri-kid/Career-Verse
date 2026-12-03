@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Restored the shared footer above the animated Home background on both Home views
 - [x] Added a compact Career Counsellor launcher and a one-time visitor greeting
 - [x] Extended the animated city across both Home viewports while retaining the existing content layout
 - [x] Shared the Player Handbook between Help and the Mini-game, and filled the last row of Help tiles
