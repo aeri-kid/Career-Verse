@@ -9,6 +9,8 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added pointer-reactive pixel clouds behind the About Us content
+- [x] Localized the About Us page and its navigation label in Myanmar
 - [x] Added Profile password settings and email password recovery, and simplified the email signup form. Verified that hosted Supabase has Confirm email disabled
 - [x] Moved the public Myanmar job-demand rankings below the category carousel
 - [x] Added an auto-scrolling public carousel for the six category previews with manual scrolling in either direction
