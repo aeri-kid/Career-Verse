@@ -1,6 +1,9 @@
 const careerCounselor = (() => {
     const widget = document.querySelector("#career-counselor");
     const launcher = widget.querySelector(".counselor-launch");
+    const greeting = widget.querySelector(".counselor-greeting");
+    const greetingDismiss = widget.querySelector(".counselor-greeting-close");
+    const greetingKey = "futurisim.counsellor-introduced";
     const panel = widget.querySelector(".counselor-panel");
     const close = widget.querySelector(".counselor-close");
     const guest = widget.querySelector(".counselor-guest");
@@ -18,10 +21,28 @@ const careerCounselor = (() => {
     let history = [];
     let pending = null;
 
+    let introduced = false;
+
+    function dismissGreeting(restoreFocus = false) {
+        greeting.hidden = true;
+        if (restoreFocus) launcher.focus({ preventScroll: true });
+    }
+
+    function recordIntroduction() {
+        introduced = true;
+        try {
+            localStorage.setItem(greetingKey, "1");
+        } catch {
+            // This visit still gets a single introduction if storage is blocked.
+        }
+    }
+
     function setOpen(open) {
         panel.hidden = !open;
         launcher.setAttribute("aria-expanded", String(open));
         if (open) {
+            if (!introduced) recordIntroduction();
+            dismissGreeting();
             mascot.preload = "auto";
             if (!reducedMotion.matches) {
                 mascot.currentTime = 0;
@@ -67,8 +88,11 @@ const careerCounselor = (() => {
 
     launcher.addEventListener("click", () => setOpen(panel.hidden));
     close.addEventListener("click", () => setOpen(false));
+    greetingDismiss.addEventListener("click", () => dismissGreeting(true));
     widget.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !panel.hidden) setOpen(false);
+        if (event.key !== "Escape") return;
+        if (!panel.hidden) setOpen(false);
+        else if (!greeting.hidden) dismissGreeting(true);
     });
     guest.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", (event) => {
@@ -156,6 +180,19 @@ const careerCounselor = (() => {
     });
 
     return {
+        introduce() {
+            if (introduced) return;
+            try {
+                if (localStorage.getItem(greetingKey)) {
+                    introduced = true;
+                    return;
+                }
+            } catch {
+                // A blocked storage API does not prevent the greeting.
+            }
+            recordIntroduction();
+            greeting.hidden = false;
+        },
         setAccount(id) {
             if (account === id) return;
             account = id;

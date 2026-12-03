@@ -9,6 +9,9 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added a compact Career Counsellor launcher and a one-time visitor greeting
+- [x] Extended the animated city across both Home viewports while retaining the existing content layout
+- [x] Shared the Player Handbook between Help and the Mini-game, and filled the last row of Help tiles
 - [x] Rebuilt About Us as a six-chapter illustrated pixel journey with reversible scroll transitions and chapter navigation
 - [x] Added pointer-reactive pixel clouds behind the About Us content
 - [x] Localized the About Us page and its navigation label in Myanmar

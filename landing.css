@@ -164,6 +164,10 @@ html[lang="my"] .entry-auth :is(.submit, .google-button) {
     border-radius: 12px;
 }
 .entry-scene { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: #13162e; }
+/* The scene belongs to Home so it can sit behind every section in the viewport. */
+:is(#public-home, #home-page) { isolation: isolate; }
+:is(#public-home, #home-page) > .entry-scene { position: fixed; }
+:is(#public-home, #home-page) > .entry-hero { background: transparent; border-color: transparent; }
 .city-layer { position: absolute; inset: -6%; background: url("art/landing/cyber-city.svg") 72% center / cover no-repeat; animation: entry-city-drift 26s ease-in-out infinite alternate; }
 .city-rain { position: absolute; inset: -40% -20%; background: repeating-linear-gradient(115deg, transparent 0 35px, #b8e5ff33 36px 37px, transparent 38px 79px); opacity: .25; animation: entry-city-rain 3s linear infinite; }
 .city-traffic { position: absolute; inset: 0; }
