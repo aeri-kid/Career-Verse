@@ -90,6 +90,17 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "AI Analysis": "AI သုံးသပ်ချက်",
+    "Analyse careers": "အလုပ်အကိုင်များကို သုံးသပ်ရန်",
+    "Select at least two careers for an analysis.": "သုံးသပ်ရန် အလုပ်အကိုင် အနည်းဆုံး နှစ်ခု ရွေးပါ။",
+    "Compare education, pay in Myanmar, work demands, and job demand.": "ပညာရေး၊ မြန်မာနိုင်ငံရှိ လစာ၊ လုပ်ငန်းတာဝန်နှင့် အလုပ်အကိုင် လိုအပ်ချက်များကို နှိုင်းယှဉ်ပါ။",
+    "Analysing careers…": "အလုပ်အကိုင်များကို သုံးသပ်နေပါတယ်…",
+    "Live AI is unavailable. Here’s a comparison based on the career cards.": "တိုက်ရိုက် AI ကို လောလောဆယ် သုံး၍မရပါ။ အလုပ်အကိုင်ကတ်များကို အခြေခံပြီး နှိုင်းယှဉ်ထားပါတယ်။",
+    "Myanmar salary": "မြန်မာနိုင်ငံရှိ လစာ",
+    "Work demands": "လုပ်ငန်းတာဝန်အတွက် အားထုတ်မှု",
+    "Popularity and demand": "လူကြိုက်များမှုနှင့် အလုပ်အကိုင် လိုအပ်ချက်",
+    "The listed USD salaries are for the U.S. Check current Myanmar company job listings for local MMK pay.": "ဖော်ပြထားသော USD လစာများသည် အမေရိကန်နိုင်ငံအတွက် ဖြစ်ပါတယ်။ ဒေသတွင်း ကျပ်ငွေလစာကို သိရန် မြန်မာကုမ္ပဏီများ၏ လက်ရှိ အလုပ်ခေါ်စာများကို ကြည့်ပါ။",
+    "Compare similar Myanmar vacancies over the same period to gauge hiring demand. Job listings alone don’t measure career popularity.": "အလုပ်ခေါ်ယူမှု လိုအပ်ချက်ကို သိရန် အချိန်ကာလတူ မြန်မာနိုင်ငံရှိ အလားတူ အလုပ်ခေါ်စာများကို နှိုင်းယှဉ်ပါ။ အလုပ်ခေါ်စာများဖြင့် အလုပ်အကိုင် လူကြိုက်များမှုကို မတိုင်းတာနိုင်ပါ။",
     "Career Counsellor": "အလုပ်အကိုင် လမ်းညွှန်",
     "ASK CAREER COUNSELLOR": "အလုပ်အကိုင် လမ်းညွှန်ကို မေးပါ",
     "Your AI Career & Education Advisor": "အလုပ်အကိုင်နှင့် ပညာရေးဆိုင်ရာ AI အကြံပေး",
