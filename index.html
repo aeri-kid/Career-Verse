@@ -560,62 +560,57 @@
     </main>
 
     <main class="community-about" id="about-public" hidden>
-        <section class="about-chapter about-intro">
+        <nav class="about-chapter-nav" aria-label="About Us chapters" data-i18n-aria="About Us chapters">
+            <ol>
+                <li><a href="/about#about-welcome"><span aria-hidden="true">01</span><span class="about-nav-label" data-i18n="Welcome">Welcome</span></a></li>
+                <li><a href="/about#about-problem"><span aria-hidden="true">02</span><span class="about-nav-label" data-i18n="The Problem">The Problem</span></a></li>
+                <li><a href="/about#about-solution"><span aria-hidden="true">03</span><span class="about-nav-label" data-i18n="Our Solution">Our Solution</span></a></li>
+                <li><a href="/about#about-purpose"><span aria-hidden="true">04</span><span class="about-nav-label" data-i18n="Our Purpose">Our Purpose</span></a></li>
+                <li><a href="/about#about-story"><span aria-hidden="true">05</span><span class="about-nav-label" data-i18n="Our Story">Our Story</span></a></li>
+                <li><a href="/about#about-next"><span aria-hidden="true">06</span><span class="about-nav-label" data-i18n="Your Next Quest">Your Next Quest</span></a></li>
+            </ol>
+            <progress max="1" value="0" aria-label="Reading progress" data-i18n-aria="Reading progress"></progress>
+        </nav>
+        <section class="about-chapter about-welcome" id="about-welcome" aria-labelledby="about-title-1">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
             <div class="entry-width about-content">
-                <h1 tabindex="-1" data-i18n="Your future is playable.">Your future is playable.</h1>
-                <p data-i18n="FuturiSIM helps students explore career paths by stepping into simulated workdays and trying the tasks that professionals do.">FuturiSIM helps students explore career paths by stepping into simulated workdays and trying the tasks that professionals do.</p>
-                <div class="community-actions">
-                    <a class="community-button" href="/#signup/explorer" data-page-link="explorer" data-i18n="Explore Careers">Explore Careers</a>
-                    <a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Start Simulation">Start Simulation</a>
-                </div>
+                <p class="about-chapter-label"><span aria-hidden="true">01 / </span><span data-i18n="Welcome">Welcome</span></p>
+                <h1 tabindex="-1" id="about-title-1" data-i18n="Your future is playable.">Your future is playable.</h1><p class="about-dialogue" data-i18n="FuturiSIM helps students explore career paths by stepping into simulated workdays and trying the tasks that professionals do.">FuturiSIM helps students explore career paths by stepping into simulated workdays and trying the tasks that professionals do.</p><div class="community-actions"><a class="community-button" href="/#signup/explorer" data-page-link="explorer" data-i18n="Explore Careers">Explore Careers</a><a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Start Simulation">Start Simulation</a></div><a class="about-scroll-cue" href="/about#about-problem" data-i18n="Begin your journey">Begin your journey</a>
             </div>
         </section>
-        <section class="about-chapter">
+        <section class="about-chapter about-problem" id="about-problem" aria-labelledby="about-title-2">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
             <div class="entry-width about-content">
-                <h2 data-i18n="How can you choose a future you’ve never experienced?">How can you choose a future you’ve never experienced?</h2>
-                <p data-i18n="Students often have to make career choices before they’ve had the chance to see what a typical workday involves.">Students often have to make career choices before they’ve had the chance to see what a typical workday involves.</p>
+                <p class="about-chapter-label"><span aria-hidden="true">02 / </span><span data-i18n="The Problem">The Problem</span></p>
+                <h2 id="about-title-2" data-i18n="How can you choose a future you’ve never experienced?">How can you choose a future you’ve never experienced?</h2><p data-i18n="Students often have to make career choices before they’ve had the chance to see what a typical workday involves.">Students often have to make career choices before they’ve had the chance to see what a typical workday involves.</p><p data-i18n="School gives students a foundation. Seeing how those skills are used at work takes practical experience.">School gives students a foundation. Seeing how those skills are used at work takes practical experience.</p>
             </div>
         </section>
-        <section class="about-chapter">
+        <section class="about-chapter about-solution" id="about-solution" aria-labelledby="about-title-3">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
             <div class="entry-width about-content">
-                <h2 data-i18n="Try a career before you choose one">Try a career before you choose one</h2>
-                <div class="about-panels">
-                    <div><h3 data-i18n="Job Explorer">Job Explorer</h3><p data-i18n="Browse careers, education pathways, and salary ranges.">Browse careers, education pathways, and salary ranges.</p></div>
-                    <div><h3 data-i18n="Mini-game">Mini-game</h3><p data-i18n="Step into a simulated workday and try a professional task.">Step into a simulated workday and try a professional task.</p></div>
-                    <div><h3 data-i18n="Compare">Compare</h3><p data-i18n="Weigh career options side by side.">Weigh career options side by side.</p></div>
-                </div>
+                <p class="about-chapter-label"><span aria-hidden="true">03 / </span><span data-i18n="Our Solution">Our Solution</span></p>
+                <h2 id="about-title-3" data-i18n="Don’t just imagine it. Play it.">Don’t just imagine it. Play it.</h2><div class="about-feature-list"><div><a class="community-button" href="/#signup/explorer" data-page-link="explorer" data-i18n="Job Explorer">Job Explorer</a><p data-i18n="Browse careers, education pathways, and salary ranges.">Browse careers, education pathways, and salary ranges.</p></div><div><a class="community-button" href="/#signup/comparison" data-page-link="comparison" data-i18n="Compare">Compare</a><p data-i18n="Weigh career options side by side.">Weigh career options side by side.</p></div><div><a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Mini-game">Mini-game</a><p data-i18n="Step into a simulated workday and try a professional task.">Step into a simulated workday and try a professional task.</p></div><div><a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Interactive Challenges">Interactive Challenges</a><p data-i18n="Try the decisions and tasks built into each simulated workday.">Try the decisions and tasks built into each simulated workday.</p></div><div><a class="community-button" href="/#signup/profile" data-page-link="profile" data-i18n="Personalized Experience">Personalized Experience</a><p data-i18n="Use your profile to discover MBTI career suggestions.">Use your profile to discover MBTI career suggestions.</p></div></div><div class="about-npc"><img src="art/landing/explorer-avatar.svg" width="64" height="64" loading="lazy" alt=""><p class="about-dialogue" data-i18n="Not sure where to start? Ask me about a career or education pathway.">Not sure where to start? Ask me about a career or education pathway.</p><button class="community-button" type="button" id="about-counsellor" data-i18n="Career Counsellor">Career Counsellor</button></div>
             </div>
         </section>
-        <section class="about-chapter">
-            <div class="entry-width about-content about-panels">
-                <div><h2 data-i18n="Our mission">Our mission</h2><p data-i18n="Make career exploration accessible and engaging through game-based learning.">Make career exploration accessible and engaging through game-based learning.</p></div>
-                <div><h2 data-i18n="Our vision">Our vision</h2><p data-i18n="Give every student the chance to explore their options and choose a career path with confidence.">Give every student the chance to explore their options and choose a career path with confidence.</p></div>
+        <section class="about-chapter about-purpose" id="about-purpose" aria-labelledby="about-title-4">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
+            <div class="entry-width about-content">
+                <p class="about-chapter-label"><span aria-hidden="true">04 / </span><span data-i18n="Our Purpose">Our Purpose</span></p>
+                <h2 id="about-title-4" data-i18n="Building a better way to discover the future.">Building a better way to discover the future.</h2><div class="about-purpose-copy"><div><h3 data-i18n="Our mission">Our mission</h3><p data-i18n="Make career exploration accessible and engaging through game-based learning.">Make career exploration accessible and engaging through game-based learning.</p></div><div><h3 data-i18n="Our vision">Our vision</h3><p data-i18n="Give every student the chance to explore their options and choose a career path with confidence.">Give every student the chance to explore their options and choose a career path with confidence.</p></div></div>
             </div>
         </section>
-        <section class="about-chapter">
+        <section class="about-chapter about-story" id="about-story" aria-labelledby="about-title-5">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
             <div class="entry-width about-content">
-                <h2 data-i18n="What we hope to improve">What we hope to improve</h2>
-                <div class="about-panels">
-                    <div><h3 data-i18n="Quality Education">Quality Education</h3><p data-i18n="Give students a way to learn about careers through practical simulations.">Give students a way to learn about careers through practical simulations.</p></div>
-                    <div><h3 data-i18n="Decent Work and Economic Growth">Decent Work and Economic Growth</h3><p data-i18n="Help students understand what employers expect and how to prepare.">Help students understand what employers expect and how to prepare.</p></div>
-                    <div><h3 data-i18n="Reduced Inequalities">Reduced Inequalities</h3><p data-i18n="Offer a starting point for students with limited access to internships or job shadowing.">Offer a starting point for students with limited access to internships or job shadowing.</p></div>
-                </div>
+                <p class="about-chapter-label"><span aria-hidden="true">05 / </span><span data-i18n="Our Story">Our Story</span></p>
+                <h2 id="about-title-5" data-i18n="Built by students, for students.">Built by students, for students.</h2><p data-i18n="Six student creators are building FuturiSIM for the EdTech Student Hackathon.">Six student creators are building FuturiSIM for the EdTech Student Hackathon.</p><a class="community-button" href="/team" data-i18n="Meet the Creators">Meet the Creators</a>
             </div>
         </section>
-        <section class="about-chapter">
+        <section class="about-chapter about-next" id="about-next" aria-labelledby="about-title-6">
+            <canvas class="about-scene" width="480" height="300" aria-hidden="true"></canvas>
             <div class="entry-width about-content">
-                <h2 data-i18n="Built by students, for students">Built by students, for students</h2>
-                <p data-i18n="Six student creators are building FuturiSIM for the EdTech Student Hackathon.">Six student creators are building FuturiSIM for the EdTech Student Hackathon.</p>
-                <a class="community-button" href="/team" data-i18n="Meet the Creators">Meet the Creators</a>
-            </div>
-        </section>
-        <section class="about-chapter">
-            <div class="entry-width about-content">
-                <h2 data-i18n="What would you like to try first?">What would you like to try first?</h2>
-                <div class="community-actions">
-                    <a class="community-button" href="/#signup/explorer" data-page-link="explorer" data-i18n="Explore Careers">Explore Careers</a>
-                    <a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Play Simulation">Play Simulation</a>
-                </div>
+                <p class="about-chapter-label"><span aria-hidden="true">06 / </span><span data-i18n="Your Next Quest">Your Next Quest</span></p>
+                <h2 id="about-title-6" data-i18n="The future isn’t written yet.">The future isn’t written yet.</h2><p class="about-finale" data-i18n="It’s yours to create.">It’s yours to create.</p><div class="community-actions about-portals"><a class="community-button" href="/#signup/explorer" data-page-link="explorer" data-i18n="Explore Careers">Explore Careers</a><a class="community-button" href="/#signup/game" data-page-link="game" data-i18n="Play Simulation">Play Simulation</a></div>
             </div>
         </section>
     </main>
@@ -773,6 +768,7 @@
     <script src="supabase-config.js"></script>
     <script src="team-members.js" defer></script>
     <script src="community.js" defer></script>
+    <script src="about.js" defer></script>
     <script src="counselor.js"></script>
     <script src="app.js"></script>
 </body>

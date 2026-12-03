@@ -23,7 +23,7 @@ Students often choose academic tracks and future careers with little practical i
 
 ## About Us, Creators, and contact
 
-- **About Us** (/about) is a public introduction to the project, its goals, and the career tools.
+- **About Us** (/about) presents six illustrated chapters, with a fixed chapter navigator, reading progress, and four-layer canvas parallax. The page reuses the career-world artwork and the existing routes and Career Counsellor. With reduced motion enabled, scenes display without animation.
 - **Creators** (/team) is a public character selector with six creator profiles. Select a card, use the arrow keys within the selector, or use Previous and Next.
 - The shared footer links to public pages and signed-in tools. Use the footer’s email link to report website errors to futurisim4u@gmail.com.
 
