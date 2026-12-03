@@ -21,10 +21,10 @@ Students often choose academic tracks and future careers with little practical i
 3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data. **AI Analysis** uses the Career Counsellor server configuration to compare education paths, possible Myanmar pay, work demands, and job demand. If live analysis is unavailable, Compare shows a summary based on the career cards.
 4. **Mini-game** — Try a simulated day in Hospital, Software Engineering, or Architecture. On mobile, drag the circular joystick and tap **Interact**. The game’s **ENGLISH / မြန်မာ** switch also translates tutorials, tasks, quizzes, and documents.
 
-## About Us, Members, and contact
+## About Us, Creators, and contact
 
 - **About Us** (/about) is a public introduction to the project, its goals, and the career tools.
-- **Members** (/team) is a public character selector with six creator profiles. Select a card, use the arrow keys within the selector, or use Previous and Next.
+- **Creators** (/team) is a public character selector with six creator profiles. Select a card, use the arrow keys within the selector, or use Previous and Next.
 - The shared footer links to public pages and signed-in tools. Use the footer’s email link to report website errors to futurisim4u@gmail.com.
 
 The pages share the main HTML shell. The build serves it at both public routes. `community.css` handles the responsive layout and scroll-linked pixel reveal. Reduced-motion preferences disable the reveal animations.

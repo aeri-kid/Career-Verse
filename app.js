@@ -81,6 +81,9 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Creators": "ဖန်တီးသူများ",
+    "Meet the Creators": "ဖန်တီးသူများနှင့် မိတ်ဆက်ခြင်း",
+    "Six student creators are building FuturiSIM for the EdTech Student Hackathon.": "EdTech ကျောင်းသား Hackathon အတွက် ကျောင်းသား ဖန်တီးသူ ခြောက်ဦးက FuturiSIM ကို တည်ဆောက်နေပါသည်။",
     "Postgraduate study": "ဘွဲ့လွန်ပညာရေး",
     "Degree or skills-based route": "ဘွဲ့ သို့မဟုတ် ကျွမ်းကျင်မှုအခြေပြု လမ်းကြောင်း",
     "Degree is typical": "အများအားဖြင့် ဘွဲ့ဖြင့် စတင်နိုင်သည်",
