@@ -78,8 +78,8 @@
     </header>
 
     <main class="entry-width entry-landing" id="public-home">
+        <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
         <section class="entry-hero" aria-labelledby="public-home-title">
-            <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
             <div class="entry-copy">
                 <p class="entry-kicker">✦ FuturiSIM / <span class="city-night-label" data-i18n="NIGHT CITY">NIGHT CITY</span><span class="city-day-label" data-i18n="DAY CITY">DAY CITY</span></p>
                 <h1 id="public-home-title" tabindex="-1" data-i18n="Discover your">Discover your<br><span class="entry-accent" data-i18n="career universe.">career universe.</span></h1>
@@ -251,8 +251,8 @@
     <main class="workspace entry-width" id="workspace" hidden>
         <div class="workspace-main">
             <section class="page-view active" id="home-page" aria-labelledby="home-title">
+                <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
                 <div class="welcome-banner entry-hero signed-in-hero">
-                    <div class="entry-scene" aria-hidden="true"><div class="city-layer"></div><div class="city-rain"></div><div class="city-traffic"><i></i><i></i><i></i></div><div class="city-shade"></div></div>
                     <div class="home-profile-panel" aria-label="Your profile and top career matches" data-i18n-aria="Your profile and top career matches">
                         <div class="home-profile-header">
                             <span class="avatar home-profile-avatar" id="home-profile-avatar" aria-hidden="true">U</span>
@@ -534,7 +534,7 @@
                 <div class="help-manual">
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M2 3h10v2h2v8H2zm2 2v1h3V5zm0 3v1h3V8zm5-2v4h3V6z"/></svg><span data-i18n="Create an account">Create an account</span></h2>
-                        <p data-i18n="Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.">Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.</p>
+                        <p data-i18n="Create an account with Google or with an email and password. After signing in for the first time, complete the profile questions.">Create an account with Google or with an email and password. After signing in for the first time, complete the profile questions.</p>
                     </section>
                     <section>
                         <h2><svg class="help-icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M6 1h4v1h2v5h-2v2H6V7H4V2h2zm-2 9h8v1h2v4H2v-4h2z"/></svg><span data-i18n="Home and profile">Home and profile</span></h2>
@@ -553,6 +553,14 @@
                         <p data-i18n="Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.">Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.</p>
                     </section>
                 </div>
+                <section class="help-game-manual" aria-labelledby="help-game-manual-title">
+                    <div class="help-game-manual-heading">
+                        <img src="art/game/manual-book.png" alt="" width="48" height="48">
+                        <h2 id="help-game-manual-title" data-i18n="Game Manual">Game Manual</h2>
+                        <button class="entry-button entry-primary" type="button" data-page-link="game" data-i18n="Play Mini-Game">Play Mini-Game</button>
+                    </div>
+                    <iframe src="art/game/FuturiSIM_manual.html" title="FuturiSIM Player Handbook" data-i18n-title="FuturiSIM Player Handbook" loading="lazy"></iframe>
+                </section>
             </section>
 
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
@@ -719,13 +727,17 @@
     </dialog>
 
     <div class="counselor" id="career-counselor">
-        <button class="counselor-launch" type="button" title="Career Counsellor" aria-expanded="false" aria-controls="counselor-panel">
+        <button class="counselor-launch" type="button" aria-label="ASK CAREER COUNSELLOR" data-i18n-aria="ASK CAREER COUNSELLOR" aria-expanded="false" aria-controls="counselor-panel">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path stroke-linejoin="round" d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
                 <path stroke-linecap="round" d="M8 10h.01m4 0h.01m4 0h.01"/>
             </svg>
-            <span data-i18n="ASK CAREER COUNSELLOR">ASK CAREER COUNSELLOR</span>
+            <span class="counselor-label" aria-hidden="true" data-i18n="ASK CAREER COUNSELLOR">ASK CAREER COUNSELLOR</span>
         </button>
+        <div class="counselor-greeting" hidden>
+            <p role="status" data-i18n="Hi! I’m your Career Counsellor. Ask me about careers or what to study.">Hi! I’m your Career Counsellor. Ask me about careers or what to study.</p>
+            <button class="counselor-greeting-close" type="button" aria-label="Dismiss introduction" data-i18n-aria="Dismiss introduction">×</button>
+        </div>
         <section class="counselor-panel" id="counselor-panel" role="dialog" aria-labelledby="counselor-title" hidden>
             <header class="counselor-header">
                 <div>

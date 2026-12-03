@@ -81,6 +81,11 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Hi! I’m your Career Counsellor. Ask me about careers or what to study.": "မင်္ဂလာပါ။ ကျွန်ုပ်က သင့်အလုပ်အကိုင် လမ်းညွှန်ပါ။ အလုပ်အကိုင် ဒါမှမဟုတ် ဘာဆက်လေ့လာသင့်လဲဆိုတာ မေးနိုင်ပါတယ်။",
+    "Dismiss introduction": "မိတ်ဆက်စာ ပိတ်ရန်",
+    "Game Manual": "ဂိမ်းလမ်းညွှန်",
+    "Play Mini-Game": "ဂိမ်းတို ကစားရန်",
+    "FuturiSIM Player Handbook": "FuturiSIM ကစားသူ လက်စွဲ",
     "Welcome": "ကြိုဆိုပါတယ်",
     "The Problem": "ကြုံတွေ့ရသည့် အခက်အခဲ",
     "Our Solution": "ကျွန်ုပ်တို့၏ ဖြေရှင်းနည်း",
@@ -273,7 +278,7 @@ const burmeseTranslations = {
     "To report a website error,": "ဝက်ဘ်ဆိုက် အမှားတစ်ခုကို တိုင်ကြားရန်",
     "email us": "ကျွန်ုပ်တို့ထံ အီးမေးလ်ပို့ပါ",
     "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
-    "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
+    "Create an account with Google or with an email and password. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်နှင့် စကားဝှက်ဖြင့် အကောင့်ဖွင့်ပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင် မေးခွန်းများကို ဖြေပါ။",
     "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",
     "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။ ကိုယ်စားပြုပုံ ပြောင်းရန် ပရိုဖိုင်ပုံဘေးရှိ ခဲတံခလုတ်ကို နှိပ်ပါ။",
     "Add up to three careers from the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
@@ -601,6 +606,9 @@ function applyLanguage(language) {
     document.querySelectorAll("[data-i18n]").forEach(translateElement);
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
         element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+        element.title = t(element.dataset.i18nTitle);
     });
     document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
         element.setAttribute("aria-label", t(element.dataset.i18nAria));
@@ -1059,7 +1067,8 @@ window.addEventListener("popstate", () => {
 
 document.querySelectorAll("[data-entry-motion]").forEach((button) => {
     button.addEventListener("click", () => {
-        const paused = button.parentElement.classList.toggle("motion-paused");
+        const sceneOwner = button.closest("#public-home, #home-page, .entry-auth-art");
+        const paused = sceneOwner.classList.toggle("motion-paused");
         button.setAttribute("aria-pressed", String(paused));
         button.textContent = t(paused ? "Resume animation" : "Pause animation");
     });
@@ -2051,6 +2060,7 @@ function finishLoading() {
     loadingScreen.classList.add("is-finishing");
     loadingFinishTimer = window.setTimeout(() => {
         loadingScreen.hidden = true;
+        careerCounselor.introduce();
     }, 400);
 }
 

@@ -1253,3 +1253,17 @@ html[data-theme="dark"] .dialog-close {
 .password-dialog .field { margin-bottom: 14px; }
 .password-dialog [hidden] { display: none !important; }
 #password-dialog-error { color: var(--error); }
+
+
+.help-manual > section:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.help-game-manual {
+    margin-top: 24px;
+    padding: clamp(12px, 3vw, 24px);
+    border: 2px solid var(--help-spine);
+    border-radius: 12px;
+    background: var(--help-page);
+}
+.help-game-manual-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.help-game-manual-heading img { image-rendering: pixelated; }
+.help-game-manual-heading h2 { flex: 1 1 auto; margin: 0; font-family: var(--entry-font); }
+.help-game-manual iframe { display: block; width: 100%; height: clamp(410px, 74vh, 850px); border: 0; border-radius: 6px; }
