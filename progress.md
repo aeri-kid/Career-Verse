@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Rebuilt About Us as a six-chapter illustrated pixel journey with reversible scroll transitions and chapter navigation
 - [x] Added pointer-reactive pixel clouds behind the About Us content
 - [x] Localized the About Us page and its navigation label in Myanmar
 - [x] Added Profile password settings and email password recovery, and simplified the email signup form. Verified that hosted Supabase has Confirm email disabled
