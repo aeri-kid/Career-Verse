@@ -104,6 +104,7 @@ html[data-theme="light"] .world-banner::after {
 }
 
 .world-grid, .explorer-world .career-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.explorer-world .career-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .world-tile {
     overflow: hidden;
     display: flex;
