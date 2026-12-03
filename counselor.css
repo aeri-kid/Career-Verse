@@ -1,0 +1,100 @@
+.counselor {
+    --chat-left: max(12px, env(safe-area-inset-left));
+    --chat-bottom: max(12px, env(safe-area-inset-bottom), var(--tray-clearance, 0px));
+    position: fixed;
+    z-index: 6;
+    left: var(--chat-left);
+    bottom: var(--chat-bottom);
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    color: var(--text-primary);
+}
+.counselor [hidden] { display: none; }
+.counselor-launch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 16px;
+    font: 700 .95rem var(--entry-font);
+    border: 1px solid var(--primary-light);
+    border-radius: 26px;
+    background: var(--primary-hover);
+    color: white;
+    box-shadow: 0 5px 22px color-mix(in srgb, var(--primary) 45%, transparent);
+    cursor: pointer;
+}
+.counselor-panel {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    width: min(350px, calc(100vw - var(--chat-left) - 12px));
+    max-height: min(510px, max(230px, calc(100dvh - var(--chat-bottom) - 82px)));
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    box-shadow: 0 14px 40px #0005;
+}
+.counselor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 16px;
+    background: var(--primary-soft);
+}
+.counselor-header h2 { margin: 0; font: 600 1.3rem var(--entry-font); }
+.counselor-subtitle { margin: .2rem 0 0; font: 500 .85rem var(--entry-font); }
+.counselor-close {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+.counselor-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px; }
+.counselor-intro { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; }
+.counselor-intro p, .counselor-log p { margin: 0; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.5; }
+.counselor-mascot { object-fit: contain; border-radius: 8px; background: var(--primary-soft); }
+.counselor-guest p, .counselor-status { font-size: .85rem; }
+.counselor-log { display: grid; gap: 10px; margin-top: 14px; }
+.counselor-log p {
+    justify-self: start;
+    white-space: pre-wrap;
+    max-width: 92%;
+    padding: .55rem .7rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.counselor-log .counselor-user { justify-self: end; background: var(--primary-soft); }
+.counselor-form { padding: 10px 12px; border-top: 1px solid var(--border); }
+.counselor-input-row { display: flex; gap: 8px; }
+.counselor-input-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    padding: 0 8px;
+    background: var(--card);
+    color: inherit;
+    border-radius: 8px;
+    font: inherit;
+}
+.counselor-input-row button {
+    padding: 0 12px;
+    background: var(--primary-hover);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+.counselor-input-row button:disabled { opacity: .65; cursor: wait; }
+.counselor-form small { display: block; margin-top: 4px; color: var(--text-secondary); }
+.counselor :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

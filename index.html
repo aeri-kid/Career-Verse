@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="language-switch.css">
     <link rel="stylesheet" href="landing.css">
     <link rel="stylesheet" href="community.css">
+    <link rel="stylesheet" href="counselor.css">
     <link rel="icon" href="art/landing/futurisim.png" type="image/png" sizes="128x128">
 
 </head>
@@ -56,9 +57,9 @@
                 <button type="button" data-page-link="explorer" data-i18n="Job Explorer" data-member-only hidden>Job Explorer</button>
                 <button type="button" data-page-link="game" data-i18n="Mini-game" data-member-only hidden>Mini-game</button>
                 <button type="button" data-page-link="comparison" data-i18n="Compare" data-member-only hidden>Compare</button>
-                <button type="button" data-page-link="help" data-i18n="Help" data-member-only hidden>Help</button>
                 <a href="/about" data-community-link="about" data-i18n="About Us">About Us</a>
                 <a href="/team" data-community-link="team" data-i18n="Members">Members</a>
+                <button type="button" data-page-link="help" data-i18n="Help" data-member-only hidden>Help</button>
             </nav>
             <div class="entry-actions">
                 <button class="language-switch" type="button" role="switch" aria-checked="false" aria-label="Myanmar language" data-i18n-aria="Myanmar language" data-language-switch>
@@ -523,7 +524,6 @@
                         <p data-i18n="Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.">Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.</p>
                     </section>
                 </div>
-                <p><span data-i18n="To report a website error,">To report a website error,</span> <a class="community-email" href="mailto:futurisim4u@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M1 3h14v10H1zm2 2v1h1v1h1v1h2v1h2V8h2V7h1V6h1V5h-2v1h-1v1H6V6H5V5zm0 3v3h10V8h-1v1h-2v1H6V9H4V8z"/></svg><span>futurisim4u@gmail.com</span></a></p>
             </section>
 
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
@@ -614,7 +614,8 @@
                     <span>Futuri<span class="entry-accent">SIM</span><small>THE CAREER DISCOVERY RPG</small></span>
                 </a>
                 <p data-i18n="EdTech Student Hackathon product">EdTech Student Hackathon product</p>
-                <a class="community-email" href="mailto:futurisim4u@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M1 3h14v10H1zm2 2v1h1v1h1v1h2v1h2V8h2V7h1V6h1V5h-2v1h-1v1H6V6H5V5zm0 3v3h10V8h-1v1h-2v1H6V9H4V8z"/></svg><span>futurisim4u@gmail.com</span></a>
+                <p><span data-i18n="Published in">Published in</span> <time datetime="2026">2026</time></p>
+                <p><span data-i18n="To report a website error,">To report a website error,</span> <a class="community-email" href="mailto:futurisim4u@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M1 3h14v10H1zm2 2v1h1v1h1v1h2v1h2V8h2V7h1V6h1V5h-2v1h-1v1H6V6H5V5zm0 3v3h10V8h-1v1h-2v1H6V9H4V8z"/></svg><span>futurisim4u@gmail.com</span></a></p>
             </div>
             <nav class="footer-links" aria-label="Footer navigation">
                 <a href="/#home" data-page-link="home" data-i18n="Home">Home</a>
@@ -644,6 +645,48 @@
         </form>
     </dialog>
 
+    <div class="counselor" id="career-counselor">
+        <button class="counselor-launch" type="button" title="Career Counsellor" aria-expanded="false" aria-controls="counselor-panel">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linejoin="round" d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                <path stroke-linecap="round" d="M8 10h.01m4 0h.01m4 0h.01"/>
+            </svg>
+            <span data-i18n="ASK CAREER COUNSELLOR">ASK CAREER COUNSELLOR</span>
+        </button>
+        <section class="counselor-panel" id="counselor-panel" role="dialog" aria-labelledby="counselor-title" hidden>
+            <header class="counselor-header">
+                <div>
+                    <h2 id="counselor-title" data-i18n="Career Counsellor">Career Counsellor</h2>
+                    <p class="counselor-subtitle" data-i18n="Your AI Career &amp; Education Advisor">Your AI Career &amp; Education Advisor</p>
+                </div>
+                <button class="counselor-close" type="button" aria-label="Close chat" data-i18n-aria="Close chat">×</button>
+            </header>
+            <div class="counselor-scroll">
+                <div class="counselor-intro">
+                    <video class="counselor-mascot" src="art/counselor/explorer-wave.mp4" muted playsinline preload="none" aria-hidden="true" width="64" height="64"></video>
+                    <p data-i18n="Welcome to Career Counsellor! Whether you're exploring career options, choosing a university major or planning your education, I'm here to help you make informed decisions about your future.">Welcome to Career Counsellor! Whether you're exploring career options, choosing a university major or planning your education, I'm here to help you make informed decisions about your future.</p>
+                </div>
+                <div class="counselor-guest">
+                    <p data-i18n="Log in or sign up to chat with us.">Log in or sign up to chat with us.</p>
+                    <div class="community-actions">
+                        <a class="community-button" href="/#login" data-i18n="Log in">Log in</a>
+                        <a class="community-button" href="/#signup" data-i18n="Sign up">Sign up</a>
+                    </div>
+                </div>
+                <div class="counselor-log" role="log" aria-label="Chat messages" data-i18n-aria="Chat messages" hidden></div>
+                <p class="counselor-status" role="status" hidden></p>
+            </div>
+            <form class="counselor-form" hidden>
+                <label for="counselor-question" class="sr-only" data-i18n="Ask about a career">Ask about a career</label>
+                <div class="counselor-input-row">
+                    <input id="counselor-question" placeholder="Ask about your future career..." data-i18n-placeholder="Ask about your future career..." required>
+                    <button type="submit" data-i18n="Send">Send</button>
+                </div>
+                <small data-i18n="Keep personal information out of your messages.">Keep personal information out of your messages.</small>
+            </form>
+        </section>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="career-details.js"></script>
@@ -651,6 +694,7 @@
     <script src="supabase-config.js"></script>
     <script src="team-members.js" defer></script>
     <script src="community.js" defer></script>
+    <script src="counselor.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

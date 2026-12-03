@@ -9,6 +9,10 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Updated the Career Counsellor branding, topic guidance, and 50-word validation in the chat and API
+- [x] Added the floating Career Counsellor, mascot introduction, sign-in gate, and AI endpoint with Supabase caching and starter tips
+- [x] Added the 2026 publication year to the shared footer
+- [x] Moved website error reporting to the shared footer and placed Help at the right end of the top navigation
 - [x] Added the shared purple aura footer, Help email link, public About Us page, and six editable Members profiles
 - [x] Configured the new Supabase project for static builds so Vercel uses the same Supabase project as local builds
 - [x] Published the repository tech stack report and updated the README for the current feature set and Vercel–Supabase setup
@@ -64,6 +68,7 @@
 - [x] Added editable profile name and MBTI settings, retained Google’s name as the initial profile name, and displayed the top three matches on Home and Profile
 
 ## In Progress
+- [ ] Apply the Career Counsellor migration and configure the server-side AI credentials for live replies on Vercel
 - [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
 - [ ] Verifying authenticated Supabase row visibility/RLS and seeding the career and MBTI match tables
 - [ ] Selecting 5–8 careers and splitting research across the team

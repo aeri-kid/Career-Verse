@@ -10,7 +10,7 @@ const output = new URL("../dist/", import.meta.url);
 await mkdir(output, { recursive: true });
 for (const entry of [
     "index.html", "career-life.html", "app.js", "career-details.js", "explorer.js",
-    "community.js", "team-members.js", "community.css",
+    "community.js", "team-members.js", "community.css", "counselor.js", "counselor.css",
     "styles.css", "explorer.css", "landing.css", "language-switch.css", "art"
 ]) {
     await cp(new URL(`../${entry}`, import.meta.url), new URL(entry, output), {

@@ -90,6 +90,22 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Career Counsellor": "အလုပ်အကိုင် လမ်းညွှန်",
+    "ASK CAREER COUNSELLOR": "အလုပ်အကိုင် လမ်းညွှန်ကို မေးပါ",
+    "Your AI Career & Education Advisor": "အလုပ်အကိုင်နှင့် ပညာရေးဆိုင်ရာ AI အကြံပေး",
+    "Close chat": "စကားပြောခန်း ပိတ်ရန်",
+    "Welcome to Career Counsellor! Whether you're exploring career options, choosing a university major or planning your education, I'm here to help you make informed decisions about your future.": "အလုပ်အကိုင် လမ်းညွှန်မှ ကြိုဆိုပါတယ်။ အလုပ်အကိုင် ရွေးချယ်စရာတွေကို လေ့လာဖို့၊ တက္ကသိုလ် အထူးပြုဘာသာရပ် ရွေးချယ်ဖို့နဲ့ ပညာရေး အစီအစဉ် ဆွဲဖို့ ကူညီပေးပါမယ်။",
+    "Log in or sign up to chat with us.": "စကားပြောရန် အကောင့်ဝင်ပါ သို့မဟုတ် အကောင့်ဖွင့်ပါ။",
+    "Chat messages": "စကားပြောစာများ",
+    "Ask about a career": "အလုပ်အကိုင်အကြောင်း မေးပါ",
+    "Ask about your future career...": "သင့်အနာဂတ် အလုပ်အကိုင်အကြောင်း မေးပါ...",
+    "Your message exceeds the 50-word limit. Please shorten your question and try again.": "သင့်စာမှာ စကားလုံး ၅၀ ထက် ကျော်နေပါတယ်။ မေးခွန်းကို တိုအောင် ပြင်ပြီး ထပ်မေးပါ။",
+    "Please enter a shorter question.": "ပိုတိုတဲ့ မေးခွန်းကို ရိုက်ထည့်ပါ။",
+    "Send": "ပို့ရန်",
+    "Keep personal information out of your messages.": "ကိုယ်ရေးအချက်အလက်များကို စာထဲတွင် မထည့်ပါနှင့်။",
+    "Thinking…": "စဉ်းစားနေပါတယ်…",
+    "Career Counsellor is temporarily unavailable. Please try again later.": "အလုပ်အကိုင် လမ်းညွှန်ကို ယာယီ အသုံးပြုလို့မရပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။",
+    "Your session expired. Log in again to continue.": "အကောင့်ဝင်ထားချိန် ကုန်သွားပါပြီ။ ဆက်လက်အသုံးပြုရန် ပြန်ဝင်ပါ။",
     "Chin State": "ချင်းပြည်နယ်",
     "Kachin State": "ကချင်ပြည်နယ်",
     "Kayah State": "ကယားပြည်နယ်",
@@ -134,6 +150,7 @@ const burmeseTranslations = {
     "Choose your avatar · final step": "ကိုယ်စားပြုပုံ ရွေးပါ · နောက်ဆုံးအဆင့်",
     "NIGHT CITY": "ညမြို့တော်",
     "DAY CITY": "နေ့ခင်းမြို့တော်",
+    "Published in": "ထုတ်ဝေသည့်နှစ်",
     "To report a website error,": "ဝက်ဘ်ဆိုက် အမှားတစ်ခုကို တိုင်ကြားရန်",
     "email us": "ကျွန်ုပ်တို့ထံ အီးမေးလ်ပို့ပါ",
     "FuturiSIM user manual": "FuturiSIM အသုံးပြုနည်း",
@@ -812,6 +829,7 @@ function openWorkspaceDestination(finishedSetup) {
 }
 
 function updateHeader(signedIn) {
+    careerCounselor.setAccount(signedIn ? activeUser.id : null);
     document.querySelectorAll(".entry-header [data-guest-only], .site-footer [data-guest-only]").forEach((link) => { link.hidden = signedIn; });
     document.querySelectorAll(".entry-header [data-member-only], .site-footer [data-member-only]").forEach((link) => {
         link.hidden = !signedIn || (Boolean(onboardingUserId) && !link.hasAttribute("data-logout"));
