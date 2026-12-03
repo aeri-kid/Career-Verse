@@ -81,7 +81,6 @@ let careers = fallbackCareers;
 let mbtiTypes = [];
 let mbtiDataError = "";
 let careerDataState = "loading";
-let careerDataError = "";
 let careerDataUserId = null;
 let careerDataLoadPromise = null;
 let activeUser = null;
@@ -90,6 +89,29 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Top 10 In-Demand Jobs in Myanmar — 2026": "မြန်မာနိုင်ငံတွင် ဝယ်လိုအားအများဆုံး အလုပ်အကိုင် ၁၀ မျိုး — ၂၀၂၆",
+    "Rank": "အဆင့်",
+    "Job field": "လုပ်ငန်းကဏ္ဍ",
+    "Research references": "သုတေသန ကိုးကားချက်များ",
+    "Career categories": "အလုပ်အကိုင် ကဏ္ဍများ",
+    "Back to Categories": "ကဏ္ဍများသို့ ပြန်သွားရန်",
+    "Category rank": "ကဏ္ဍအဆင့်",
+    "Projected growth": "ခန့်မှန်း တိုးတက်မှု",
+    "Alphabetical order": "အက္ခရာစဉ်",
+    "Projected employment growth": "ခန့်မှန်း အလုပ်အကိုင် တိုးတက်မှု",
+    "Flip Back": "ရှေ့ဘက်သို့ လှန်ရန်",
+    "Category MBTI suggestions": "ကဏ္ဍအလိုက် MBTI အကြံပြုချက်များ",
+    "Play Simulation": "အလုပ်အကိုင် ဂိမ်းကစားရန်",
+    "Show Top 5": "ထိပ်ဆုံး ၅ ခု ပြရန်",
+    "View All Rankings": "အဆင့်အားလုံး ကြည့်ရန်",
+    "Loading career categories…": "အလုပ်အကိုင် ကဏ္ဍများ ရယူနေသည်…",
+    "Career categories could not be loaded.": "အလုပ်အကိုင် ကဏ္ဍများ ရယူ၍မရပါ။",
+    "No career categories are available.": "အလုပ်အကိုင် ကဏ္ဍများ မရှိသေးပါ။",
+    "Loading Myanmar rankings…": "မြန်မာနိုင်ငံ အဆင့်စာရင်းကို ရယူနေသည်…",
+    "Myanmar rankings could not be loaded.": "မြန်မာနိုင်ငံ အဆင့်စာရင်းကို ရယူ၍မရပါ။",
+    "No Myanmar rankings are available.": "မြန်မာနိုင်ငံ အဆင့်စာရင်း မရှိသေးပါ။",
+    "Research references could not be loaded.": "သုတေသန ကိုးကားချက်များကို ရယူ၍မရပါ။",
+    "MBTI suggestions could not be loaded.": "MBTI အကြံပြုချက်များကို ရယူ၍မရပါ။",
     "AI Analysis": "AI သုံးသပ်ချက်",
     "Analyse careers": "အလုပ်အကိုင်များကို သုံးသပ်ရန်",
     "Select at least two careers for an analysis.": "သုံးသပ်ရန် အလုပ်အကိုင် အနည်းဆုံး နှစ်ခု ရွေးပါ။",
@@ -168,8 +190,7 @@ const burmeseTranslations = {
     "Create an account with Google or email. For email signup, open the verification link in your inbox. If it’s missing, check spam or use Resend verification email on the login page. After signing in for the first time, complete the profile questions.": "Google သို့မဟုတ် အီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပါ။ အီးမေးလ်ဖြင့် ဖွင့်ပါက ဝင်စာပုံးရှိ အတည်ပြုလင့်ခ်ကို ဖွင့်ပါ။ မတွေ့ပါက spam ဖိုင်တွဲကို စစ်ဆေးပါ သို့မဟုတ် ဝင်ရောက်ရန် စာမျက်နှာတွင် အတည်ပြုအီးမေးလ် ပြန်တောင်းပါ။ ပထမဆုံး ဝင်ရောက်ပြီးနောက် ပရိုဖိုင်မေးခွန်းများကို ဖြေပါ။",
     "Home and profile": "ပင်မစာမျက်နှာနှင့် ပရိုဖိုင်",
     "Home shows career matches based on your MBTI. Select your avatar to view your profile. Choose Edit profile to change your answers, then select Save profile. Use the pencil beside your profile picture to choose a different avatar.": "ပင်မစာမျက်နှာတွင် သင့် MBTI နှင့် ကိုက်ညီသော အလုပ်အကိုင်များကို ပြသပါသည်။ ပရိုဖိုင်ကြည့်ရန် ကိုယ်စားပြုပုံကို နှိပ်ပါ။ အဖြေများ ပြင်ရန် ပရိုဖိုင်ပြင်ရန်ကို ရွေးပြီး ပရိုဖိုင်သိမ်းဆည်းရန်ကို နှိပ်ပါ။ ကိုယ်စားပြုပုံ ပြောင်းရန် ပရိုဖိုင်ပုံဘေးရှိ ခဲတံခလုတ်ကို နှိပ်ပါ။",
-    "Choose a category, then search or sort its careers. Flip a career card to read its responsibilities and education pathway. All career salaries below the category cards lists the lowest and highest U.S. incomes in USD. A missing amount is marked Not listed.": "ကဏ္ဍတစ်ခုကို ရွေးပြီး အလုပ်အကိုင်များကို ရှာဖွေပါ သို့မဟုတ် စီပါ။ တာဝန်များနှင့် ပညာရေးလမ်းကြောင်းကို ဖတ်ရန် အလုပ်အကိုင်ကတ်ကို လှန်ပါ။ ကဏ္ဍကတ်များအောက်ရှိ လစာစာရင်းတွင် အမေရိကန်၏ အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးဝင်ငွေများကို USD ဖြင့် ပြသပါသည်။ ဒေတာမရှိသော ပမာဏကို မဖော်ပြထားပါဟု ပြသပါသည်။",
-    "Add up to three careers from Job Explorer or the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "အလုပ်အကိုင် ရှာဖွေရန် သို့မဟုတ် နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
+    "Add up to three careers from the Compare tab. Compare their details and listed U.S. income ranges side by side. Use the × beside a career in the tray to remove it.": "နှိုင်းယှဉ်ရန် စာမျက်နှာမှ အလုပ်အကိုင် သုံးခုအထိ ထည့်ပါ။ အသေးစိတ်အချက်အလက်များနှင့် အမေရိကန်ဝင်ငွေများကို ယှဉ်တွဲကြည့်ပါ။ ဖယ်ရှားရန် စာရင်းထဲရှိ အလုပ်အကိုင်ဘေးမှ × ကို နှိပ်ပါ။",
     "Open Mini-game and choose Hospital, Software Engineering, or Architecture. Use the in-game ENGLISH / မြန်မာ switch to change the language of the tutorials, documents, and tasks. On a phone, drag the circular joystick to move and tap Interact near a desk or task marker.": "ဂိမ်းတိုကို ဖွင့်ပြီး ဆေးရုံ၊ ဆော့ဖ်ဝဲအင်ဂျင်နီယာ သို့မဟုတ် ဗိသုကာကို ရွေးပါ။ ကစားနည်း၊ စာရွက်စာတမ်းများနှင့် တာဝန်များ၏ ဘာသာစကားကို ဂိမ်းထဲရှိ ENGLISH / မြန်မာ ခလုတ်ဖြင့် ပြောင်းနိုင်ပါသည်။ ဖုန်းတွင် စက်ဝိုင်းပုံ လှုပ်ရှားခလုတ်ကို ဆွဲ၍ ရွေ့လျားပါ။ စားပွဲ သို့မဟုတ် တာဝန်အမှတ်အသား နားရောက်လျှင် «လုပ်ဆောင်မည်» ကို နှိပ်ပါ။",
     "The mini-game couldn't load. Please try again.": "ဂိမ်းတိုကို ဖွင့်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
     "Enter fullscreen": "မျက်နှာပြင်အပြည့် ဖွင့်ရန်",
@@ -355,7 +376,6 @@ const burmeseTranslations = {
     "Explore %category%": "%category% ကို လေ့လာရန်",
     "%count% career": "အလုပ်အကိုင် %count% ခု",
     "%count% careers": "အလုပ်အကိုင် %count% ခု",
-    "Only careers with salary data": "လစာအချက်အလက်ရှိသည့် အလုပ်များသာ",
     "No careers match your filters.": "ရွေးချယ်မှုနှင့် ကိုက်ညီသော အလုပ်အကိုင် မတွေ့ပါ။",
     "Flip card": "ကတ်လှန်ရန်",
     "Show front": "ရှေ့ဘက်ကို ပြရန်",
@@ -369,11 +389,11 @@ const burmeseTranslations = {
     "Comparison tray": "နှိုင်းယှဉ်ရန် စာရင်း",
     "%count% of 3 selected": "၃ ခုအနက် %count% ခု ရွေးထားသည်",
     "Remove %career%": "%career% ကို ဖယ်ရှားရန်",
-    "Compare up to three careers using listed U.S. salaries in USD.": "အမေရိကန်ဒေါ်လာဖြင့် ဖော်ပြထားသော လစာများကို အသုံးပြုပြီး အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်ပါ။",
+    "Compare up to three careers side by side.": "အလုပ်အကိုင် သုံးခုအထိ ယှဉ်တွဲနှိုင်းယှဉ်ပါ။",
     "Find a career": "အလုပ်အကိုင် ရှာရန်",
     "Choose a career": "အလုပ်အကိုင် ရွေးရန်",
     Country: "နိုင်ငံ",
-    "Add careers from the Explorer or the menu above.": "အလုပ်အကိုင် ရှာဖွေမှု သို့မဟုတ် အပေါ်ရှိ မီနူးမှ အလုပ်အကိုင်များ ထည့်ပါ။",
+    "Add careers from the menu above.": "အပေါ်ရှိ မီနူးမှ အလုပ်အကိုင်များ ထည့်ပါ။",
     "You can compare up to three careers. Remove one to add another.": "အလုပ်အကိုင် သုံးခုအထိ နှိုင်းယှဉ်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုဖယ်ရှားပါ။",
     "Career name": "အလုပ်အကိုင်အမည်",
     "No careers match that search. Try another keyword.": "ရှာဖွေမှုနှင့် ကိုက်ညီသောအလုပ် မတွေ့ပါ။ အခြားစကားလုံးဖြင့် ရှာကြည့်ပါ။",
@@ -657,9 +677,8 @@ async function loadCareerData(userId) {
         .select(CAREER_SELECT)
         .order("career_name");
     const mbtiQuery = supabaseClient.from("mbti_types").select("id,code,title");
-    const categoriesQuery = supabaseClient.from("categories").select("id,name").order("id");
-    const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }, { data: categoryRows }] =
-        await Promise.all([careerQuery, mbtiQuery, categoriesQuery]);
+    const [{ data: careerRows, error: careerError }, { data: typeRows, error: typeError }] =
+        await Promise.all([careerQuery, mbtiQuery]);
     if (userId !== careerDataUserId) return;
 
     if (typeError) {
@@ -670,7 +689,6 @@ async function loadCareerData(userId) {
 
     if (careerError) {
         careerDataState = "error";
-        careerDataError = careerError.message;
         careers = fallbackCareers;
     } else if (careerRows?.length) {
         careers = careerRows.map(normalizeCareer);
@@ -680,11 +698,6 @@ async function loadCareerData(userId) {
         careerDataState = "empty";
     }
 
-    // If the standalone category query is unavailable, use the embedded relations or sample groups.
-    careerCategories = categoryRows?.length
-        ? categoryRows.map(({ id, name }) => ({ id: String(id), name }))
-        : categoriesFromCareers(careers);
-    renderCareers();
     renderComparison();
     if (activeUser) loadTopMatches(activeUser);
 }
@@ -695,18 +708,15 @@ function loadCareerDataForUser(user) {
 
     careerDataUserId = user.id;
     careerDataState = "loading";
-    careerDataError = "";
     mbtiDataError = "";
-    careerDataLoadPromise = loadCareerData(user.id).catch((error) => {
+    const legacyLoad = loadCareerData(user.id).catch(() => {
         if (careerDataUserId !== user.id) return;
         careerDataState = "error";
-        careerDataError = error instanceof Error ? error.message : "Unable to connect to the career database.";
         careers = fallbackCareers;
-        careerCategories = categoriesFromCareers(fallbackCareers);
-        renderCareers();
         renderComparison();
         if (activeUser) loadTopMatches(activeUser);
     });
+    careerDataLoadPromise = Promise.all([legacyLoad, loadExplorerCatalog()]);
     return careerDataLoadPromise;
 }
 
@@ -721,10 +731,7 @@ function showAuth() {
     mbtiTypes = [];
     mbtiDataError = "";
     careerDataState = "loading";
-    careerDataError = "";
-    careerCategories = [];
-    selectedCategoryId = null;
-    document.querySelector("#career-grid").replaceChildren();
+    resetExplorer();
     restoreComparison(null);
     renderCareers();
     renderComparison();
@@ -1539,7 +1546,8 @@ document.querySelectorAll("[data-page-link]").forEach((link) => {
         workspace.hidden = false;
         authShell.hidden = publicHome.hidden = true;
         document.title = `FuturiSIM | ${t("Discover your future")}`;
-        showPage(link.dataset.pageLink);
+        if (link.dataset.pageLink === "game") openGame();
+        else showPage(link.dataset.pageLink);
         if (link.dataset.pageLink === "explorer") selectCategory(null);
         if (link.dataset.pageLink === "help") document.querySelector("#help-title").focus({ preventScroll: true });
         if (link.closest("header, footer, .community-about")) window.scrollTo(0, 0);
@@ -1560,7 +1568,7 @@ function openMatchedCareer(button) {
     if (!button) return;
     const career = careers.find((item) => item.id === button.dataset.matchCareer);
     showPage("explorer");
-    selectCategory(career?.categoryId || null, career?.name || "");
+    selectCategory(career?.categoryId || null);
 }
 
 document.querySelector("#top-matches").addEventListener("click", (event) => {
@@ -1586,6 +1594,7 @@ const gameStorageKeys = [
     "futurisim.software.desk", "futurisim.results"
 ];
 let gameSession = null;
+let requestedGameCareer = "";
 
 function gameProgressKey(userId, key) {
     return `futurisim.game:${userId}:${key}`;
@@ -1759,18 +1768,21 @@ function mountGame() {
     }, { signal: controller.signal });
 
     session.timeout = window.setTimeout(fail, 12000);
-    frame.src = "art/game/FuturiSIM_welcome.html?embedded=1";
+    const parameters = new URLSearchParams({ embedded: "1" });
+    if (requestedGameCareer) parameters.set("career", requestedGameCareer);
+    frame.src = `art/game/FuturiSIM_welcome.html?${parameters}`;
     gamePage.append(frame);
     resize.observe(entryHeader);
     resize.observe(gameToolbar);
 }
 
-function openGame() {
+function openGame(career = "") {
+    requestedGameCareer = career;
     showPage("game");
     window.scrollTo(0, 0);
 }
 
-document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", openGame));
+document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", () => openGame()));
 document.querySelector("#retry-game").addEventListener("click", mountGame);
 
 document.querySelectorAll("[data-logout]").forEach((button) => button.addEventListener("click", async () => {
