@@ -14,6 +14,8 @@ let explorerCatalog = null;
 let explorerLoading = false;
 let explorerRequest = 0;
 let rankingsExpanded = false;
+let marketData = null;
+let marketLoading = false;
 
 const careerSimulations = new Map([
     ["software-developers-1", "software"],
@@ -25,28 +27,41 @@ function resetExplorer() {
     explorerCatalog = null;
     explorerLoading = false;
     rankingsExpanded = false;
+    renderRankings();
     selectedCategoryId = null;
     document.querySelector("#career-search").value = "";
     document.querySelector("#career-sort").value = "rank";
+}
+
+async function read(query) {
+    try {
+        return await query;
+    } catch {
+        return { error: true };
+    }
+}
+
+async function loadMarketData() {
+    if (!supabaseClient || marketLoading) return;
+    marketLoading = true;
+    renderRankings();
+    const [rankings, sources] = await Promise.all([
+        read(supabaseClient.from("job_demand_rankings").select("rank,job_field").eq("country", "Myanmar").eq("data_year", 2026).order("rank").limit(10)),
+        read(supabaseClient.from("research_sources").select("id,name,url,notes").order("id"))
+    ]);
+    marketData = { rankings, sources };
+    marketLoading = false;
+    renderRankings();
 }
 
 async function loadExplorerCatalog() {
     const request = ++explorerRequest;
     explorerLoading = true;
     renderCareers();
-    const read = async (query) => {
-        try {
-            return await query;
-        } catch {
-            return { error: true };
-        }
-    };
-    const [careerRows, categoryRows, mbtiRows, rankings, sources] = await Promise.all([
+    const [careerRows, categoryRows, mbtiRows] = await Promise.all([
         read(supabaseClient.from("careers").select("id,category_id,title,category_rank,description,demand_growth_pct,projection_start_year,projection_end_year,projection_geography,slug").order("category_id").order("category_rank")),
         read(supabaseClient.from("career_categories").select("id,name").order("id")),
-        read(supabaseClient.from("category_mbti").select("category_id,mbti_type").order("mbti_type")),
-        read(supabaseClient.from("job_demand_rankings").select("rank,job_field").eq("country", "Myanmar").eq("data_year", 2026).order("rank").limit(10)),
-        read(supabaseClient.from("research_sources").select("id,name,url,notes").order("id"))
+        read(supabaseClient.from("category_mbti").select("category_id,mbti_type").order("mbti_type"))
     ]);
     if (request !== explorerRequest) return;
 
@@ -58,12 +73,8 @@ async function loadExplorerCatalog() {
         categories,
         careers: catalogCareers,
         mbti: mbtiRows.data || [],
-        rankings: rankings.data || [],
-        sources: sources.data || [],
         catalogError: Boolean(categoryRows.error || careerRows.error),
-        mbtiError: Boolean(mbtiRows.error),
-        rankingsError: Boolean(rankings.error),
-        sourcesError: Boolean(sources.error)
+        mbtiError: Boolean(mbtiRows.error)
     };
     explorerLoading = false;
     renderCareers();
@@ -134,7 +145,6 @@ function renderCareers() {
         return;
     }
 
-    renderRankings();
     const status = document.querySelector("#explorer-status");
     const catalog = explorerCatalog;
     status.textContent = explorerLoading ? t("Loading career categories…")
@@ -142,38 +152,45 @@ function renderCareers() {
         : !catalog.categories.length ? t("No career categories are available.") : "";
     status.hidden = !status.textContent;
     document.querySelector("#explorer-retry").hidden = explorerLoading ||
-        !(!catalog || catalog.catalogError || catalog.mbtiError || catalog.rankingsError || catalog.sourcesError);
+        !(!catalog || catalog.catalogError || catalog.mbtiError);
     document.querySelector("#category-grid").innerHTML = catalog?.catalogError ? "" :
         (catalog?.categories || []).map((item) => renderCategoryCard(item,
             catalog.careers.filter(({ categoryId }) => categoryId === item.id).length)).join("");
 }
 
 function renderRankings() {
-    const rankings = explorerCatalog?.rankings || [];
-    const status = document.querySelector("#market-status");
-    status.textContent = explorerLoading ? t("Loading Myanmar rankings…")
-        : !explorerCatalog || explorerCatalog.rankingsError ? t("Myanmar rankings could not be loaded.")
-        : !rankings.length ? t("No Myanmar rankings are available.") : "";
-    status.hidden = !status.textContent;
-    document.querySelector("#market-table").hidden = !rankings.length;
-    document.querySelector("#market-rows").innerHTML = rankings.slice(0, rankingsExpanded ? 10 : 5)
-        .map(({ rank, job_field: field }) => `<tr>
-            <td><span class="market-rank">${rank <= 3 ? `<span class="pixel-trophy" data-medal="${rank}" aria-hidden="true"></span>` : ""}${escapeHTML(rank)}</span></td>
-            <th scope="row">${escapeHTML(field)}</th>
-        </tr>`).join("");
-    const toggle = document.querySelector("#market-toggle");
-    toggle.hidden = rankings.length <= 5;
-    toggle.setAttribute("aria-expanded", String(rankingsExpanded));
-    toggle.textContent = t(rankingsExpanded ? "Show Top 5" : "View All Rankings");
+    const rankings = marketData?.rankings.data || [];
+    const sources = (marketData?.sources.data || []).filter(({ url }) => /^https?:\/\//i.test(url));
+    for (const prefix of ["market", "public-market"]) {
+        const element = (part) => document.getElementById(`${prefix}-${part}`);
+        const status = element("status");
+        status.textContent = marketLoading ? t("Loading Myanmar rankings…")
+            : !marketData || marketData.rankings.error ? t("Myanmar rankings could not be loaded.")
+            : !rankings.length ? t("No Myanmar rankings are available.") : "";
+        status.hidden = !status.textContent;
+        element("table").hidden = !rankings.length;
+        const toggle = element("toggle");
+        element("rows").innerHTML = (toggle && !rankingsExpanded ? rankings.slice(0, 5) : rankings)
+            .map(({ rank, job_field: field }) => `<tr>
+                <td><span class="market-rank">${rank <= 3 ? `<span class="pixel-trophy" data-medal="${rank}" aria-hidden="true"></span>` : ""}${escapeHTML(rank)}</span></td>
+                <th scope="row">${escapeHTML(field)}</th>
+            </tr>`).join("");
+        if (toggle) {
+            toggle.hidden = rankings.length <= 5;
+            toggle.setAttribute("aria-expanded", String(rankingsExpanded));
+            toggle.textContent = t(rankingsExpanded ? "Show Top 5" : "View All Rankings");
+        }
 
-    const sources = (explorerCatalog?.sources || []).filter(({ url }) => /^https?:\/\//i.test(url));
-    document.querySelector("#market-references").hidden = !sources.length;
-    document.querySelector("#market-sources").innerHTML = sources.map(({ name, url, notes }) =>
-        `<li><a href="${escapeHTML(url)}">${escapeHTML(name)}</a>${notes ? ` — ${escapeHTML(notes)}` : ""}</li>`
-    ).join("");
-    const sourcesStatus = document.querySelector("#market-sources-status");
-    sourcesStatus.hidden = !explorerCatalog?.sourcesError;
-    sourcesStatus.textContent = sourcesStatus.hidden ? "" : t("Research references could not be loaded.");
+        element("references").hidden = !sources.length;
+        element("sources").innerHTML = sources.map(({ name, url, notes }) =>
+            `<li><a href="${escapeHTML(url)}">${escapeHTML(name)}</a>${notes ? ` — ${escapeHTML(notes)}` : ""}</li>`
+        ).join("");
+        const sourcesStatus = element("sources-status");
+        sourcesStatus.hidden = !marketData?.sources.error;
+        sourcesStatus.textContent = sourcesStatus.hidden ? "" : t("Research references could not be loaded.");
+        status.closest(".market-leaderboard").querySelector("[data-market-retry]").hidden =
+            !supabaseClient || marketLoading || !(marketData?.rankings.error || marketData?.sources.error);
+    }
 }
 
 function renderCategoryCareers() {
@@ -221,10 +238,14 @@ function renderGrowth(career) {
 
 function renderCareerArt(career) {
     const art = worldArt(career.categoryId);
-    const variant = Number(career.id.split(":")[1]) % 6;
+    const portrait = Number(career.id.split(":")[1]) - 1;
+    const hasPortrait = Number.isInteger(portrait) && portrait >= 0 && portrait < 90;
+    const position = hasPortrait
+        ? `${(portrait % 10) * 100 / 9}% ${Math.floor(portrait / 10) * 100 / 8}%`
+        : "0% 0%";
     return `<div class="collectible-art">
-        <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88">
-        <span class="career-sprite" data-sprite="${art}" style="--sprite-position: ${variant * 20}%;" aria-hidden="true"></span>
+        <img data-city-art="${art}" src="${cityArtSource(art)}" alt="" width="192" height="88" loading="lazy">
+        <span class="career-sprite" ${hasPortrait ? `data-career-portrait="${portrait + 1}"` : `data-sprite="${art}"`} style="--sprite-position: ${position};" aria-hidden="true"></span>
     </div>`;
 }
 
@@ -492,6 +513,8 @@ function renderComparisonCard(career) {
 
 function initExplorer() {
     analysisButton.addEventListener("click", analyseCareers);
+    document.querySelectorAll("[data-market-retry]").forEach((button) => button.addEventListener("click", loadMarketData));
+    loadMarketData();
     document.querySelector("#explorer-retry").addEventListener("click", () => {
         if (supabaseClient && activeUser) loadExplorerCatalog();
     });

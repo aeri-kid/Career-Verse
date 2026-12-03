@@ -571,6 +571,7 @@ function applyLanguage(language) {
     if (!activeUser) renderGuestPage();
     else renderCommunityPage();
     renderCareers();
+    renderRankings();
     renderTopMatches();
     renderRoadmap();
     renderComparison();

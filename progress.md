@@ -9,6 +9,10 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Placed Explorer rankings beside the categories on desktop and kept Help reachable in the scrollable navigation
+- [x] Added a desktop Interact keyboard hint and close buttons to the Mini-game Avatar and Schedule popups
+- [x] Illustrated 90 role-specific pixel characters and shared the portraits between Career Explorer and Profile
+- [x] Made all 10 Myanmar job-demand rankings and their research references public on the homepage
 - [x] Added a shared four-stage education roadmap to Explorer career cards and Profile recommendations using the Supabase career join. Verified one complete live pathway for each of the 90 catalog careers
 - [x] Upgraded Profile career matches to Supabase-backed collectible cards with direct Explorer navigation. Verified three unique live recommendations for each of the 16 MBTI types
 - [x] Connected Career Explorer to the populated Supabase catalog, added the Myanmar leaderboard and cited references, and restored the six category designs with flippable growth cards, comparison, and simulation links. Verified 90 live records and tested the Explorer flow in Chrome with a mock sign-in

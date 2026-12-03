@@ -373,6 +373,7 @@ const gameBurmese = {
     "Back to desk quizzes": "အပိုလေ့ကျင့်ခန်းများသို့ ပြန်ရန်",
     "Not quite. Try again.": "မမှန်သေးပါ။ ထပ်မံ စမ်းဖြေပါ။",
     "Software desk quiz · {0}": "ဆော့ဖ်ဝဲ အပိုလေ့ကျင့်ခန်း · {0}",
+    "[Press E]": "[E နှိပ်ပါ]",
     "Close": "ပိတ်မည်",
     "Desk quizzes are available inside the software engineering simulation.": "ဆော့ဖ်ဝဲအင်ဂျင်နီယာ အလုပ်ခန်းတွင် အပိုလေ့ကျင့်ခန်းများ ရှိပါသည်။",
     "Optional practice desk": "စိတ်ကြိုက် လေ့ကျင့်ရန်",

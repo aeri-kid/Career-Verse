@@ -61,7 +61,9 @@ body { background: var(--entry-bg); }
     align-items: center;
 }
 .entry-nav { min-height: 74px; gap: 14px; justify-content: space-between; }
-.entry-links { min-width: 0; gap: 5px; }
+.entry-links { min-width: 0; gap: 5px; overflow-x: auto; }
+.entry-links > :is(a, button) { flex: 0 0 auto; }
+.entry-header .entry-links :focus-visible { outline-offset: -3px; }
 .entry-nav > .entry-actions { flex-shrink: 0; row-gap: 5px; }
 .entry-nav [hidden] { display: none; }
 .entry-brand, .entry-links a, .entry-button, .entry-world { text-decoration: none; }

@@ -1,4 +1,4 @@
-.explorer-world, .comparison-world, .comparison-tray, .career-recommendations {
+.explorer-world, .comparison-world, .comparison-tray, .career-recommendations, .public-leaderboard {
     --world-text: #f4f2ff;
     --world-muted: #bcb7d1;
     --world-border: #3c3455;
@@ -14,7 +14,7 @@
 [data-world="engineering"] { --accent: #ffb484; --light-accent: #963f14; }
 [data-world="society"] { --accent: #89dcff; --light-accent: #17638c; }
 
-html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray, .career-recommendations) {
+html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray, .career-recommendations, .public-leaderboard) {
     --world-text: var(--text-primary);
     --world-muted: var(--text-secondary);
     --world-border: var(--entry-border);
@@ -22,7 +22,7 @@ html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tra
     --world-raised: var(--primary-soft);
     --world-button-text: #fff;
 }
-html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray, .career-recommendations, [data-world]) {
+html[data-theme="light"] :is(.explorer-world, .comparison-world, .comparison-tray, .career-recommendations, .public-leaderboard, [data-world]) {
     --accent: var(--light-accent, var(--primary-hover));
 }
 
@@ -240,8 +240,12 @@ html[data-theme="light"] .collectible-art img { filter: none; }
     image-rendering: pixelated;
     background-image: var(--sprite-image);
     background-size: 600% 100%;
-    background-position: var(--sprite-position) 0;
+    background-position: var(--sprite-position);
     filter: drop-shadow(0 5px 0 #100d2099);
+}
+.career-sprite[data-career-portrait] {
+    background-image: url("art/career-portraits.png");
+    background-size: 1000% 900%;
 }
 [data-sprite="business"] { --sprite-image: url("art/business-sprites.png"); }
 [data-sprite="creative"] { --sprite-image: url("art/creative-sprites.png"); }
@@ -351,6 +355,20 @@ html[data-theme="light"] .collectible-art img { filter: none; }
 #comparison-analysis-status { color: var(--world-muted); }
 #comparison-analysis-reply { margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
 
+@media (min-width: 960px) {
+    #explorer-overview:not([hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+        grid-template-areas: "categories rankings";
+        align-items: start;
+        gap: clamp(18px, 3vw, 32px);
+    }
+
+    #explorer-overview > .market-leaderboard { grid-area: rankings; margin-block-end: 0; }
+    .explorer-categories { grid-area: categories; }
+    #category-list-title { margin-top: 0; }
+}
+
 .market-leaderboard {
     margin-bottom: 28px;
     padding: clamp(12px, 3vw, 25px);
@@ -387,7 +405,8 @@ html[data-theme="light"] .collectible-art img { filter: none; }
 .pixel-trophy[data-medal="1"] { --medal: #c89515; }
 .pixel-trophy[data-medal="2"] { --medal: #8798ae; }
 .pixel-trophy[data-medal="3"] { --medal: #ac683e; }
-#market-toggle { margin-top: 14px; }
+#market-toggle, .market-retry { margin-top: 14px; }
+.market-leaderboard [hidden] { display: none !important; }
 .market-references { margin-top: 16px; color: var(--world-muted); overflow-wrap: anywhere; }
 .market-references summary { cursor: pointer; font-weight: 700; }
 .market-references ul { margin-bottom: 0; padding-inline-start: 1.5rem; }
