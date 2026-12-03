@@ -76,6 +76,12 @@ After sign-in, Career Explorer reads `careers`, `career_categories`, `category_m
 
 Each collectible card shows the employment projection’s geography and years as stored in Supabase. The current data labels the U.S. projections as BLS-attributed and unverified. The comparison tray saves up to three careers per signed-in account in the current browser. Software Developers and Physicians and Surgeons can launch the matching Software Engineering and Hospital simulations. All three simulations, including Architecture, are available from the Mini-game tab.
 
+## Education and Career Roadmaps
+
+Open **View Career Roadmap** from any Career Explorer card or **View Roadmap** from a Profile recommendation. The panel reads the career’s row from `career_education_pathways` by `career_id` and joins it to `careers`. It shows school subjects, further education or vocational training, skills and qualifications, and work experience in four stages. Priority subjects, optional certificates, and required qualifications are shown according to the labels supplied by the pathway data.
+
+The Supabase project must already contain the pathway records and grant the signed-in app read access. If the query returns zero rows for a career, the panel shows an availability message. Pathways are suggestions for exploration. Check current entry and licensing requirements with the relevant institution or employer.
+
 ## MBTI Career Recommendations
 
 The existing **Your Career Matches** section on Profile and the compact Home list read the saved Supabase Auth MBTI result. They query the populated `mbti_career_recommendations` table for ranks 1–3 and join `careers` on `career_id` and `career_categories` on the career’s category ID. Profile shows the stored rationale and the career’s employment growth, geography, and projection period. The suggestions help students explore interests and carry no suitability score.

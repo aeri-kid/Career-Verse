@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added a shared four-stage education roadmap to Explorer career cards and Profile recommendations using the Supabase career join. Verified one complete live pathway for each of the 90 catalog careers
 - [x] Upgraded Profile career matches to Supabase-backed collectible cards with direct Explorer navigation. Verified three unique live recommendations for each of the 16 MBTI types
 - [x] Connected Career Explorer to the populated Supabase catalog, added the Myanmar leaderboard and cited references, and restored the six category designs with flippable growth cards, comparison, and simulation links. Verified 90 live records and tested the Explorer flow in Chrome with a mock sign-in
 - [x] Reset Career Explorer to its breadcrumb navigation and preserved the category and career card designs for reuse

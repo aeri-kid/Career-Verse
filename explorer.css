@@ -505,3 +505,103 @@ html[data-theme="light"] .career-projection [data-growth="zero"] { color: #4b556
     .recommendation-card:is(:hover, :focus-within) { transform: none; }
     .recommendation-skeleton span { animation: none; }
 }
+
+.career-roadmap {
+    --world-text: var(--text-primary);
+    --world-muted: var(--text-secondary);
+    --world-border: var(--border);
+    --world-surface: var(--card);
+    --world-raised: var(--surface);
+    --accent: var(--primary);
+    width: min(760px, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background: var(--world-surface);
+    color: var(--world-text);
+    box-shadow: 4px 4px 0 var(--world-border);
+    overflow: hidden;
+}
+
+html[data-theme="light"] .career-roadmap { --world-button-text: white; }
+.career-roadmap[open] { display: flex; flex-direction: column; }
+.career-roadmap::backdrop { background: rgb(9 6 20 / .75); }
+.roadmap-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(12px, 3vw, 22px);
+    border-bottom: 1px solid var(--world-border);
+    background: var(--world-raised);
+}
+
+.roadmap-header h2, .roadmap-stage h3 {
+    margin: 0;
+    font-family: var(--entry-font);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-header p {
+    margin: 0 0 5px;
+    color: var(--accent);
+    font: 700 1rem/1.1 var(--entry-font);
+}
+
+.roadmap-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(12px, 3vw, 24px);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-body > p:empty { display: none; }
+.roadmap-body > p { margin: 0 0 16px; color: var(--world-muted); }
+.roadmap-stages { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.roadmap-stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(8px, 2vw, 14px);
+    padding: clamp(8px, 2vw, 14px);
+    border: 1px solid var(--world-border);
+    border-inline-start: 4px solid var(--stage-color);
+    background: var(--world-raised);
+}
+.roadmap-stage:nth-child(1) { --stage-color: #2563eb; --stage-text: #1d4ed8; }
+.roadmap-stage:nth-child(2) { --stage-color: #7c3aed; --stage-text: #6d28d9; }
+.roadmap-stage:nth-child(3) { --stage-color: #b37711; --stage-text: #854d0e; }
+.roadmap-stage:nth-child(4) { --stage-color: #15803d; --stage-text: #166534; }
+html[data-theme="dark"] .roadmap-stage:nth-child(1) { --stage-text: #93c5fd; }
+html[data-theme="dark"] .roadmap-stage:nth-child(2) { --stage-text: #c4b5fd; }
+html[data-theme="dark"] .roadmap-stage:nth-child(3) { --stage-text: #fcd34d; }
+html[data-theme="dark"] .roadmap-stage:nth-child(4) { --stage-text: #86efac; }
+
+.roadmap-level {
+    align-self: start;
+    padding: 6px;
+    background: var(--stage-color);
+    color: white;
+    font: 700 .95rem/1 var(--entry-font);
+}
+.roadmap-stage h3 { color: var(--stage-text); }
+.roadmap-stage h4 { margin: 12px 0 4px; font-size: .95rem; }
+.roadmap-stage p { margin: 6px 0 0; white-space: pre-wrap; }
+.roadmap-tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 5px 0 0; padding: 0; }
+.roadmap-tags li {
+    max-width: 100%;
+    padding: 3px 7px;
+    border: 1px solid var(--stage-color);
+    background: var(--world-surface);
+    box-shadow: 2px 2px 0 var(--world-border);
+}
+.roadmap-priority li {
+    background: color-mix(in srgb, var(--stage-color) 17%, var(--world-surface));
+    color: var(--stage-text);
+    font-weight: 700;
+}
+.roadmap-stage :is(ul:not(.roadmap-tags), ol) { padding-inline-start: 20px; margin: 4px 0 0; }
