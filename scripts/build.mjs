@@ -9,7 +9,7 @@ const supabaseConfig = {
 const output = new URL("../dist/", import.meta.url);
 await mkdir(output, { recursive: true });
 for (const entry of [
-    "index.html", "career-life.html", "app.js", "career-details.js", "explorer.js",
+    "index.html", "career-life.html", "app.js", "career-details.js", "explorer.js", "roadmap.js",
     "community.js", "team-members.js", "community.css", "counselor.js", "counselor.css",
     "styles.css", "explorer.css", "landing.css", "language-switch.css", "art"
 ]) {

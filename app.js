@@ -81,6 +81,34 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Postgraduate study": "ဘွဲ့လွန်ပညာရေး",
+    "Degree or skills-based route": "ဘွဲ့ သို့မဟုတ် ကျွမ်းကျင်မှုအခြေပြု လမ်းကြောင်း",
+    "Degree is typical": "အများအားဖြင့် ဘွဲ့ဖြင့် စတင်နိုင်သည်",
+    "Vocational or skills-based route": "အသက်မွေးဝမ်းကျောင်း သို့မဟုတ် ကျွမ်းကျင်မှုအခြေပြု လမ်းကြောင်း",
+    "Regulated profession": "စည်းမျဉ်း သတ်မှတ်ထားသော အလုပ်အကိုင်",
+    "Qualifications and licensing to check": "စစ်ဆေးရမည့် အရည်အချင်းနှင့် လိုင်စင်များ",
+    "Optional certifications and training": "ရွေးချယ်နိုင်သော လက်မှတ်များနှင့် သင်တန်းများ",
+    "View Career Roadmap": "အလုပ်အကိုင် လမ်းကြောင်းကို ကြည့်ရန်",
+    "View Roadmap": "လမ်းကြောင်းကို ကြည့်ရန်",
+    "Career Roadmap": "အလုပ်အကိုင် လမ်းကြောင်း",
+    "School Education": "ကျောင်းပညာရေး",
+    "Further Education": "ဆက်လက်သင်ယူရန်",
+    "Skills & Qualifications": "ကျွမ်းကျင်မှုနှင့် အရည်အချင်းများ",
+    "Work Experience": "အလုပ်အတွေ့အကြုံ",
+    "School subjects": "ကျောင်းဘာသာရပ်များ",
+    "Priority subjects": "ဦးစားပေး ဘာသာရပ်များ",
+    "Route type": "လမ်းကြောင်း အမျိုးအစား",
+    "Education route": "ပညာရေး လမ်းကြောင်း",
+    "Optional certifications": "ရွေးချယ်နိုင်သော အသိအမှတ်ပြု လက်မှတ်များ",
+    "Required professional qualifications": "လိုအပ်သော အသက်မွေးဝမ်းကျောင်း အရည်အချင်းများ",
+    "Professional licensing": "အသက်မွေးဝမ်းကျောင်း လိုင်စင်",
+    "Work experience": "အလုပ်အတွေ့အကြုံ",
+    "Career progression": "အလုပ်အကိုင် တိုးတက်မှုလမ်းကြောင်း",
+    "Loading career roadmap…": "အလုပ်အကိုင် လမ်းကြောင်းကို ရယူနေသည်…",
+    "An education pathway is unavailable for this career.": "ဤအလုပ်အကိုင်အတွက် ပညာရေး လမ်းကြောင်း မရရှိသေးပါ။",
+    "The career roadmap could not be loaded.": "အလုပ်အကိုင် လမ်းကြောင်းကို ရယူ၍မရပါ။",
+    "No details listed for this stage.": "ဤအဆင့်အတွက် အသေးစိတ် မဖော်ပြထားပါ။",
+    "Use this suggested route to explore your options. Check admission, licensing, and hiring requirements with the relevant institution or employer.": "ဤအကြံပြု လမ်းကြောင်းဖြင့် သင့်ရွေးချယ်စရာများကို လေ့လာပါ။ ဝင်ခွင့်၊ လိုင်စင်နှင့် အလုပ်ခန့်အပ်မှု သတ်မှတ်ချက်များကို သက်ဆိုင်ရာ အဖွဲ့အစည်း သို့မဟုတ် အလုပ်ရှင်ထံ စစ်ဆေးပါ။",
     "Your Career Matches": "သင့်အတွက် အကြံပြု အလုပ်အကိုင်များ",
     "Take the personality test, then save your MBTI result in Edit profile.": "ကိုယ်ရည်ကိုယ်သွေး စမ်းသပ်ချက်ကို ဖြေပြီး ပရိုဖိုင်ပြင်ရန်တွင် သင့် MBTI ရလဒ်ကို သိမ်းပါ။",
     "Career suggestions are unavailable for this MBTI type.": "ဤ MBTI အမျိုးအစားအတွက် အကြံပြု အလုပ်အကိုင်များ မရရှိသေးပါ။",
@@ -544,6 +572,7 @@ function applyLanguage(language) {
     else renderCommunityPage();
     renderCareers();
     renderTopMatches();
+    renderRoadmap();
     renderComparison();
 }
 
@@ -699,6 +728,7 @@ function showAuth() {
     if (activeUser) oauthDestination = "";
     closeGame();
     activeUser = null;
+    if (roadmapDialog.open) roadmapDialog.close();
     matchRequestId += 1;
     careerDataUserId = null;
     careerDataLoadPromise = null;
@@ -885,6 +915,7 @@ function renderTopMatches() {
                 <p>${escapeHTML(rationale)}</p>
                 <button type="button" class="world-button" data-match-career="${escapeHTML(career.id)}"
                     aria-label="${escapeHTML(t("Explore career: %career%", { career: career.name }))}">${escapeHTML(t("Explore Career"))}</button>
+                ${roadmapButton(career, "View Roadmap")}
             </div>
         </article>`).join("");
 }

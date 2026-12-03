@@ -644,6 +644,25 @@
         </div>
     </footer>
 
+    <dialog class="career-roadmap" id="career-roadmap" aria-labelledby="roadmap-title">
+        <header class="roadmap-header">
+            <div>
+                <p data-i18n="Career Roadmap">Career Roadmap</p>
+                <h2 id="roadmap-title"></h2>
+            </div>
+            <form method="dialog">
+                <button class="world-button world-button-secondary" type="submit" data-i18n="Close">Close</button>
+            </form>
+        </header>
+        <div class="roadmap-body">
+            <p data-i18n="Use this suggested route to explore your options. Check admission, licensing, and hiring requirements with the relevant institution or employer.">Use this suggested route to explore your options. Check admission, licensing, and hiring requirements with the relevant institution or employer.</p>
+            <p id="roadmap-scope"></p>
+            <p id="roadmap-status" role="status"></p>
+            <button class="world-button" id="roadmap-retry" type="button" data-i18n="Retry" hidden>Retry</button>
+            <ol class="roadmap-stages" id="roadmap-stages"></ol>
+        </div>
+    </dialog>
+
     <dialog class="avatar-dialog onboarding-card" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
         <form id="avatar-form">
             <h2 id="avatar-dialog-title" data-i18n="Change avatar">Change avatar</h2>
@@ -702,6 +721,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="career-details.js"></script>
     <script src="explorer.js"></script>
+    <script src="roadmap.js"></script>
     <script src="supabase-config.js"></script>
     <script src="team-members.js" defer></script>
     <script src="community.js" defer></script>

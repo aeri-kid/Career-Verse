@@ -256,6 +256,7 @@ function renderCareerCard(career, flipped) {
         </div>
         <div class="collectible-actions">
             <button type="button" class="world-button world-button-secondary" data-compare-career="${id}" aria-pressed="false">${escapeHTML(t("Add to comparison"))}</button>
+            ${roadmapButton(career, "View Career Roadmap")}
             ${career.simulation ? `<button type="button" class="world-button" data-simulation="${career.simulation}">${escapeHTML(t("Play Simulation"))}</button>` : ""}
         </div>
     </article>`;
