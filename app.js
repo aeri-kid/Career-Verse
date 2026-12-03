@@ -1,3 +1,8 @@
+const communityPages = new Map([
+    ["about", document.querySelector("#about-public")],
+    ["team", document.querySelector("#team-public")]
+]);
+
 const supabaseConfig = window.futurisimSupabase;
 const supabaseClient = window.supabase && supabaseConfig
     ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.key)
@@ -488,6 +493,7 @@ function applyLanguage(language) {
         : `FuturiSIM | ${t("Discover your future")}`;
     if (onboardingUserId) document.title = `${t("Profile setup")} | FuturiSIM`;
     if (!activeUser) renderGuestPage();
+    else renderCommunityPage();
     renderCareers();
     if (activeUser && !onboardingUserId) loadTopMatches(activeUser);
     renderComparison();
@@ -706,6 +712,21 @@ function showAuth() {
     renderGuestPage();
 }
 
+function renderCommunityPage() {
+    const route = window.location.pathname.split("/")[1];
+    const current = communityPages.get(route);
+    communityPages.forEach((page) => { page.hidden = page !== current; });
+    document.querySelectorAll("[data-community-link]").forEach((link) => {
+        if (link.dataset.communityLink === route) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    });
+    if (!current) return false;
+    publicHome.hidden = authShell.hidden = workspace.hidden = true;
+    document.querySelectorAll("[data-page-link][aria-current]").forEach((link) => link.removeAttribute("aria-current"));
+    document.title = `${current.querySelector("h1").textContent} | FuturiSIM`;
+    return true;
+}
+
 function showWorkspace(user) {
     if (activeUser?.id !== user.id) {
         closeGame();
@@ -733,6 +754,7 @@ function showWorkspace(user) {
         showPage("onboarding");
         renderOnboardingStep(starting);
         document.title = `${t("Profile setup")} | FuturiSIM`;
+        renderCommunityPage();
         return;
     }
 
@@ -769,7 +791,9 @@ function openWorkspaceDestination(finishedSetup) {
     if (window.location.search || window.location.hash) {
         window.history.replaceState(null, "", window.location.pathname);
     }
-    showPage(destination === "comparison" ? "comparison" : finishedSetup && !destination ? "profile" : "home");
+    showPage(["comparison", "profile", "help"].includes(destination)
+        ? destination : finishedSetup && !destination ? "profile" : "home");
+    renderCommunityPage();
     if (finishedSetup) {
         document.querySelector(".page-view.active h1")?.focus();
         window.scrollTo(0, 0);
@@ -788,11 +812,11 @@ function openWorkspaceDestination(finishedSetup) {
 }
 
 function updateHeader(signedIn) {
-    entryHeader.querySelectorAll("[data-guest-only]").forEach((link) => { link.hidden = signedIn; });
-    entryHeader.querySelectorAll("[data-member-only]").forEach((link) => {
-        link.hidden = !signedIn || (Boolean(onboardingUserId) && link.id !== "logout-button");
+    document.querySelectorAll(".entry-header [data-guest-only], .site-footer [data-guest-only]").forEach((link) => { link.hidden = signedIn; });
+    document.querySelectorAll(".entry-header [data-member-only], .site-footer [data-member-only]").forEach((link) => {
+        link.hidden = !signedIn || (Boolean(onboardingUserId) && !link.hasAttribute("data-logout"));
     });
-    entryHeader.querySelector(".entry-links").hidden = Boolean(onboardingUserId);
+    entryHeader.querySelector("#entry-home-link").hidden = Boolean(onboardingUserId);
 }
 
 function showPage(pageName) {
@@ -804,7 +828,7 @@ function showPage(pageName) {
         page.hidden = !isCurrent;
         page.classList.toggle("active", isCurrent);
     });
-    entryHeader.querySelectorAll(".entry-links [data-page-link], .profile-shortcut").forEach((link) => {
+    document.querySelectorAll(".entry-links [data-page-link], .profile-shortcut, .footer-links [data-page-link]").forEach((link) => {
         const isCurrent = link.dataset.pageLink === pageName;
         if (isCurrent) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
@@ -913,7 +937,7 @@ function guestRoute() {
     const [page, destination = ""] = window.location.hash.slice(1).split("/");
     return {
         page: ["signup", "login"].includes(page) ? page : "home",
-        destination: /^(explorer|comparison|game|[1-6])$/.test(destination) ? destination : ""
+        destination: /^(explorer|comparison|game|profile|help|[1-6])$/.test(destination) ? destination : ""
     };
 }
 
@@ -924,6 +948,7 @@ function renderGuestPage(focusHeading = false) {
     const onLogin = page === "login";
     const view = onLogin ? loginView : signupView;
     updateHeader(false);
+    if (renderCommunityPage()) return;
     publicHome.hidden = !onHome;
     authShell.hidden = onHome;
     signupView.hidden = onLogin;
@@ -931,6 +956,8 @@ function renderGuestPage(focusHeading = false) {
     const homeLink = entryHeader.querySelector("#entry-home-link");
     if (onHome) homeLink.setAttribute("aria-current", "page");
     else homeLink.removeAttribute("aria-current");
+    document.querySelectorAll(".footer-links [data-page-link][aria-current]").forEach((link) => link.removeAttribute("aria-current"));
+    if (onHome) document.querySelector('.footer-links [data-page-link="home"]').setAttribute("aria-current", "page");
 
     document.querySelectorAll("[data-auth-switch], .entry-actions a[data-guest-only]").forEach((link) => {
         const target = link.dataset.authSwitch || link.hash.split("/")[0].slice(1);
@@ -945,6 +972,10 @@ function renderGuestPage(focusHeading = false) {
 }
 
 window.addEventListener("hashchange", () => renderGuestPage(true));
+window.addEventListener("popstate", () => {
+    if (!activeUser) renderGuestPage();
+    else if (!renderCommunityPage()) workspace.hidden = false;
+});
 
 document.querySelectorAll("[data-entry-motion]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -1469,13 +1500,20 @@ localizeProfileControls();
 
 document.querySelectorAll("[data-page-link]").forEach((link) => {
     link.addEventListener("click", (event) => {
-        if (!activeUser) return;
+        if (!activeUser || (link instanceof HTMLAnchorElement &&
+            (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey))) return;
         event.preventDefault();
-        if (onboardingUserId) return;
+        if (communityPages.has(window.location.pathname.split("/")[1])) {
+            window.history.pushState(null, "", "/");
+            renderCommunityPage();
+        }
+        workspace.hidden = false;
+        authShell.hidden = publicHome.hidden = true;
+        document.title = `FuturiSIM | ${t("Discover your future")}`;
         showPage(link.dataset.pageLink);
         if (link.dataset.pageLink === "explorer") selectCategory(null);
         if (link.dataset.pageLink === "help") document.querySelector("#help-title").focus({ preventScroll: true });
-        if (entryHeader.contains(link)) window.scrollTo(0, 0);
+        if (link.closest("header, footer, .community-about")) window.scrollTo(0, 0);
     });
 });
 
@@ -1706,7 +1744,7 @@ function openGame() {
 document.querySelectorAll("[data-open-game]").forEach((button) => button.addEventListener("click", openGame));
 document.querySelector("#retry-game").addEventListener("click", mountGame);
 
-document.querySelector("#logout-button").addEventListener("click", async () => {
+document.querySelectorAll("[data-logout]").forEach((button) => button.addEventListener("click", async () => {
     try {
         const { error } = await getSupabaseClient().auth.signOut();
         if (error) throw error;
@@ -1715,7 +1753,7 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
     } catch (error) {
         showToast(error instanceof Error ? error.message : "Unable to sign out. Please try again.", true);
     }
-});
+}));
 
 const authCallbackParams = new URLSearchParams(window.location.search);
 const authHashParams = new URLSearchParams(window.location.hash.slice(1));
@@ -1727,7 +1765,7 @@ let oauthDestination = "";
 try {
     if (authCallbackParams.has("code") || authHashParams.has("access_token") || authError) {
         const savedDestination = sessionStorage.getItem("careerverse-oauth-destination") || "";
-        if (/^(explorer|comparison|game|[1-6])$/.test(savedDestination)) oauthDestination = savedDestination;
+        if (/^(explorer|comparison|game|profile|help|[1-6])$/.test(savedDestination)) oauthDestination = savedDestination;
     }
     sessionStorage.removeItem("careerverse-oauth-destination");
 } catch {

@@ -21,6 +21,16 @@ Students often choose academic tracks and future careers with little practical i
 3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data.
 4. **Mini-game** — Try a simulated day in Hospital, Software Engineering, or Architecture. On mobile, drag the circular joystick and tap **Interact**. The game’s **ENGLISH / မြန်မာ** switch also translates tutorials, tasks, quizzes, and documents.
 
+## About Us, Members, and contact
+
+- **About Us** (/about) is a public introduction to the project, its goals, and the career tools.
+- **Members** (/team) is a public character selector with six creator profiles. Select a card, use the arrow keys within the selector, or use Previous and Next.
+- The shared footer links to public pages and signed-in tools. Website support is available at futurisim4u@gmail.com from the footer and Help.
+
+The pages share the main HTML shell. The build serves it at both public routes. `community.css` handles the responsive layout and scroll-linked pixel reveal. Reduced-motion preferences disable the reveal animations.
+
+Edit `team-members.js` to add approved names, roles, biographies, skills, contributions, and public social links. Add portraits under `art/team/` and set each member’s `avatar` to its path, for example `art/team/member-01.png`. Empty or missing portraits use the bundled silhouette.
+
 ## Tech Stack
 
 FuturiSIM uses static HTML, CSS, and JavaScript, a Node.js build, Vercel hosting, and Supabase Auth and PostgreSQL. The same-origin Mini-game uses HTML Canvas and stores progress in the current browser. The project targets a **$0–$20 hackathon budget**. See the [tech stack report](TECH_STACK_REPORT.md) for the architecture, data flow, and verification status.

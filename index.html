@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <base href="/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101326">
@@ -17,6 +18,7 @@
     <link rel="stylesheet" href="explorer.css">
     <link rel="stylesheet" href="language-switch.css">
     <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="community.css">
     <link rel="icon" href="art/landing/futurisim.png" type="image/png" sizes="128x128">
 
 </head>
@@ -55,6 +57,8 @@
                 <button type="button" data-page-link="game" data-i18n="Mini-game" data-member-only hidden>Mini-game</button>
                 <button type="button" data-page-link="comparison" data-i18n="Compare" data-member-only hidden>Compare</button>
                 <button type="button" data-page-link="help" data-i18n="Help" data-member-only hidden>Help</button>
+                <a href="/about" data-community-link="about" data-i18n="About Us">About Us</a>
+                <a href="/team" data-community-link="team" data-i18n="Members">Members</a>
             </nav>
             <div class="entry-actions">
                 <button class="language-switch" type="button" role="switch" aria-checked="false" aria-label="Myanmar language" data-i18n-aria="Myanmar language" data-language-switch>
@@ -67,7 +71,7 @@
                 <a class="entry-button entry-auth-action" href="#login" data-i18n="Log in" data-guest-only>Log in</a>
                 <a class="entry-button entry-auth-action entry-primary" href="#signup" data-i18n="Sign up" data-guest-only>Sign up</a>
                 <button class="profile-shortcut" type="button" data-page-link="profile" aria-label="Settings &amp; MBTI" data-i18n-aria="Settings &amp; MBTI" data-member-only hidden><span class="avatar" id="topbar-avatar" aria-hidden="true">U</span></button>
-                <button class="entry-button entry-auth-action" type="button" id="logout-button" data-i18n="Log Out" data-member-only hidden>Log Out</button>
+                <button class="entry-button entry-auth-action" type="button" id="logout-button" data-logout data-i18n="Log Out" data-member-only hidden>Log Out</button>
             </div>
         </div>
     </header>
@@ -519,12 +523,114 @@
                         <p data-i18n="Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.">Use the ENGLISH / မြန်မာ switch in the top bar to change the interface language. Select the sun or moon icon to switch between light and dark mode.</p>
                     </section>
                 </div>
-                <p><span data-i18n="To report a website error,">To report a website error,</span> <a class="info-link" href="mailto:" data-i18n="email us">email us</a>.</p>
+                <p><span data-i18n="To report a website error,">To report a website error,</span> <a class="community-email" href="mailto:futurisim4u@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M1 3h14v10H1zm2 2v1h1v1h1v1h2v1h2V8h2V7h1V6h1V5h-2v1h-1v1H6V6H5V5zm0 3v3h10V8h-1v1h-2v1H6V9H4V8z"/></svg><span>futurisim4u@gmail.com</span></a></p>
             </section>
 
             <aside class="comparison-tray" id="comparison-tray" aria-label="Comparison tray" data-i18n-aria="Comparison tray" hidden></aside>
         </div>
     </main>
+
+    <main class="community-about" id="about-public" hidden>
+        <section class="about-chapter about-intro">
+            <div class="entry-width about-content">
+                <h1 tabindex="-1">Your future is playable.</h1>
+                <p>FuturiSIM helps students explore career paths by stepping into simulated workdays and trying the tasks that professionals do.</p>
+                <div class="community-actions">
+                    <a class="community-button" href="/#signup/explorer" data-page-link="explorer">Explore Careers</a>
+                    <a class="community-button" href="/#signup/game" data-page-link="game">Start Simulation</a>
+                </div>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content">
+                <h2>How can you choose a future you’ve never experienced?</h2>
+                <p>Students often have to make career choices before they’ve had the chance to see what a typical workday involves.</p>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content">
+                <h2>Try a career before you choose one</h2>
+                <div class="about-panels">
+                    <div><h3>Job Explorer</h3><p>Browse careers, education pathways, and salary ranges.</p></div>
+                    <div><h3>Mini-game</h3><p>Step into a simulated workday and try a professional task.</p></div>
+                    <div><h3>Compare</h3><p>Weigh career options side by side.</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content about-panels">
+                <div><h2>Our mission</h2><p>Make career exploration accessible and engaging through game-based learning.</p></div>
+                <div><h2>Our vision</h2><p>Give every student the chance to explore their options and choose a career path with confidence.</p></div>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content">
+                <h2>What we hope to improve</h2>
+                <div class="about-panels">
+                    <div><h3>Quality Education</h3><p>Give students a way to learn about careers through practical simulations.</p></div>
+                    <div><h3>Decent Work and Economic Growth</h3><p>Help students understand what employers expect and how to prepare.</p></div>
+                    <div><h3>Reduced Inequalities</h3><p>Offer a starting point for students with limited access to internships or job shadowing.</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content">
+                <h2>Built by students, for students</h2>
+                <p>Our six-member student team is building FuturiSIM for the EdTech Student Hackathon.</p>
+                <a class="community-button" href="/team">Meet the Creators</a>
+            </div>
+        </section>
+        <section class="about-chapter">
+            <div class="entry-width about-content">
+                <h2>What would you like to try first?</h2>
+                <div class="community-actions">
+                    <a class="community-button" href="/#signup/explorer" data-page-link="explorer">Explore Careers</a>
+                    <a class="community-button" href="/#signup/game" data-page-link="game">Play Simulation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="entry-width community-team" id="team-public" hidden>
+        <h1 tabindex="-1">Meet the Creators</h1>
+        <p>The players behind the pixels.</p>
+        <fieldset class="creator-select">
+            <legend>Choose a player</legend>
+            <div class="creator-roster" id="creator-roster"></div>
+        </fieldset>
+        <article class="creator-profile" id="creator-profile" aria-live="polite"></article>
+        <div class="creator-controls">
+            <button class="community-button" type="button" id="creator-prev">Previous</button>
+            <span id="creator-counter"></span>
+            <button class="community-button" type="button" id="creator-next">Next</button>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="entry-width footer-layout">
+            <div>
+                <a href="#home" class="entry-brand" data-page-link="home" aria-label="FuturiSIM home">
+                    <img src="art/landing/futurisim.png" alt="" width="44" height="44">
+                    <span>Futuri<span class="entry-accent">SIM</span><small>THE CAREER DISCOVERY RPG</small></span>
+                </a>
+                <p data-i18n="EdTech Student Hackathon product">EdTech Student Hackathon product</p>
+                <a class="community-email" href="mailto:futurisim4u@gmail.com"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M1 3h14v10H1zm2 2v1h1v1h1v1h2v1h2V8h2V7h1V6h1V5h-2v1h-1v1H6V6H5V5zm0 3v3h10V8h-1v1h-2v1H6V9H4V8z"/></svg><span>futurisim4u@gmail.com</span></a>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="/#home" data-page-link="home" data-i18n="Home">Home</a>
+                <a href="/#signup/explorer" data-page-link="explorer" data-i18n="Job Explorer">Job Explorer</a>
+                <a href="/#signup/game" data-page-link="game" data-i18n="Mini-game">Mini-game</a>
+                <a href="/#signup/comparison" data-page-link="comparison" data-i18n="Compare">Compare</a>
+                <a href="/#signup/help" data-page-link="help" data-i18n="Help">Help</a>
+                <a href="/#signup/profile" data-page-link="profile" data-i18n="Settings &amp; MBTI">Settings &amp; MBTI</a>
+                <a href="/about" data-community-link="about" data-i18n="About Us">About Us</a>
+                <a href="/team" data-community-link="team" data-i18n="Members">Members</a>
+                <a href="/#login" data-guest-only data-i18n="Log in">Log in</a>
+                <a href="/#signup" data-guest-only data-i18n="Sign up">Sign up</a>
+                <button type="button" data-logout data-member-only data-i18n="Log Out" hidden>Log Out</button>
+            </nav>
+        </div>
+    </footer>
 
     <dialog class="avatar-dialog onboarding-card" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
         <form id="avatar-form">
@@ -543,6 +649,8 @@
     <script src="career-details.js"></script>
     <script src="explorer.js"></script>
     <script src="supabase-config.js"></script>
+    <script src="team-members.js" defer></script>
+    <script src="community.js" defer></script>
     <script src="app.js"></script>
 </body>
 </html>
