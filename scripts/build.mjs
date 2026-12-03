@@ -10,6 +10,7 @@ const output = new URL("../dist/", import.meta.url);
 await mkdir(output, { recursive: true });
 for (const entry of [
     "index.html", "career-life.html", "app.js", "career-details.js", "explorer.js",
+    "community.js", "team-members.js", "community.css",
     "styles.css", "explorer.css", "landing.css", "language-switch.css", "art"
 ]) {
     await cp(new URL(`../${entry}`, import.meta.url), new URL(entry, output), {
@@ -21,3 +22,8 @@ await writeFile(
     new URL("supabase-config.js", output),
     `window.futurisimSupabase = ${JSON.stringify(supabaseConfig)};\n`
 );
+
+for (const route of ["about", "team"]) {
+    await mkdir(new URL(`${route}/`, output), { recursive: true });
+    await cp(new URL("index.html", output), new URL(`${route}/index.html`, output));
+}

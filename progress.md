@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added the shared purple aura footer, Help email link, public About Us page, and six editable Members profiles
 - [x] Configured the new Supabase project for static builds so Vercel uses the same Supabase project as local builds
 - [x] Published the repository tech stack report and updated the README for the current feature set and Vercel–Supabase setup
 - [x] Wired Vercel builds to the connected Supabase project and added a fresh catalog migration with read-only access and starter MBTI data
