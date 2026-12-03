@@ -18,7 +18,7 @@ Students often choose academic tracks and future careers with little practical i
 
 1. **Onboarding and dashboard** — Sign up by email or Google, choose an avatar and MBTI type, and see up to three ranked career matches.
 2. **Career Explorer** — Browse six illustrated categories, search careers, review education pathways, and sort by highest listed U.S. income. Salary ranges are shown in USD where data is available.
-3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data.
+3. **Career Comparison** — Compare up to three careers side by side. The comparison summary identifies the highest listed income among the selections with salary data. **AI Analysis** uses the Career Counsellor server configuration to compare education paths, possible Myanmar pay, work demands, and job demand. If live analysis is unavailable, Compare shows a summary based on the career cards.
 4. **Mini-game** — Try a simulated day in Hospital, Software Engineering, or Architecture. On mobile, drag the circular joystick and tap **Interact**. The game’s **ENGLISH / မြန်မာ** switch also translates tutorials, tasks, quizzes, and documents.
 
 ## About Us, Members, and contact

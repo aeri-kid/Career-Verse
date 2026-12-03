@@ -338,3 +338,15 @@ html[data-theme="light"] .collectible-art img { filter: none; }
 @media (prefers-reduced-motion: reduce) {
     .collectible-face { transition: none; }
 }
+
+.comparison-analysis-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+.comparison-analysis-header h2 { margin: 0; font-family: var(--entry-font); }
+#comparison-analysis-status:empty, #comparison-analysis-reply:empty { display: none; }
+#comparison-analysis-status { color: var(--world-muted); }
+#comparison-analysis-reply { margin-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }

@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added AI Analysis to Compare for education, Myanmar pay, work demands, and hiring demand using the Career Counsellor API key
 - [x] Updated the Career Counsellor branding, topic guidance, and 50-word validation in the chat and API
 - [x] Added the floating Career Counsellor, mascot introduction, sign-in gate, and AI endpoint with Supabase caching and starter tips
 - [x] Added the 2026 publication year to the shared footer

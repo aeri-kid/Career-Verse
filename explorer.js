@@ -262,8 +262,85 @@ function renderComparison() {
     results.innerHTML = selected.length ? selected.map(renderComparisonCard).join("") :
         `<p class="comparison-placeholder">${escapeHTML(t("Add careers from the Explorer or the menu above."))}</p>`;
     renderComparisonSummary(selected);
+    syncComparisonAnalysis(selected);
     renderComparisonTray(selected);
     syncComparisonButtons();
+}
+
+const analysisButton = document.querySelector("#comparison-analyse");
+const analysisStatus = document.querySelector("#comparison-analysis-status");
+const analysisReply = document.querySelector("#comparison-analysis-reply");
+let analysisKey;
+let analysisRequest;
+
+function syncComparisonAnalysis(selected) {
+    const key = JSON.stringify([activeUser?.id, currentLanguage, selected.map(({ id, name, path, responsibilities, environment }) =>
+        [id, name, path, responsibilities, environment])]);
+    if (key === analysisKey) return;
+    analysisKey = key;
+    analysisRequest?.abort();
+    analysisRequest = null;
+    analysisButton.disabled = !activeUser || selected.length < 2;
+    analysisReply.textContent = "";
+    analysisStatus.textContent = t(selected.length < 2
+        ? "Select at least two careers for an analysis."
+        : "Compare education, pay in Myanmar, work demands, and job demand.");
+}
+
+function comparisonFallback(selected) {
+    const list = (field) => selected.map((career) => `${career.name} — ${career[field] || t("Not listed")}`).join("\n");
+    return [
+        `${t("Education pathway")}\n${list("path")}`,
+        `${t("Myanmar salary")}\n${t("The listed USD salaries are for the U.S. Check current Myanmar company job listings for local MMK pay.")}`,
+        `${t("Work demands")}\n${list("responsibilities")}`,
+        `${t("Popularity and demand")}\n${t("Compare similar Myanmar vacancies over the same period to gauge hiring demand. Job listings alone don’t measure career popularity.")}`
+    ].join("\n\n");
+}
+
+async function analyseCareers() {
+    const selected = getComparisonCareers();
+    if (selected.length < 2 || !activeUser || analysisRequest) return;
+    const account = activeUser.id;
+    const request = new AbortController();
+    analysisRequest = request;
+    analysisButton.disabled = true;
+    analysisStatus.textContent = t("Analysing careers…");
+    analysisReply.textContent = "";
+    try {
+        const { data } = await supabaseClient.auth.getSession();
+        if (analysisRequest !== request) return;
+        const session = data?.session;
+        if (session?.user?.id !== account || !session.access_token) throw new Error("Session unavailable");
+        const response = await fetch("/api/career-counselor", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+            body: JSON.stringify({
+                language: currentLanguage,
+                comparison: selected.map(({ name, path, responsibilities, environment }) => ({
+                    name: String(name || "").slice(0, 120),
+                    path: String(path || "").slice(0, 650),
+                    responsibilities: String(responsibilities || "").slice(0, 650),
+                    environment: String(environment || "").slice(0, 400)
+                }))
+            }),
+            signal: AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
+        });
+        if (!response.ok) throw new Error("Analysis unavailable");
+        const { reply } = await response.json();
+        if (analysisRequest !== request) return;
+        if (typeof reply !== "string" || !reply.trim()) throw new Error("Empty analysis");
+        analysisReply.textContent = reply;
+        analysisStatus.textContent = "";
+    } catch {
+        if (analysisRequest !== request) return;
+        analysisStatus.textContent = t("Live AI is unavailable. Here’s a comparison based on the career cards.");
+        analysisReply.textContent = comparisonFallback(selected);
+    } finally {
+        if (analysisRequest === request) {
+            analysisRequest = null;
+            analysisButton.disabled = false;
+        }
+    }
 }
 
 function renderComparisonSummary(selected) {
@@ -294,6 +371,7 @@ function renderComparisonCard(career) {
 }
 
 function initExplorer() {
+    analysisButton.addEventListener("click", analyseCareers);
     document.querySelector("#category-grid").addEventListener("click", (event) => {
         const button = event.target.closest("[data-category]");
         if (button) selectCategory(button.dataset.category);
