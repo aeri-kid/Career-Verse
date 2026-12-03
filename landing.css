@@ -231,11 +231,28 @@ html[data-theme="light"] :is(.entry-profile, .signed-in-hero .home-profile-panel
 .entry-identity img { image-rendering: pixelated; }
 
 .entry-worlds { margin-top: 34px; }
-.entry-worlds h2 { margin: 0 0 14px; color: var(--entry-text); font-size: 2rem; }
-.entry-world-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.entry-worlds-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 14px; }
+.entry-worlds h2 { margin: 0; color: var(--entry-text); font-size: 2rem; }
+#public-worlds-motion { cursor: pointer; }
+.entry-world-carousel {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    cursor: grab;
+}
+.entry-world-carousel.is-dragging { cursor: grabbing; user-select: none; }
+.entry-world-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(245px, 34%, 345px);
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
 .entry-world-grid li { display: flex; }
 .entry-world { display: flex; flex-direction: column; width: 100%; overflow: hidden; border: 1px solid var(--entry-border); border-radius: 9px; background: var(--entry-panel); color: var(--entry-accent); }
-.entry-world:hover { border-color: currentColor; }
 .entry-world-grid li:nth-child(2) .entry-world { color: #f5cc72; }
 .entry-world-grid li:nth-child(3) .entry-world { color: #ffa6d5; }
 .entry-world-grid li:nth-child(4) .entry-world { color: #89ebc0; }
@@ -325,7 +342,6 @@ html[data-theme="light"] .password-rules {
 @media (max-width: 760px) {
     .entry-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 62px; }
     .signed-in-hero .home-profile-panel { grid-column: 1; grid-row: 2; }
-    .entry-world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .entry-auth { grid-template-columns: minmax(0, 1fr); }
     .entry-auth-art { min-height: 210px; padding-bottom: 58px; border-radius: 11px 11px 0 0; }
     .entry-auth .form-panel { border-radius: 0 0 11px 11px; }
@@ -338,7 +354,7 @@ html[data-theme="light"] .password-rules {
     .entry-nav .entry-auth-action { inline-size: 4rem; }
     .language-switch { inline-size: 7rem; }
     html[lang="my"] .entry-nav .entry-auth-action { font-size: .6875rem; }
-    .entry-world-grid { grid-template-columns: 1fr; }
+    .entry-world-grid { grid-auto-columns: 84%; }
 }
 @media (prefers-reduced-motion: reduce) {
     .password-rules li { transition: none; }

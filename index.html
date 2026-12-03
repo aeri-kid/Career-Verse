@@ -108,33 +108,38 @@
             <button class="world-button market-retry" type="button" data-market-retry data-i18n="Retry" hidden>Retry</button>
         </section>
         <section class="entry-worlds" aria-labelledby="public-worlds-title">
-            <h2 id="public-worlds-title" data-i18n="Six worlds to discover">Six worlds to discover</h2>
-            <ul class="entry-world-grid">
-                <li><a class="entry-world" data-world="technology" href="#signup/1">
-                    <img data-city-art="technology" src="art/technology.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Technology &amp; Data">Technology &amp; Data</h3><p data-i18n="Build software, protect systems, and turn data into discoveries.">Build software, protect systems, and turn data into discoveries.</p></div>
-                </a></li>
-                <li><a class="entry-world" data-world="business" href="#signup/2">
-                    <img data-city-art="business" src="art/business.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Business, Finance &amp; Law">Business, Finance &amp; Law</h3><p data-i18n="Guide organizations through financial, legal, and strategic decisions.">Guide organizations through financial, legal, and strategic decisions.</p></div>
-                </a></li>
-                <li><a class="entry-world" data-world="creative" href="#signup/3">
-                    <img data-city-art="creative" src="art/creative.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Design, Media &amp; Creative">Design, Media &amp; Creative</h3><p data-i18n="Shape experiences, spaces, and stories that people remember.">Shape experiences, spaces, and stories that people remember.</p></div>
-                </a></li>
-                <li><a class="entry-world" data-world="health" href="#signup/4">
-                    <img data-city-art="health" src="art/health.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Healthcare &amp; Life Sciences">Healthcare &amp; Life Sciences</h3><p data-i18n="Care for people and study the science behind better health.">Care for people and study the science behind better health.</p></div>
-                </a></li>
-                <li><a class="entry-world" data-world="engineering" href="#signup/5">
-                    <img data-city-art="engineering" src="art/engineering.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Engineering &amp; Skilled Trades">Engineering &amp; Skilled Trades</h3><p data-i18n="Design, build, and improve the systems our world runs on.">Design, build, and improve the systems our world runs on.</p></div>
-                </a></li>
-                <li><a class="entry-world" data-world="society" href="#signup/6">
-                    <img data-city-art="society" src="art/society.png" alt="" width="192" height="88" loading="lazy">
-                    <div><h3 data-i18n="Education, Policy &amp; Society">Education, Policy &amp; Society</h3><p data-i18n="Teach, inform, and help communities make decisions.">Teach, inform, and help communities make decisions.</p></div>
-                </a></li>
-            </ul>
+            <div class="entry-worlds-heading">
+                <h2 id="public-worlds-title" data-i18n="Six worlds to discover">Six worlds to discover</h2>
+                <button class="entry-button" id="public-worlds-motion" type="button" data-i18n="Pause animation">Pause animation</button>
+            </div>
+            <div class="entry-world-carousel" id="public-worlds-carousel" tabindex="0" role="region" aria-labelledby="public-worlds-title">
+                <ul class="entry-world-grid">
+                    <li><article class="entry-world" data-world="technology">
+                        <img data-city-art="technology" src="art/technology.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Technology &amp; Data">Technology &amp; Data</h3><p data-i18n="Build software, protect systems, and turn data into discoveries.">Build software, protect systems, and turn data into discoveries.</p></div>
+                    </article></li>
+                    <li><article class="entry-world" data-world="business">
+                        <img data-city-art="business" src="art/business.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Business, Finance &amp; Law">Business, Finance &amp; Law</h3><p data-i18n="Guide organizations through financial, legal, and strategic decisions.">Guide organizations through financial, legal, and strategic decisions.</p></div>
+                    </article></li>
+                    <li><article class="entry-world" data-world="creative">
+                        <img data-city-art="creative" src="art/creative.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Design, Media &amp; Creative">Design, Media &amp; Creative</h3><p data-i18n="Shape experiences, spaces, and stories that people remember.">Shape experiences, spaces, and stories that people remember.</p></div>
+                    </article></li>
+                    <li><article class="entry-world" data-world="health">
+                        <img data-city-art="health" src="art/health.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Healthcare &amp; Life Sciences">Healthcare &amp; Life Sciences</h3><p data-i18n="Care for people and study the science behind better health.">Care for people and study the science behind better health.</p></div>
+                    </article></li>
+                    <li><article class="entry-world" data-world="engineering">
+                        <img data-city-art="engineering" src="art/engineering.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Engineering &amp; Skilled Trades">Engineering &amp; Skilled Trades</h3><p data-i18n="Design, build, and improve the systems our world runs on.">Design, build, and improve the systems our world runs on.</p></div>
+                    </article></li>
+                    <li><article class="entry-world" data-world="society">
+                        <img data-city-art="society" src="art/society.png" alt="" width="192" height="88" loading="lazy" draggable="false">
+                        <div><h3 data-i18n="Education, Policy &amp; Society">Education, Policy &amp; Society</h3><p data-i18n="Teach, inform, and help communities make decisions.">Teach, inform, and help communities make decisions.</p></div>
+                    </article></li>
+                </ul>
+            </div>
         </section>
     </main>
 
