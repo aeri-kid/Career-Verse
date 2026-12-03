@@ -81,6 +81,27 @@ let initialSessionResolved = !supabaseClient;
 let currentLanguage = "en";
 
 const burmeseTranslations = {
+    "Account settings": "အကောင့် ဆက်တင်များ",
+    "Forgot password?": "စကားဝှက် မေ့နေပါသလား။",
+    "Current password": "လက်ရှိ စကားဝှက်",
+    "New password": "စကားဝှက် အသစ်",
+    "Confirm new password": "စကားဝှက်အသစ် အတည်ပြုရန်",
+    "Reset your password": "စကားဝှက် ပြန်သတ်မှတ်ရန်",
+    "Change password": "စကားဝှက် ပြောင်းရန်",
+    "Choose a new password": "စကားဝှက် အသစ်တစ်ခု ရွေးပါ",
+    "Send reset link": "စကားဝှက် ပြန်သတ်မှတ်ရန် လင့်ခ် ပို့ပါ",
+    "Save password": "စကားဝှက် သိမ်းရန်",
+    "Use at least 8 characters, including a capital letter and a number.": "စာလုံးအကြီးတစ်လုံးနှင့် ဂဏန်းတစ်လုံးအပါအဝင် အနည်းဆုံး စာလုံး ၈ လုံး အသုံးပြုပါ။",
+    "The new passwords do not match.": "စကားဝှက်အသစ်များ မကိုက်ညီပါ။",
+    "The current password is incorrect.": "လက်ရှိ စကားဝှက် မှားနေပါသည်။",
+    "Choose a different password.": "အခြား စကားဝှက်တစ်ခု ရွေးပါ။",
+    "Your password was updated.": "သင့် စကားဝှက်ကို ပြောင်းလဲပြီးပါပြီ။",
+    "If an account exists for that email, a password reset link is on its way.": "ထိုအီးမေးလ်ဖြင့် အကောင့်ရှိပါက စကားဝှက် ပြန်သတ်မှတ်ရန် လင့်ခ်တစ်ခု ရရှိပါမည်။",
+    "Could not send a reset link. Please try again.": "လင့်ခ် ပေးပို့၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
+    "Unable to save your password. Please try again.": "စကားဝှက် သိမ်း၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
+    "This reset link is invalid or expired. Request a new link.": "လင့်ခ် မမှန်ကန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ။ လင့်ခ်အသစ် တောင်းပါ။",
+    "Signup did not start a session. Check the email signup settings.": "အကောင့်ဖွင့်ပြီး ဝင်ရောက်၍မရပါ။ အီးမေးလ် အကောင့်ဖွင့်ခြင်း ဆက်တင်များကို စစ်ဆေးပါ။",
+    "Unable to close the recovery session. Please try again.": "စကားဝှက် ပြန်သတ်မှတ်ခြင်းကို ပိတ်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
     "Creators": "ဖန်တီးသူများ",
     "Meet the Creators": "ဖန်တီးသူများနှင့် မိတ်ဆက်ခြင်း",
     "Six student creators are building FuturiSIM for the EdTech Student Hackathon.": "EdTech ကျောင်းသား Hackathon အတွက် ကျောင်းသား ဖန်တီးသူ ခြောက်ဦးက FuturiSIM ကို တည်ဆောက်နေပါသည်။",
@@ -464,14 +485,7 @@ const burmeseTranslations = {
     "Connecting to Google...": "Google နှင့် ချိတ်ဆက်နေသည်...",
     Updating: "ပြင်ဆင်နေသည်...",
     "Your account and FuturiSIM profile are ready.": "သင့်အကောင့်နှင့် FuturiSIM ပရိုဖိုင် အဆင်သင့်ဖြစ်ပါပြီ။",
-    "Check your inbox and spam folder for the verification link.": "အတည်ပြုလင့်ခ်အတွက် ဝင်စာပုံးနှင့် spam ဖိုင်တွဲကို စစ်ဆေးပါ။",
-    "Verify your email before logging in. You can request a new link below.": "မဝင်ရောက်မီ အီးမေးလ်ကို အတည်ပြုပါ။ အောက်တွင် လင့်ခ်အသစ် တောင်းနိုင်ပါသည်။",
-    "Resend verification email": "အတည်ပြုအီးမေးလ် ပြန်ပို့ရန်",
     "Requesting email...": "အီးမေးလ် တောင်းနေပါသည်...",
-    "If this address has a pending signup, check your inbox and spam folder for a new link.": "ဤလိပ်စာဖြင့် စာရင်းသွင်းထားပြီး အတည်ပြုရန် ကျန်သေးပါက လင့်ခ်အသစ်အတွက် ဝင်စာပုံးနှင့် spam ဖိုင်တွဲကို စစ်ဆေးပါ။",
-    "Too many verification emails were requested. Wait before trying again.": "အတည်ပြုအီးမေးလ် အကြိမ်များစွာ တောင်းထားပါသည်။ ခဏစောင့်ပြီး ထပ်စမ်းပါ။",
-    "The email service cannot send verification links to this address.": "အီးမေးလ်ဝန်ဆောင်မှုက ဤလိပ်စာသို့ အတည်ပြုလင့်ခ် မပို့နိုင်ပါ။",
-    "Unable to request a verification email. Please try again.": "အတည်ပြုအီးမေးလ် မတောင်းနိုင်ပါ။ ထပ်စမ်းပါ။",
     "Unable to create your account. Please try again.": "အကောင့်ဖွင့်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
     "You're signed in. Welcome back!": "ဝင်ရောက်ပြီးပါပြီ။ ပြန်လည်ကြိုဆိုပါတယ်။",
     "Unable to log in. Please try again.": "ဝင်ရောက်၍ မရပါ။ ထပ်မံကြိုးစားပါ။",
@@ -733,6 +747,7 @@ function showAuth() {
     closeGame();
     activeUser = null;
     if (roadmapDialog.open) roadmapDialog.close();
+    if (passwordDialog.open && passwordMode !== "request") passwordDialog.close();
     matchRequestId += 1;
     careerDataUserId = null;
     careerDataLoadPromise = null;
@@ -1087,13 +1102,17 @@ initPublicWorldCarousel();
 const signupPassword = document.querySelector("#signup-password");
 const signupPasswordRules = [...document.querySelectorAll("[data-password-rule]")];
 
-function updateSignupPasswordRules() {
-    const password = signupPassword.value;
-    const checks = {
+function passwordRequirements(password) {
+    return {
         length: [...password].length >= 8,
         uppercase: /\p{Lu}/u.test(password),
         number: /\p{Nd}/u.test(password)
     };
+}
+
+function updateSignupPasswordRules() {
+    const password = signupPassword.value;
+    const checks = passwordRequirements(password);
 
     for (const rule of signupPasswordRules) {
         const met = checks[rule.dataset.passwordRule];
@@ -1113,45 +1132,6 @@ signupPassword.addEventListener("change", updateSignupPasswordRules);
 signupForm.addEventListener("reset", () => queueMicrotask(updateSignupPasswordRules));
 
 const loginEmail = document.querySelector("#login-email");
-const resendConfirmation = document.querySelector("#resend-confirmation");
-const confirmationStatus = document.querySelector("#confirmation-status");
-const emailDeliveryErrors = {
-    email_address_not_authorized: "The email service cannot send verification links to this address.",
-    over_email_send_rate_limit: "Too many verification emails were requested. Wait before trying again."
-};
-
-function showConfirmationStatus(message) {
-    confirmationStatus.dataset.i18n = message;
-    confirmationStatus.textContent = t(message);
-    confirmationStatus.hidden = !message;
-}
-
-loginEmail.addEventListener("input", () => showConfirmationStatus(""));
-
-resendConfirmation.addEventListener("click", async () => {
-    if (!loginEmail.reportValidity()) return;
-
-    const email = loginEmail.value.trim();
-    showConfirmationStatus("");
-    setButtonBusy(resendConfirmation, true, "Requesting email...");
-    try {
-        const { error } = await getSupabaseClient().auth.resend({
-            type: "signup",
-            email
-        });
-        if (error) throw error;
-        if (loginEmail.value.trim() === email) {
-            showConfirmationStatus("If this address has a pending signup, check your inbox and spam folder for a new link.");
-        }
-    } catch (error) {
-        if (loginEmail.value.trim() === email) {
-            showConfirmationStatus(emailDeliveryErrors[error?.code] || "Unable to request a verification email. Please try again.");
-        }
-    } finally {
-        setButtonBusy(resendConfirmation, false, "Requesting email...");
-    }
-});
-
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!updateSignupPasswordRules()) {
@@ -1172,8 +1152,6 @@ signupForm.addEventListener("submit", async (event) => {
             password: String(formData.get("password")),
             options: {
                 data: {
-                    first_name: String(formData.get("firstName")).trim(),
-                    last_name: String(formData.get("lastName")).trim(),
                     onboarding_complete: false
                 }
             }
@@ -1181,18 +1159,12 @@ signupForm.addEventListener("submit", async (event) => {
 
         if (error) throw error;
 
-        if (data.session) {
-            showWorkspace(data.user);
-            showToast(t("Your account is ready. Complete your profile to continue."));
-        } else {
-            loginEmail.value = String(formData.get("email")).trim();
-            showConfirmationStatus("Check your inbox and spam folder for the verification link.");
-            const { destination } = guestRoute();
-            window.location.hash = destination ? `login/${destination}` : "login";
-        }
+        if (!data.session) throw new Error("Signup did not start a session. Check the email signup settings.");
+        showWorkspace(data.user);
+        showToast(t("Your account is ready. Complete your profile to continue."));
         signupForm.reset();
     } catch (error) {
-        const message = emailDeliveryErrors[error?.code] || error?.message || "Unable to create your account. Please try again.";
+        const message = error?.message || "Unable to create your account. Please try again.";
         showToast(t(message), true);
     } finally {
         setButtonBusy(submitButton, false, "Creating account...");
@@ -1209,7 +1181,6 @@ loginForm.addEventListener("submit", async (event) => {
     toast.classList.remove("show", "error");
 
     try {
-        showConfirmationStatus("");
         const { data, error } = await getSupabaseClient().auth.signInWithPassword({
             email: String(formData.get("email")).trim(),
             password: String(formData.get("password"))
@@ -1219,13 +1190,146 @@ loginForm.addEventListener("submit", async (event) => {
         showWorkspace(data.user);
         showToast(t("You're signed in. Welcome back!"));
     } catch (error) {
-        if (error?.code === "email_not_confirmed") {
-            showConfirmationStatus("Verify your email before logging in. You can request a new link below.");
-        } else {
-            showToast(error instanceof Error ? error.message : t("Unable to log in. Please try again."), true);
-        }
+        showToast(t(error instanceof Error ? error.message : "Unable to log in. Please try again."), true);
     } finally {
         setButtonBusy(submitButton, false, "Logging in...");
+    }
+});
+
+const passwordDialog = document.querySelector("#password-dialog");
+const passwordForm = document.querySelector("#password-form");
+const passwordSubmit = document.querySelector("#submit-password");
+const passwordCancel = document.querySelector("#cancel-password");
+const resetEmail = document.querySelector("#reset-email");
+const currentPassword = document.querySelector("#current-password");
+const newPassword = document.querySelector("#new-password");
+const confirmPassword = document.querySelector("#confirm-password");
+const passwordError = document.querySelector("#password-dialog-error");
+let passwordMode = null;
+let recoveryUser = null;
+
+function setPasswordDialogText(element, message) {
+    element.dataset.i18n = message;
+    element.textContent = t(message);
+}
+
+function showPasswordDialog(mode) {
+    passwordMode = mode;
+    passwordForm.reset();
+    showFormError(passwordError, "");
+    const requesting = mode === "request";
+    resetEmail.disabled = !requesting;
+    currentPassword.disabled = mode !== "change";
+    newPassword.disabled = confirmPassword.disabled = requesting;
+    document.querySelector("#reset-email-field").hidden = resetEmail.disabled;
+    document.querySelector("#current-password-field").hidden = currentPassword.disabled;
+    document.querySelector("#new-password-fields").hidden = requesting;
+    if (requesting) resetEmail.value = loginEmail.value.trim();
+
+    setPasswordDialogText(document.querySelector("#password-dialog-title"),
+        requesting ? "Reset your password" : mode === "change" ? "Change password" : "Choose a new password");
+    setPasswordDialogText(passwordSubmit, requesting ? "Send reset link" : "Save password");
+    if (!passwordDialog.open) passwordDialog.showModal();
+    (requesting ? resetEmail : mode === "change" ? currentPassword : newPassword).focus();
+}
+
+document.querySelector("#forgot-password").addEventListener("click", () => showPasswordDialog("request"));
+document.querySelector("#account-settings").addEventListener("click", () => {
+    if (activeUser) showPasswordDialog("change");
+});
+
+async function cancelPasswordDialog() {
+    if (passwordSubmit.disabled) return;
+    if (passwordMode === "recovery") {
+        passwordSubmit.disabled = passwordCancel.disabled = true;
+        try {
+            const { error } = await getSupabaseClient().auth.signOut({ scope: "local" });
+            if (error) throw error;
+            recoveryUser = null;
+            recoveryRedirect = false;
+            window.history.replaceState(null, "", "/#login");
+            showGuestLogin();
+        } catch {
+            showFormError(passwordError, "Unable to close the recovery session. Please try again.");
+            return;
+        } finally {
+            passwordSubmit.disabled = passwordCancel.disabled = false;
+        }
+    }
+    passwordDialog.close();
+}
+
+function showGuestLogin() {
+    if (activeUser) showAuth();
+    else renderGuestPage(true);
+}
+
+passwordCancel.addEventListener("click", cancelPasswordDialog);
+passwordDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    cancelPasswordDialog();
+});
+passwordDialog.addEventListener("close", () => {
+    if (!passwordDialog.open) {
+        passwordForm.reset();
+        passwordMode = null;
+    }
+});
+
+passwordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (passwordSubmit.disabled || !passwordMode || !passwordForm.reportValidity()) return;
+    const mode = passwordMode;
+    const account = mode === "recovery" ? recoveryUser : activeUser;
+    if (mode !== "request" && !account) return;
+    showFormError(passwordError, "");
+    if (mode !== "request") {
+        if (!Object.values(passwordRequirements(newPassword.value)).every(Boolean)) {
+            showFormError(passwordError, "Meet all three password requirements.");
+            newPassword.focus();
+            return;
+        }
+        if (newPassword.value !== confirmPassword.value) {
+            showFormError(passwordError, "The new passwords do not match.");
+            confirmPassword.focus();
+            return;
+        }
+    }
+
+    passwordSubmit.disabled = passwordCancel.disabled = true;
+    try {
+        const auth = getSupabaseClient().auth;
+        if (mode === "request") {
+            const { error } = await auth.resetPasswordForEmail(resetEmail.value.trim(), {
+                redirectTo: new URL("/?reset-password=1", window.location.origin).href
+            });
+            if (error && error.code !== "user_not_found") throw error;
+            passwordDialog.close();
+            showToast(t("If an account exists for that email, a password reset link is on its way."));
+            return;
+        }
+
+        const attributes = { password: newPassword.value };
+        if (mode === "change") attributes.current_password = currentPassword.value;
+        const { data, error } = await auth.updateUser(attributes);
+        if (error) throw error;
+        if (!data.user || data.user.id !== account.id) throw new Error("Unable to save your password. Please try again.");
+        passwordDialog.close();
+        if (mode === "recovery") {
+            recoveryUser = null;
+            recoveryRedirect = false;
+            window.history.replaceState(null, "", "/");
+            showWorkspace(data.user);
+        }
+        showToast(t("Your password was updated."));
+    } catch (error) {
+        const message = mode === "request" ? "Could not send a reset link. Please try again."
+            : error?.code === "invalid_credentials" ? "The current password is incorrect."
+            : error?.code === "same_password" ? "Choose a different password."
+            : "Unable to save your password. Please try again.";
+        showFormError(passwordError, message);
+    } finally {
+        passwordSubmit.disabled = passwordCancel.disabled = false;
     }
 });
 
@@ -1874,6 +1978,8 @@ document.querySelectorAll("[data-logout]").forEach((button) => button.addEventLi
 
 const authCallbackParams = new URLSearchParams(window.location.search);
 const authHashParams = new URLSearchParams(window.location.hash.slice(1));
+let recoveryRedirect = authCallbackParams.has("reset-password") || authHashParams.get("type") === "recovery";
+const hasRecoveryToken = authCallbackParams.has("code") || authHashParams.has("access_token");
 const authError = authCallbackParams.get("error_description")
     || authCallbackParams.get("error")
     || authHashParams.get("error_description")
@@ -1888,9 +1994,11 @@ try {
 } catch {
     // Callback handling does not require session storage.
 }
-if (authError) {
+if (authError || (recoveryRedirect && !hasRecoveryToken)) {
+    const failedRecovery = recoveryRedirect;
+    recoveryRedirect = false;
     window.history.replaceState(null, "", `${window.location.pathname}#login${oauthDestination ? "/" + oauthDestination : ""}`);
-    showToast(authError, true);
+    showToast(failedRecovery ? t("This reset link is invalid or expired. Request a new link.") : authError, true);
 }
 renderGuestPage();
 
@@ -1918,8 +2026,17 @@ if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((event, session) => {
         // Dashboard queries can use Auth internally. Run them after this callback returns.
         window.setTimeout(() => {
+            if (event === "PASSWORD_RECOVERY" && session?.user) {
+                initialSessionResolved = true;
+                recoveryRedirect = true;
+                recoveryUser = session.user;
+                showPasswordDialog("recovery");
+                finishLoading();
+                return;
+            }
             if (event === "INITIAL_SESSION" || event === "SIGNED_IN") initialSessionResolved = true;
             if (["INITIAL_SESSION", "SIGNED_IN"].includes(event) && session?.user) {
+                if (recoveryRedirect) return;
                 if (activeUser?.id !== session.user.id) {
                     showWorkspace(session.user);
                 }
@@ -1933,7 +2050,12 @@ if (supabaseClient) {
 if (supabaseClient) {
     supabaseClient.auth.initialize()
         .then(({ error }) => {
-            if (error && !authError) showToast(error.message, true);
+            if (error && recoveryRedirect) {
+                recoveryRedirect = false;
+                window.history.replaceState(null, "", "/#login");
+                showGuestLogin();
+                showToast(t("This reset link is invalid or expired. Request a new link."), true);
+            } else if (error && !authError) showToast(error.message, true);
         })
         .catch((error) => {
             showToast(error instanceof Error ? error.message : "Unable to check your sign-in. Please try again.", true);

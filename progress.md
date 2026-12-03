@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added Profile password settings and email password recovery, and simplified the email signup form. Verified that hosted Supabase has Confirm email disabled
 - [x] Moved the public Myanmar job-demand rankings below the category carousel
 - [x] Added an auto-scrolling public carousel for the six category previews with manual scrolling in either direction
 - [x] Renamed the public Members navigation and related website copy to Creators
@@ -82,6 +83,7 @@
 - [x] Added editable profile name and MBTI settings, retained Google’s name as the initial profile name, and displayed the top three matches on Home and Profile
 
 ## In Progress
+- [ ] Verify password recovery email delivery on the deployed site
 - [ ] Apply the Career Counsellor migration and configure the server-side AI credentials for live replies on Vercel
 - [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
 - [ ] Selecting 5–8 careers and splitting research across the team
