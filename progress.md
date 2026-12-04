@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Verified the current password with Supabase before saving a password change from Profile
 - [x] Localized Career Explorer category headings and added Burmese descriptions for Healthcare and Education
 - [x] Added daytime pixel scenes and light-mode styling for all six About Us chapters
 - [x] Skipped the startup loading screen on Creators and About Us

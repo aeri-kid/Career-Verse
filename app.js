@@ -1363,7 +1363,32 @@ passwordForm.addEventListener("submit", async (event) => {
         }
 
         const attributes = { password: newPassword.value };
-        if (mode === "change") attributes.current_password = currentPassword.value;
+        if (mode === "change") {
+            const password = currentPassword.value;
+            // Verify credentials without replacing the signed-in browser session.
+            const verifier = window.supabase.createClient(supabaseConfig.url, supabaseConfig.key, {
+                auth: {
+                    storageKey: "futurisim-password-verification",
+                    persistSession: false,
+                    autoRefreshToken: false,
+                    detectSessionInUrl: false
+                }
+            }).auth;
+            const { data: verified, error: verificationError } = await verifier.signInWithPassword({
+                email: account.email,
+                password
+            });
+            if (verificationError) throw verificationError;
+            const { error: signOutError } = await verifier.signOut({ scope: "local" });
+            if (signOutError) throw signOutError;
+
+            const { data: { session }, error: sessionError } = await auth.getSession();
+            if (sessionError) throw sessionError;
+            if (verified.user?.id !== account.id || session?.user.id !== account.id) {
+                throw new Error("The account changed during password verification.");
+            }
+            attributes.current_password = password;
+        }
         const { data, error } = await auth.updateUser(attributes);
         if (error) throw error;
         if (!data.user || data.user.id !== account.id) throw new Error("Unable to save your password. Please try again.");
@@ -1376,11 +1401,14 @@ passwordForm.addEventListener("submit", async (event) => {
         }
         showToast(t("Your password was updated."));
     } catch (error) {
+        const incorrectPassword = mode === "change" &&
+            ["invalid_credentials", "current_password_mismatch"].includes(error?.code);
         const message = mode === "request" ? "Could not send a reset link. Please try again."
-            : error?.code === "invalid_credentials" ? "The current password is incorrect."
+            : incorrectPassword ? "The current password is incorrect."
             : error?.code === "same_password" ? "Choose a different password."
             : "Unable to save your password. Please try again.";
         showFormError(passwordError, message);
+        if (incorrectPassword) currentPassword.focus();
     } finally {
         passwordSubmit.disabled = passwordCancel.disabled = false;
     }
