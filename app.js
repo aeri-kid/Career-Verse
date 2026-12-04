@@ -375,6 +375,8 @@ const burmeseTranslations = {
     "A few details will help us personalize your journey.": "သင့်ခရီးစဉ်ကို ကိုယ်ပိုင်စိတ်ကြိုက်ဖြစ်စေရန် အချက်အလက်အနည်းငယ် ဖြည့်ပါ။",
     "First name": "အမည်",
     "Last name": "မျိုးရိုးအမည်",
+    "Last name (optional)": "မျိုးရိုးအမည် (မဖြည့်လည်းရသည်)",
+    "Enter your first name.": "သင့်အမည်ကို ရိုက်ထည့်ပါ။",
     "Email address": "အီးမေးလ်လိပ်စာ",
     Password: "စကားဝှက်",
     Alex: "အဲလက်စ်",
@@ -1187,6 +1189,14 @@ signupForm.addEventListener("reset", () => queueMicrotask(updateSignupPasswordRu
 const loginEmail = document.querySelector("#login-email");
 signupForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const formData = new FormData(signupForm);
+    const firstName = String(formData.get("first_name")).trim();
+    const lastName = String(formData.get("last_name")).trim();
+    if (!firstName) {
+        showToast(t("Enter your first name."), true);
+        signupForm.elements.first_name.focus();
+        return;
+    }
     if (!updateSignupPasswordRules()) {
         showToast(t("Meet all three password requirements."), true);
         signupPassword.focus();
@@ -1194,7 +1204,6 @@ signupForm.addEventListener("submit", async (event) => {
     }
     if (!signupForm.reportValidity()) return;
 
-    const formData = new FormData(signupForm);
     const submitButton = signupForm.querySelector(".submit");
     setButtonBusy(submitButton, true, "Creating account...");
     toast.classList.remove("show", "error");
@@ -1205,6 +1214,8 @@ signupForm.addEventListener("submit", async (event) => {
             password: String(formData.get("password")),
             options: {
                 data: {
+                    first_name: firstName,
+                    last_name: lastName,
                     onboarding_complete: false
                 }
             }
