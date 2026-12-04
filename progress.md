@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added eased expansion and a sweeping neon border to career category cards on hover
 - [x] Restored the shared footer above the animated Home background on both Home views
 - [x] Added a compact Career Counsellor launcher and a one-time visitor greeting
 - [x] Extended the animated city across both Home viewports while retaining the existing content layout
