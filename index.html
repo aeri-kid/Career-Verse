@@ -624,18 +624,29 @@
     </main>
 
     <main class="entry-width community-team" id="team-public" hidden>
-        <h1 tabindex="-1" data-i18n="Meet the Creators">Meet the Creators</h1>
+        <h1 tabindex="-1" data-i18n="Meet the Team">Meet the Team</h1>
         <p>The players behind the pixels.</p>
         <fieldset class="creator-select">
             <legend>Choose a player</legend>
             <div class="creator-roster" id="creator-roster"></div>
         </fieldset>
-        <article class="creator-profile" id="creator-profile" aria-live="polite"></article>
-        <div class="creator-controls">
+        <p id="creator-loading" role="status" data-i18n="Loading team profiles…">Loading team profiles…</p>
+        <div id="creator-error" hidden>
+            <p role="alert" data-i18n="Team profiles could not be loaded.">Team profiles could not be loaded.</p>
+            <button class="community-button" id="creator-retry" type="button" data-i18n="Retry">Retry</button>
+        </div>
+        <article class="creator-profile" id="creator-profile" aria-live="polite" hidden></article>
+        <div class="creator-controls" id="creator-controls" hidden>
             <button class="community-button" type="button" id="creator-prev">Previous</button>
             <span id="creator-counter"></span>
             <button class="community-button" type="button" id="creator-next">Next</button>
         </div>
+        <dialog class="creator-dialog" id="creator-dialog" aria-labelledby="creator-dialog-title">
+            <form method="dialog" class="creator-dialog-actions">
+                <button class="community-button" type="submit" data-i18n="Close" autofocus>Close</button>
+            </form>
+            <div class="creator-profile" id="creator-dialog-profile"></div>
+        </dialog>
     </main>
 
     <footer class="site-footer" id="site-footer">
@@ -778,7 +789,6 @@
     <script src="explorer.js"></script>
     <script src="roadmap.js"></script>
     <script src="supabase-config.js"></script>
-    <script src="team-members.js" defer></script>
     <script src="community.js" defer></script>
     <script src="about.js" defer></script>
     <script src="counselor.js"></script>

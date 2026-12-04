@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added six creator profiles, custom pixel characters, and profile dialogs to the existing team roster
 - [x] Added eased expansion and a sweeping neon border to career category cards on hover
 - [x] Restored the shared footer above the animated Home background on both Home views
 - [x] Added a compact Career Counsellor launcher and a one-time visitor greeting
