@@ -10,6 +10,7 @@
 
 ## Completed
 - [x] Migrated both AI features to Sargalay’s catalogue-verified free models and grounded comparisons in Supabase career and education records
+- [x] Collected a required first name and optional last name during email signup and saved them for immediate use by Profile
 - [x] Switched Career Counsellor and Comparison to their OpenRouter free Gemma models, added safe provider error handling, and verified both request paths with mocked services and a production build
 - [x] Verified the current password with Supabase before saving a password change from Profile
 - [x] Localized Career Explorer category headings and added Burmese descriptions for Healthcare and Education

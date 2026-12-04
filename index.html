@@ -173,6 +173,14 @@
 
                     <form id="signup-form">
                         <div class="form-grid">
+                            <div class="field">
+                                <label for="signup-first-name" data-i18n="First name">First name</label>
+                                <input id="signup-first-name" name="first_name" type="text" maxlength="40" autocomplete="given-name" required>
+                            </div>
+                            <div class="field">
+                                <label for="signup-last-name" data-i18n="Last name (optional)">Last name (optional)</label>
+                                <input id="signup-last-name" name="last_name" type="text" maxlength="39" autocomplete="family-name">
+                            </div>
                             <div class="field full">
                                 <label for="signup-email" data-i18n="Email address">Email address</label>
                                 <input id="signup-email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required>
