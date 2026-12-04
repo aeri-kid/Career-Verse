@@ -135,12 +135,12 @@ function renderCareers() {
     breadcrumb.innerHTML = `<button type="button" data-category-home>${escapeHTML(t("Home"))}</button>
         <span aria-hidden="true">/</span>${category
         ? `<button type="button" data-all-categories>${explorerLabel}</button>
-            <span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(category.name)}</span>`
+            <span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(t(category.name))}</span>`
         : `<span aria-current="page">${explorerLabel}</span>`}`;
     document.querySelector("#explorer-overview").hidden = Boolean(category);
     document.querySelector("#category-detail").hidden = !category;
     if (category) {
-        document.querySelector("#category-title").textContent = category.name;
+        document.querySelector("#category-title").textContent = t(category.name);
         renderCategoryCareers();
         return;
     }
@@ -212,13 +212,14 @@ function renderCategoryCareers() {
 
 // Preserve the existing category tiles and their artwork.
 function renderCategoryCard({ id, name }, count) {
+    const categoryName = t(name);
     return `<article class="world-tile" data-world="${worldArt(id)}">
         <img class="world-tile-art" data-city-art="${worldArt(id)}" src="${cityArtSource(worldArt(id))}" alt="" width="192" height="88">
         <div class="world-tile-body">
-            <h2>${escapeHTML(name)}</h2>
+            <h2>${escapeHTML(categoryName)}</h2>
             <p>${escapeHTML(t(categoryWorlds[id]?.description || "Discover the careers in this category."))}</p>
             <div class="world-tile-actions"><span>${escapeHTML(t(count === 1 ? "%count% career" : "%count% careers", { count }))}</span>
-                <button class="world-button" type="button" data-category="${escapeHTML(id)}" aria-label="${escapeHTML(t("Explore %category%", { category: name }))}">${escapeHTML(t("Explore category"))}</button>
+                <button class="world-button" type="button" data-category="${escapeHTML(id)}" aria-label="${escapeHTML(t("Explore %category%", { category: categoryName }))}">${escapeHTML(t("Explore category"))}</button>
             </div>
         </div>
     </article>`;
