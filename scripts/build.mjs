@@ -1,10 +1,6 @@
 import { cp, mkdir, writeFile } from "node:fs/promises";
 
-// The browser uses these public values for the FuturiSIM Supabase project.
-const supabaseConfig = {
-    url: "https://jsbyeynieufbfapzkasu.supabase.co",
-    key: "sb_publishable_NMw_wab459k2AO8MJg3eAQ_cefrcnL7"
-    };
+import { supabaseConfig } from "../server/supabase-config.mjs";
 
 const output = new URL("../dist/", import.meta.url);
 await mkdir(output, { recursive: true });

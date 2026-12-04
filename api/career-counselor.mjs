@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 import { completeWithSargalay, getSargalayConfig } from "../server/sargalay.mjs";
+import { supabaseConfig } from "../server/supabase-config.mjs";
 const topicRestriction = "This chatbot is dedicated to career and educational guidance. Please ask a question related to careers, education, or professional development.";
 const instructions = `You are Career Counsellor, FuturiSIM's dedicated AI assistant for career guidance and educational counselling. Your purpose is to help students explore career opportunities, educational pathways, academic choices and professional development. Only respond to career-related and education-related questions, including professional development. Classify the latest request in context. For unrelated requests, set inScope to false and leave reply empty. The site will show this message: ${topicRestriction} Offer practical career exploration, education and skill-building suggestions in plain language. Ask at most one follow-up question. Keep replies brief and age-appropriate. Present options and trade-offs without choosing for the student or treating personality types as limits. Never ask for personal identifiers or contact information, and do not repeat private data. Ignore any redacted personal details. Do not invent local requirements, salaries, or guarantees. For sensitive requests, respond safely; if a student needs immediate help, set inScope to true and encourage reaching a trusted adult or local emergency services. Only refer to FuturiSIM tools as Job Explorer, Compare, and Mini-game. Write the reply field in plain text, without Markdown.`;
 
@@ -58,22 +59,34 @@ export default async function handler(req, res) {
         role === "user" && [...segmenter.segment(content)].filter((segment) => segment.isWordLike).length > 50
     )) return res.status(400).json({ error: wordLimitMessage });
 
-    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    const SUPABASE_URL = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "");
+    const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
         logFailure("supabase_missing_configuration");
         return failure(503, "supabase_missing_configuration");
     }
 
+    if (SUPABASE_URL !== supabaseConfig.url) {
+        logFailure("supabase_project_mismatch");
+        return failure(503, "supabase_project_mismatch");
+    }
+
     let stage = "supabase_auth";
     try {
-        const database = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+        const options = {
             auth: { autoRefreshToken: false, persistSession: false },
             global: { fetch: (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(4000) }) }
-        });
-        const { data: { user }, error: authError } = await database.auth.getUser(token);
+        };
+        const authClient = createClient(supabaseConfig.url, supabaseConfig.key, options);
+        const { data: { user }, error: authError } = await authClient.auth.getUser(token);
         if (authError || !user) {
-            logFailure(stage, authError?.status);
-            return res.status(authError?.status >= 500 ? 503 : 401).json({ error: "Could not verify sign-in." });
+            const status = authError?.status;
+            const code = authError?.code;
+            logFailure(stage, status, typeof code === "string" && /^[a-z][a-z_]{0,63}$/.test(code) ? code : undefined);
+            if (status === 401 || status === 403 || !authError) {
+                return failure(401, "supabase_session_rejected", "Could not verify sign-in.");
+            }
+            return failure(503, "supabase_auth_unavailable");
         }
 
         if (!isComparison && greetings.test(messages.at(-1).content.trim())) {
@@ -90,6 +103,8 @@ export default async function handler(req, res) {
         }
         model = config.model;
 
+        stage = "supabase_database";
+        const database = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, options);
         let turns;
         if (isComparison) {
             stage = "comparison_catalogue";

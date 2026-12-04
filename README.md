@@ -45,7 +45,7 @@ For Vercel deployment, set these server-side variables in the project's Environm
 | `AI_BASE_URL` | `https://api.sargalay.com/v1` |
 | `AI_CHAT_MODEL` | `google/gemma-4-26b-a4b-it:free` |
 | `AI_COMPARISON_MODEL` | `google/gemma-4-31b-it:free` |
-| `SUPABASE_URL` | The Supabase project URL used by the site |
+| `SUPABASE_URL` | `https://jsbyeynieufbfapzkasu.supabase.co`, the Supabase project used by the browser build |
 | `SUPABASE_SERVICE_ROLE_KEY` | The service-role key from that same project |
 
 Enable these variables for Production and for Preview if you plan to test a preview deployment. Apply [the existing cache and quota migration](supabase/migrations/20261203000000_career_counselor.sql) to the same Supabase project if it has not already been applied. Both AI features require the cache and quota RPC before requesting an uncached completion. Function logs report the failing stage and database code, such as `PGRST205` for a table missing from the API schema cache or `PGRST202` for a missing RPC. If the migration is already recorded, check the objects and PostgREST schema cache before rerunning any SQL.
