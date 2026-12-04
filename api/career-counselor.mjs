@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const model = "gpt-5.4-mini";
+const endpoint = "https://openrouter.ai/api/v1/chat/completions";
 const topicRestriction = "This chatbot is dedicated to career and educational guidance. Please ask a question related to careers, education, or professional development.";
 const instructions = `You are Career Counsellor, FuturiSIM's dedicated AI assistant for career guidance and educational counselling. Your purpose is to help students explore career opportunities, educational pathways, academic choices and professional development. Only respond to career-related and education-related questions, including professional development. Classify the latest request in context. For unrelated requests, set inScope to false and leave reply empty. The site will show this message: ${topicRestriction} Offer practical career exploration, education and skill-building suggestions in plain language. Ask at most one follow-up question. Keep replies brief and age-appropriate. Present options and trade-offs without choosing for the student or treating personality types as limits. Never ask for personal identifiers or contact information, and do not repeat private data. Do not invent local requirements, salaries, or guarantees. For sensitive requests, respond safely; if a student needs immediate help, set inScope to true and encourage reaching a trusted adult or local emergency services. Only refer to FuturiSIM tools as Job Explorer, Compare, and Mini-game. Write the reply field in plain text, without Markdown.`;
 
@@ -34,6 +34,9 @@ export default async function handler(req, res) {
 
     const { messages, language, comparison } = req.body || {};
     const isComparison = comparison !== undefined;
+    const feature = isComparison ? "comparison" : "chat";
+    const model = isComparison ? "google/gemma-4-31b-it:free" : "google/gemma-4-26b-a4b-it:free";
+    const logFailure = (stage, status) => console.error("[career-counselor]", { feature, model, stage, status });
     const serviceError = isComparison ? "Career analysis is temporarily unavailable." : unavailable;
     if (isComparison && (!Array.isArray(comparison) || ![2, 3].includes(comparison.length) ||
         comparison.some((career) => typeof career?.name !== "string" || !career.name.trim() ||
@@ -56,11 +59,14 @@ export default async function handler(req, res) {
         role === "user" && [...segmenter.segment(content)].filter((segment) => segment.isWordLike).length > 50
     )) return res.status(400).json({ error: wordLimitMessage });
 
-    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, AI_API_KEY } = process.env;
-    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !AI_API_KEY) {
+    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    const apiKey = process.env.OPENROUTER_API_KEY?.trim();
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !apiKey) {
+        logFailure("missing_configuration");
         return res.status(503).json({ error: serviceError });
     }
 
+    let stage = "supabase_auth";
     try {
         const database = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
             auth: { autoRefreshToken: false, persistSession: false },
@@ -68,58 +74,90 @@ export default async function handler(req, res) {
         });
         const { data: { user }, error: authError } = await database.auth.getUser(token);
         if (authError || !user) {
+            logFailure(stage, authError?.status);
             return res.status(authError?.status >= 500 ? 503 : 401).json({ error: "Could not verify sign-in." });
         }
 
-        const system = `${isComparison ? comparisonInstructions : instructions} For in-scope answers, reply in ${language === "my" ? "Burmese" : "British English"}.`;
+        const system = `${isComparison ? comparisonInstructions : instructions} For in-scope answers, reply in ${language === "my" ? "Burmese" : "British English"}. Return only a JSON object with a boolean "inScope" and a string "reply". Escape line breaks inside the string.`;
         const turns = isComparison
             ? [{ role: "user", content: JSON.stringify(comparison.map(({ name, path, responsibilities, environment }) =>
                 ({ name, path, responsibilities, environment }))) }]
             : messages.map(({ role, content }) => ({ role, content: content.trim() }));
         const key = createHmac("sha256", SUPABASE_SERVICE_ROLE_KEY)
             .update(JSON.stringify([user.id, model, system, turns])).digest("hex");
+        stage = "cache_read";
         const cached = await database.from("career_counselor_cache").select("reply").eq("cache_key", key).maybeSingle();
         if (cached.error) throw cached.error;
         if (cached.data) return res.status(200).json({ reply: cached.data.reply });
 
+        stage = "quota";
         const quota = await database.rpc("reserve_career_counselor_request");
         if (quota.error) throw quota.error;
-        if (!quota.data) return res.status(429).json({ error: serviceError });
+        const busy = "Live AI has reached its request limit. Please try again later.";
+        if (!quota.data) return res.status(429).json({ error: busy });
 
-        const completion = await fetch("https://api.openai.com/v1/chat/completions", {
+        stage = "openrouter_request";
+        const completion = await fetch(endpoint, {
             method: "POST",
-            headers: { Authorization: `Bearer ${AI_API_KEY}`, "Content-Type": "application/json" },
+            headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
             body: JSON.stringify({
                 model,
                 messages: [{ role: "system", content: system }, ...turns],
-                max_completion_tokens: isComparison ? 650 : 350,
-                response_format: {
-                    type: "json_schema",
-                    json_schema: {
-                        name: "career_counsellor_reply",
-                        strict: true,
-                        schema: {
-                            type: "object",
-                            properties: { inScope: { type: "boolean" }, reply: { type: "string" } },
-                            required: ["inScope", "reply"],
-                            additionalProperties: false
-                        }
-                    }
-                },
-                store: false
+                max_tokens: isComparison ? 1000 : 500,
+                reasoning: { enabled: false },
+                provider: { max_price: { prompt: 0, completion: 0 } },
+                stream: false
             }),
-            signal: AbortSignal.timeout(9000)
+            signal: AbortSignal.timeout(12000)
         });
-        if (!completion.ok) throw new Error("Model unavailable");
-        const result = await completion.json();
-        const message = result.choices?.[0]?.message;
-        const outcome = message?.content ? JSON.parse(message.content) : null;
-        if (typeof outcome?.inScope !== "boolean") throw new Error("Invalid model reply");
-        const reply = outcome.inScope ? outcome.reply?.trim() : topicRestriction;
-        if (!reply || (isComparison && !outcome.inScope)) throw new Error("Empty or unrelated model reply");
-        await database.from("career_counselor_cache").upsert({ cache_key: key, reply }, { ignoreDuplicates: true });
+
+        stage = "openrouter_response";
+        const result = await completion.json().catch((error) => {
+            if (error instanceof SyntaxError) return null;
+            throw error;
+        });
+        const choice = result?.choices?.[0];
+        const providerError = result?.error ?? choice?.error;
+        if (!completion.ok || providerError) {
+            const status = completion.ok && Number.isInteger(providerError?.code)
+                ? providerError.code : completion.status;
+            if (status === 429) {
+                logFailure("openrouter_rate_limit", status);
+                return res.status(429).json({ error: busy });
+            }
+            logFailure(status === 401 || status === 403 ? "openrouter_auth" : "openrouter_unavailable", status);
+            return res.status(503).json({ error: serviceError });
+        }
+
+        const outcome = parseOutcome(choice?.message?.content);
+        const reply = outcome?.inScope ? outcome.reply.trim() : topicRestriction;
+        if (!outcome || !reply || ["error", "content_filter", "length"].includes(choice.finish_reason) ||
+            (isComparison && !outcome.inScope)) {
+            logFailure("openrouter_invalid_reply", completion.status);
+            return res.status(502).json({ error: serviceError });
+        }
+
+        stage = "cache_write";
+        const cacheWrite = await database.from("career_counselor_cache")
+            .upsert({ cache_key: key, reply }, { ignoreDuplicates: true });
+        if (cacheWrite.error) logFailure(stage);
         return res.status(200).json({ reply });
+    } catch (error) {
+        const timedOut = error?.name === "TimeoutError";
+        logFailure(timedOut ? `${stage}_timeout` : stage);
+        return res.status(timedOut ? 504 : 503).json({ error: serviceError });
+    }
+}
+
+function parseOutcome(content) {
+    if (typeof content !== "string") return null;
+    // Some providers wrap prompted JSON in a Markdown code fence.
+    const trimmed = content.trim();
+    const json = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i)?.[1] ?? trimmed;
+    try {
+        const outcome = JSON.parse(json);
+        return typeof outcome?.inScope === "boolean" && typeof outcome.reply === "string" ? outcome : null;
     } catch {
-        return res.status(503).json({ error: serviceError });
+        return null;
     }
 }

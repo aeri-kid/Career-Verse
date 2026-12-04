@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Switched Career Counsellor and Comparison to their OpenRouter free Gemma models, added safe provider error handling, and verified both request paths with mocked services and a production build
 - [x] Verified the current password with Supabase before saving a password change from Profile
 - [x] Localized Career Explorer category headings and added Burmese descriptions for Healthcare and Education
 - [x] Added daytime pixel scenes and light-mode styling for all six About Us chapters
@@ -97,7 +98,7 @@
 
 ## In Progress
 - [ ] Verify password recovery email delivery on the deployed site
-- [ ] Apply the Career Counsellor migration and configure the server-side AI credentials for live replies on Vercel
+- [ ] Verify the existing Career Counsellor cache and quota migration and smoke-test both AI features on Vercel with server-side OpenRouter credentials
 - [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
 - [ ] Selecting 5–8 careers and splitting research across the team
 
