@@ -113,6 +113,66 @@ html[data-theme="light"] .world-banner::after {
     border-radius: 15px;
     background: var(--world-surface);
 }
+
+@property --category-beam-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+:is(.world-tile, .entry-world) {
+    position: relative;
+    transition: transform 380ms cubic-bezier(.2, .85, .35, 1.2);
+}
+
+:is(.world-tile, .entry-world)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    background: conic-gradient(from var(--category-beam-angle),
+        var(--accent), white 24deg, var(--accent) 65deg, var(--primary) 170deg,
+        var(--accent) 220deg, white 244deg, var(--accent) 275deg,
+        var(--primary) 320deg, var(--accent));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+}
+
+.world-tile:has(:focus-visible),
+.entry-world:focus-visible {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.world-tile:has(:focus-visible)::after,
+.entry-world:focus-visible::after { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.world-tile, .entry-world):hover {
+        z-index: 1;
+        transform: scale(1.035);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    :is(.world-tile, .entry-world):hover::after {
+        opacity: 1;
+        animation: category-beam-sweep 1.8s linear infinite;
+    }
+}
+
+@keyframes category-beam-sweep {
+    to { --category-beam-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.world-tile, .entry-world):hover { transform: none; }
+    :is(.world-tile, .entry-world)::after { transition: none; }
+    :is(.world-tile, .entry-world):hover::after { animation: none; }
+}
+
 .world-tile-art {
     width: 100%;
     height: auto;

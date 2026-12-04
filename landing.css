@@ -241,7 +241,7 @@ html[data-theme="light"] :is(.entry-profile, .signed-in-hero .home-profile-panel
 .entry-world-carousel {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding-bottom: 8px;
+    padding: 12px;
     scrollbar-width: thin;
     cursor: grab;
 }
