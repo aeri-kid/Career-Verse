@@ -1,0 +1,119 @@
+
+[
+  {
+    "id": "aeri",
+    "name": "Eaint Myat Noe Oo (Aeri)",
+    "role": "Project Lead · Vibe Coder · Prompt Engineer",
+    "introduction": "Hello! I’m Aeri, an A-Level graduate passionate about artificial intelligence, technology, and project leadership. I enjoy turning innovative ideas into functional digital experiences through vibe coding and prompt engineering. I’m particularly interested in exploring how AI can bridge the gap between creativity, technology, and real-world problem-solving.",
+    "contribution": "Led the project's overall vision, managed team collaboration, and contributed to its development through vibe coding and prompt engineering, bringing an innovative and interactive career simulation experience to life.",
+    "skills": [
+      "Project Leadership",
+      "Vibe Coding",
+      "Prompt Engineering",
+      "AI-Assisted Development",
+      "Strategic Problem-Solving"
+    ],
+    "profileColor": "#FACC15",
+    "avatar": null,
+    "placeholderAvatar": "art/team/aeri.svg",
+    "socials": {
+      "github": "https://github.com/aeri-kid",
+      "linkedin": "https://www.linkedin.com/in/eaint-myat-noe-oo-b7834a398/"
+    }
+  },
+  {
+    "id": "chit-su",
+    "name": "Chit Su Htet Zin",
+    "role": "Back-End Developer · UI/UX Designer",
+    "introduction": "Hi! I’m Chit Su Htet Zin, an A-Level student passionate about building accessible, impactful web experiences at the intersection of business and computing. I love turning ideas into interactive digital tools.",
+    "contribution": "Engineered back-end logic and core simulation workflows while designing intuitive, accessible UI/UX interfaces to make career exploration seamless and engaging.",
+    "skills": [
+      "Back-End Development",
+      "UI/UX Design",
+      "Interactive Prototyping"
+    ],
+    "profileColor": "#2DD4BF",
+    "avatar": null,
+    "placeholderAvatar": "art/team/chit-su.svg",
+    "socials": {
+      "github": "https://github.com/chithsu123"
+    }
+  },
+  {
+    "id": "eaint-chit",
+    "name": "Eaint Chit",
+    "role": "Research · Creative Design · Quality Assurance",
+    "introduction": "Hello! I'm Eaint Chit, an IAL student participating in this hackathon! I enjoy exploring fresh ideas, developing my skills, and collaborating with others. I'm always enthusiastic about turning creative ideas into reality. One of the best feelings is looking back at something you've worked so hard to create with your teammates.",
+    "contribution": "Conducted research, initiated discussions, helped shape the project's vision, and brought everyone's ideas together. Worked on the logo and website colour theme while participating in testing and quality assurance.",
+    "skills": [
+      "Creative Ideation",
+      "Critical Observation",
+      "UI/UX Design",
+      "Team Collaboration"
+    ],
+    "motto": "Small details, big ideas.",
+    "profileColor": "#F6C1D1",
+    "avatar": null,
+    "placeholderAvatar": "art/team/eaint-chit.svg",
+    "socials": {
+      "github": "https://github.com/eainchit302-alt"
+    }
+  },
+  {
+    "id": "shwe-yee",
+    "name": "Shwe Yee Lynn Lett May",
+    "role": "UI/UX Designer · Pixel Artist",
+    "introduction": "Hello! I’m Shwe Yee, an IAL student passionate about UI/UX design and Applied AI. I love blending creative design with quantitative logic to turn complex ideas into intuitive digital experiences.",
+    "contribution": "Designed the visual aesthetics, custom pixel art, and interactive user journeys to make the career simulation feel engaging and gamified.",
+    "skills": [
+      "Prompt Engineering",
+      "UI/UX Design"
+    ],
+    "profileColor": "#A47DAB",
+    "avatar": null,
+    "placeholderAvatar": "art/team/shwe-yee.svg",
+    "socials": {
+      "github": "https://github.com/shweyeelynnlettmay-ella",
+      "linkedin": "https://www.linkedin.com/in/shwe-yee-lynn-lett-may-bb9a8a30b/"
+    }
+  },
+  {
+    "id": "yin-phoo",
+    "name": "Yin Phoo May",
+    "role": "Content Developer · Creative Ideation",
+    "introduction": "Hello! I'm Yin Phoo May, an IAL student participating in this hackathon! I'm passionate about learning new things, exploring innovative ideas, and finding creative solutions to real-world problems. I enjoy collaborating with others and sharing perspectives to turn ideas into something meaningful.",
+    "contribution": "Contributed ideas to the project's concept and features, helped develop the website's content, and created a poster to emphasize our solution to a real-world problem.",
+    "skills": [
+      "Team Collaboration",
+      "Creative Ideation",
+      "Problem-Solving"
+    ],
+    "futureCareerInterest": "Engineering",
+    "profileColor": "#4DB6D8",
+    "avatar": null,
+    "placeholderAvatar": "art/team/yin-phoo.svg",
+    "socials": {
+      "github": "https://github.com/yinphoo"
+    }
+  },
+  {
+    "id": "victoria",
+    "name": "Victoria Evelyn",
+    "role": "Pitch & Presentation Lead · Creative Direction",
+    "introduction": "Hi! I'm Victoria Evelyn, a student who enjoys exploring creative ideas, developing concepts, and bringing visions to life. I love transforming complex ideas into engaging presentations and experiences through creativity and communication. I'm always eager to learn, collaborate with others, and contribute to projects that make a meaningful impact.",
+    "contribution": "Developed the presentation structure and pitch content, contributed to shaping the project's messaging and storytelling, led the visual direction of the pitch deck, and helped communicate FuturiSIM's features, uniqueness, and overall impact through presentation design.",
+    "skills": [
+      "Creative Direction",
+      "Presentation Design",
+      "Content Development",
+      "Communication"
+    ],
+    "futureCareerInterest": "Civil Engineering",
+    "profileColor": "#1E3A8A",
+    "avatar": null,
+    "placeholderAvatar": "art/team/victoria.svg",
+    "socials": {
+      "github": "https://github.com/veevlyn-dev"
+    }
+  }
+]

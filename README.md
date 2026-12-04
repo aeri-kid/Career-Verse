@@ -29,7 +29,7 @@ Students often choose academic tracks and future careers with little practical i
 
 The pages share the main HTML shell. The build serves it at both public routes. `community.css` handles the responsive layout and scroll-linked pixel reveal. Reduced-motion preferences disable the reveal animations.
 
-Edit `team-members.js` to add approved names, roles, biographies, skills, contributions, and public social links. Add portraits under `art/team/` and set each member’s `avatar` to its path, for example `art/team/member-01.png`. Empty or missing portraits use the bundled silhouette.
+Edit `teammember.json` to update the public creator profiles, their order, and profile colours. Add final portraits under `art/team/` and set each member’s `avatar` to its path. Leave `avatar` as `null` to show their pixel character.
 
 ## Career Counsellor
 
