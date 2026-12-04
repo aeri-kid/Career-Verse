@@ -35,17 +35,22 @@ Edit `teammember.json` to update the public creator profiles, their order, and p
 
 The **ASK CAREER COUNSELLOR** button stays in the bottom-left corner. Visitors can meet the mascot and follow the sign-in or sign-up links. Signed-in students can ask about careers, education and professional development, with a limit of 50 words per message. Conversation history stays in the current browser tab and clears on sign-out or account change.
 
-The Career Counsellor and Career Comparison share the Vercel function at `/api/career-counselor`. Both use OpenRouter chat completions. Chat uses `google/gemma-4-26b-a4b-it:free` and Comparison uses `google/gemma-4-31b-it:free`. The endpoint verifies the Supabase session, caches replies by account and conversation, and caps uncached requests at 500 per UTC month. If live AI is unavailable, the chat can offer a starter tip and Comparison shows a summary based on the career cards.
+The Career Counsellor and Career Comparison share the Vercel function at `/api/career-counselor`. Both use Sargalay’s OpenAI-compatible chat completions. Comparison loads the selected careers and their education pathways from Supabase. Chat uses `google/gemma-4-26b-a4b-it:free` and Comparison uses `google/gemma-4-31b-it:free`. The endpoint verifies the Supabase session, caches replies by account and conversation, and caps uncached requests at 500 per UTC month. If live AI is unavailable, the chat can offer a starter tip and Comparison shows a summary based on the career cards.
 
 For Vercel deployment, set these server-side variables in the project's Environment Variables settings:
 
 | Variable | Value |
 | --- | --- |
-| `OPENROUTER_API_KEY` | An active OpenRouter API key |
+| `SARGALAY_API_KEY` | An active key from the Sargalay console |
+| `AI_BASE_URL` | `https://api.sargalay.com/v1` |
+| `AI_CHAT_MODEL` | `google/gemma-4-26b-a4b-it:free` |
+| `AI_COMPARISON_MODEL` | `google/gemma-4-31b-it:free` |
 | `SUPABASE_URL` | The Supabase project URL used by the site |
 | `SUPABASE_SERVICE_ROLE_KEY` | The service-role key from that same project |
 
-Enable these variables for Production and for Preview if you plan to test a preview deployment. Verify that the target Supabase project already has the Career Counsellor cache and quota migration recorded. Deploy the updated commit from the repository so Vercel includes the `api/` function alongside the static build. Sign in on the deployment, submit a new career question, then select two careers and run **AI Analysis**. Function logs identify the feature, model and failure stage without including keys, account information, or prompts.
+Enable these variables for Production and for Preview if you plan to test a preview deployment. Apply [the existing cache and quota migration](supabase/migrations/20261203000000_career_counselor.sql) to the same Supabase project if it has not already been applied. Both AI features require the cache and quota RPC before requesting an uncached completion. Function logs report the failing stage and database code, such as `PGRST205` for a table missing from the API schema cache or `PGRST202` for a missing RPC. If the migration is already recorded, check the objects and PostgREST schema cache before rerunning any SQL.
+
+Deploy the updated commit from the repository so Vercel includes the `api/` function alongside the static build. Sign in, ask a career question, then select two careers and run **AI Analysis**. In the browser’s Network panel, a successful `POST /api/career-counselor` with `source: "sargalay"` confirms a new completion. `source: "cache"` identifies a saved reply, and `source: "greeting"` identifies the built-in greeting. Function logs omit keys, account information, and prompts.
 
 ## Tech Stack
 

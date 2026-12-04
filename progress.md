@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Migrated both AI features to Sargalay’s catalogue-verified free models and grounded comparisons in Supabase career and education records
 - [x] Switched Career Counsellor and Comparison to their OpenRouter free Gemma models, added safe provider error handling, and verified both request paths with mocked services and a production build
 - [x] Verified the current password with Supabase before saving a password change from Profile
 - [x] Localized Career Explorer category headings and added Burmese descriptions for Healthcare and Education
@@ -98,7 +99,7 @@
 
 ## In Progress
 - [ ] Verify password recovery email delivery on the deployed site
-- [ ] Verify the existing Career Counsellor cache and quota migration and smoke-test both AI features on Vercel with server-side OpenRouter credentials
+- [ ] Smoke-test both AI features on Vercel with server-side Sargalay credentials. Local completion probes reached Sargalay and returned HTTP 401 without a key. Supabase now reports insufficient privileges for public cache and quota access.
 - [ ] Verify the Mini-game on a Vercel deployment from this branch. The repository does not include a linked Vercel project or deployment URL.
 - [ ] Selecting 5–8 careers and splitting research across the team
 

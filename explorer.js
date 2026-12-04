@@ -458,12 +458,8 @@ async function analyseCareers() {
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
             body: JSON.stringify({
                 language: currentLanguage,
-                comparison: selected.map(({ name, path, responsibilities, environment }) => ({
-                    name: String(name || "").slice(0, 120),
-                    path: String(path || "").slice(0, 650),
-                    responsibilities: String(responsibilities || "").slice(0, 650),
-                    environment: String(environment || "").slice(0, 400)
-                }))
+                comparison: selected.map(({ id }) => /^catalog:[1-9]\d*$/.test(id)
+                    ? Number(id.slice("catalog:".length)) : null)
             }),
             signal: AbortSignal.any([request.signal, AbortSignal.timeout(32000)])
         });
