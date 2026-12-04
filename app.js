@@ -827,6 +827,7 @@ function renderCommunityPage() {
         else link.removeAttribute("aria-current");
     });
     if (!current) return false;
+    loadingScreen.hidden = true;
     publicHome.hidden = authShell.hidden = workspace.hidden = true;
     document.querySelectorAll("[data-page-link][aria-current]").forEach((link) => link.removeAttribute("aria-current"));
     document.title = `${current.querySelector("h1").textContent} | FuturiSIM`;
@@ -2071,7 +2072,7 @@ function finishLoading() {
     }, 400);
 }
 
-startLoading();
+if (!communityPages.has(window.location.pathname.split("/")[1])) startLoading();
 
 if (supabaseClient) {
     supabaseClient.auth.onAuthStateChange((event, session) => {

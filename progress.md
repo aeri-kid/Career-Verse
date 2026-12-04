@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Skipped the startup loading screen on Creators and About Us
 - [x] Added six creator profiles and custom pixel characters to the team roster, with card selection updating the on-page profile panel
 - [x] Added eased expansion and a sweeping neon border to career category cards on hover
 - [x] Restored the shared footer above the animated Home background on both Home views
