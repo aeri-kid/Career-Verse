@@ -92,7 +92,7 @@ Students often choose academic tracks and future careers with little practical i
 
 ### AI Caching & Fallback Rules
 * Cache generated comparisons and story scenes in Supabase (and pre-generate key demo pairs/scenes) to keep AI costs near zero and responses fast.
-* Keep API keys strictly server-side (`AI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
+* Keep API keys strictly server-side (`OPENROUTER_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
 * Provide deterministic fallback outputs and clear loading/empty/error states so demos never fail if an external AI call errors or times out.
 
 ---

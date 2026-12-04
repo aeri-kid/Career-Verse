@@ -465,7 +465,7 @@ async function analyseCareers() {
                     environment: String(environment || "").slice(0, 400)
                 }))
             }),
-            signal: AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
+            signal: AbortSignal.any([request.signal, AbortSignal.timeout(32000)])
         });
         if (!response.ok) throw new Error("Analysis unavailable");
         const { reply } = await response.json();

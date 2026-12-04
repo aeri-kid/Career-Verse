@@ -35,7 +35,17 @@ Edit `teammember.json` to update the public creator profiles, their order, and p
 
 The **ASK CAREER COUNSELLOR** button stays in the bottom-left corner. Visitors can meet the mascot and follow the sign-in or sign-up links. Signed-in students can ask about careers, education and professional development, with a limit of 50 words per message. Conversation history stays in the current browser tab and clears on sign-out or account change.
 
-The static build includes the mascot and starter tips. To enable live replies on Vercel, apply the Career Counsellor migration to the same Supabase project used by the site. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `AI_API_KEY` as server-side environment variables. The endpoint verifies the Supabase session, caches model replies by account and conversation, and caps uncached requests at 500 per UTC month. If live replies are unavailable or the quota is reached, the chat shows an error message and can offer a starter tip for career and education questions.
+The Career Counsellor and Career Comparison share the Vercel function at `/api/career-counselor`. Both use OpenRouter chat completions. Chat uses `google/gemma-4-26b-a4b-it:free` and Comparison uses `google/gemma-4-31b-it:free`. The endpoint verifies the Supabase session, caches replies by account and conversation, and caps uncached requests at 500 per UTC month. If live AI is unavailable, the chat can offer a starter tip and Comparison shows a summary based on the career cards.
+
+For Vercel deployment, set these server-side variables in the project's Environment Variables settings:
+
+| Variable | Value |
+| --- | --- |
+| `OPENROUTER_API_KEY` | An active OpenRouter API key |
+| `SUPABASE_URL` | The Supabase project URL used by the site |
+| `SUPABASE_SERVICE_ROLE_KEY` | The service-role key from that same project |
+
+Enable these variables for Production and for Preview if you plan to test a preview deployment. Verify that the target Supabase project already has the Career Counsellor cache and quota migration recorded. Deploy the updated commit from the repository so Vercel includes the `api/` function alongside the static build. Sign in on the deployment, submit a new career question, then select two careers and run **AI Analysis**. Function logs identify the feature, model and failure stage without including keys, account information, or prompts.
 
 ## Tech Stack
 

@@ -143,7 +143,7 @@ const careerCounselor = (() => {
                     Authorization: `Bearer ${data.session.access_token}`
                 },
                 body: JSON.stringify({ messages, language: document.documentElement.lang }),
-                signal: AbortSignal.any([request.signal, AbortSignal.timeout(22000)])
+                signal: AbortSignal.any([request.signal, AbortSignal.timeout(32000)])
             });
             if (pending !== request) return;
             if (response.status === 401) {
