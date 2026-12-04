@@ -1,8 +1,6 @@
 const creatorPage = document.querySelector("#team-public");
 const creatorRoster = document.querySelector("#creator-roster");
 const creatorProfile = document.querySelector("#creator-profile");
-const creatorDialog = document.querySelector("#creator-dialog");
-const creatorDialogProfile = document.querySelector("#creator-dialog-profile");
 const creatorCounter = document.querySelector("#creator-counter");
 const creatorLoading = document.querySelector("#creator-loading");
 const creatorError = document.querySelector("#creator-error");
@@ -75,12 +73,10 @@ function creatorSocialLink({ label, icon }, url) {
     return link;
 }
 
-function renderCreatorProfile(container, member, modal = false) {
+function renderCreatorProfile(member) {
     const details = document.createElement("div");
-    const name = creatorText("h2", member.name);
-    if (modal) name.id = "creator-dialog-title";
     details.append(
-        name,
+        creatorText("h2", member.name),
         creatorText("p", member.role, "creator-role"),
         creatorText("p", member.introduction),
         creatorHeading("Special abilities"),
@@ -104,8 +100,8 @@ function renderCreatorProfile(container, member, modal = false) {
     }
     if (links.childElementCount) details.append(creatorHeading("Connect"), links);
 
-    container.style.setProperty("--creator-accent", member.profileColor);
-    container.replaceChildren(creatorAvatar(member), details);
+    creatorProfile.style.setProperty("--creator-accent", member.profileColor);
+    creatorProfile.replaceChildren(creatorAvatar(member), details);
 }
 
 function selectCreator(index) {
@@ -116,7 +112,7 @@ function selectCreator(index) {
         else choice.removeAttribute("aria-current");
     });
     creatorCounter.textContent = `${String(selectedCreator + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    renderCreatorProfile(creatorProfile, creatorMembers[selectedCreator]);
+    renderCreatorProfile(creatorMembers[selectedCreator]);
 }
 
 function creatorCard(member, index) {
@@ -127,18 +123,11 @@ function creatorCard(member, index) {
     role.id = `creator-role-${member.id}`;
     button.type = "button";
     button.style.setProperty("--creator-accent", member.profileColor);
-    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", creatorProfile.id);
     button.setAttribute("aria-labelledby", name.id);
     button.setAttribute("aria-describedby", role.id);
     button.append(creatorAvatar(member), name, role, creatorSkills(member.skills, false));
-    button.addEventListener("click", () => {
-        button.focus({ preventScroll: true });
-        selectCreator(index);
-        renderCreatorProfile(creatorDialogProfile, member, true);
-        creatorDialog.style.setProperty("--creator-accent", member.profileColor);
-        creatorDialog.showModal();
-        creatorDialog.scrollTop = 0;
-    });
+    button.addEventListener("click", () => selectCreator(index));
     return button;
 }
 
@@ -174,7 +163,6 @@ creatorRetry.addEventListener("click", () => loadCreatorRoster(true));
 
 function syncCreatorPage() {
     if (!creatorPage.hidden) loadCreatorRoster();
-    else if (creatorDialog.open) creatorDialog.close();
 }
 
 new MutationObserver(syncCreatorPage).observe(creatorPage, { attributeFilter: ["hidden"] });
