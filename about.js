@@ -13,14 +13,31 @@ const scenePalettes = [
     ["#ae697c", "#ffe0ab", "#704766", "#945a75"]
 ];
 
+const dayScenePalettes = [
+    ["#a8dcfa", "#fff1ab", "#d6edff", "#6386bf"],
+    ["#f9d1db", "#a4486e", "#f5a9ba", "#ac668a"],
+    ["#b4e8db", "#f3fff0", "#85cbbb", "#3e8b80"],
+    ["#c9dbff", "#f0f6ff", "#a9bdf2", "#6d88c6"],
+    ["#ffdbbf", "#fdf2d1", "#efb497", "#b57577"],
+    ["#ffd2ac", "#fff1af", "#f4ad9e", "#c77783"]
+];
+
 const workplaceNames = ["health", "creative", "engineering", "technology", "business"];
 const aboutWorkplaces = workplaceNames.map(() => new Image());
 
-function drawAboutScene(scene, scroll, reveal, time, pointer) {
+function updateAboutWorkplaces() {
+    aboutWorkplaces.forEach((image, index) => {
+        const source = cityArtSource(workplaceNames[index]);
+        if (image.getAttribute("src") !== source) image.src = source;
+    });
+}
+
+function drawAboutScene(scene, scroll, reveal, time, pointer, daytime) {
     const { context: ctx, index } = scene;
     if (!ctx) return;
-    const [sky, light, far, near] = scenePalettes[index];
-    const ink = "#111329";
+    const palettes = daytime ? dayScenePalettes : scenePalettes;
+    const [sky, light, far, near] = palettes[index];
+    const ink = daytime ? "#3c3b5e" : "#111329";
     const rect = (x, y, w, h, fill) => {
         ctx.fillStyle = fill;
         ctx.fillRect(Math.round(x), Math.round(y), w, h);
@@ -59,16 +76,19 @@ function drawAboutScene(scene, scroll, reveal, time, pointer) {
 
     rect(0, 0, 480, 300, sky);
     layer(.1, () => {
-        for (let i = 0; i < 48; i++) {
-            const x = (i * 83 + 11) % 479;
-            const y = (i * 47) % 178;
-            rect(x, y + (i % 3 ? 0 : Math.round(Math.sin(time / 1300 + i) * 3)), i % 13 ? 1 : 2, 1,
-                (i + Math.floor(time / 1700)) % 5 ? near : light);
+        if (!daytime) {
+            for (let i = 0; i < 48; i++) {
+                const x = (i * 83 + 11) % 479;
+                const y = (i * 47) % 178;
+                rect(x, y + (i % 3 ? 0 : Math.round(Math.sin(time / 1300 + i) * 3)), i % 13 ? 1 : 2, 1,
+                    (i + Math.floor(time / 1700)) % 5 ? near : light);
+            }
         }
-        if (index === 5) {
+        if (index === 5 || (daytime && index === 0)) {
+            const sunY = index === 5 ? 99 : 68;
             for (let row = -14; row <= 14; row++) {
                 const span = Math.floor(Math.sqrt(225 - row * row)) * 3;
-                rect(358 - span, 99 + row * 3, span * 2, 3, row > 6 ? "#ffb876" : light);
+                rect(358 - span, sunY + row * 3, span * 2, 3, row > 6 ? "#ffb876" : light);
             }
         }
         for (let i = 0; i < 3; i++) {
@@ -196,7 +216,7 @@ function drawAboutScene(scene, scroll, reveal, time, pointer) {
     });
 
     if (index > 0 && !aboutReducedMotion.matches) {
-        const previousSky = scenePalettes[index - 1][0];
+        const previousSky = palettes[index - 1][0];
         for (let col = 0; col < 30; col++) {
             for (let row = 0; row < 5; row++) {
                 const threshold = (row + (col * 7 % 9) / 4) / 7;
@@ -222,6 +242,7 @@ function updateAboutScenes(time) {
     aboutFrame = 0;
     if (about.hidden) return;
     const reduced = aboutReducedMotion.matches;
+    const daytime = document.documentElement.dataset.theme === "light";
     const focusLine = innerHeight * .48;
     const page = about.getBoundingClientRect();
     aboutProgress.value = Math.max(0, Math.min(1, -page.top / Math.max(1, page.height - innerHeight)));
@@ -236,7 +257,7 @@ function updateAboutScenes(time) {
         const pointer = !reduced && aboutPointer && canvasBounds && bounds.top <= aboutPointer.y && bounds.bottom >= aboutPointer.y
             ? { x: (aboutPointer.x - canvasBounds.left) * 480 / canvasBounds.width, y: (aboutPointer.y - canvasBounds.top) * 300 / canvasBounds.height }
             : null;
-        drawAboutScene(scene, parallax, reveal, reduced ? 0 : time, pointer);
+        drawAboutScene(scene, parallax, reveal, reduced ? 0 : time, pointer, daytime);
         scene.chapter.style.setProperty("--about-reveal", reduced ? 1 : reveal);
     });
     aboutLinks.forEach((link, index) => {
@@ -252,7 +273,7 @@ const aboutObserver = new IntersectionObserver((entries) => {
         if (entry.isIntersecting) {
             visibleAboutScenes.add(scene);
             if (scene.index === 2 && !aboutWorkplaces[0].hasAttribute("src")) {
-                aboutWorkplaces.forEach((image, index) => { image.src = `art/${workplaceNames[index]}.png`; });
+                updateAboutWorkplaces();
             }
         } else {
             visibleAboutScenes.delete(scene);
@@ -266,6 +287,10 @@ aboutScenes.forEach(({ chapter }) => aboutObserver.observe(chapter));
 window.addEventListener("scroll", queueAboutFrame, { passive: true });
 window.addEventListener("resize", queueAboutFrame);
 aboutReducedMotion.addEventListener("change", queueAboutFrame);
+new MutationObserver(() => {
+    if (aboutWorkplaces[0].hasAttribute("src")) updateAboutWorkplaces();
+    queueAboutFrame();
+}).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 about.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "touch" && !aboutReducedMotion.matches) aboutPointer = { x: event.clientX, y: event.clientY };
 });

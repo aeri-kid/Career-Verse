@@ -9,6 +9,7 @@
 - [ ] Phase 5: Demo Prep (10%)
 
 ## Completed
+- [x] Added daytime pixel scenes and light-mode styling for all six About Us chapters
 - [x] Skipped the startup loading screen on Creators and About Us
 - [x] Added six creator profiles and custom pixel characters to the team roster, with card selection updating the on-page profile panel
 - [x] Added eased expansion and a sweeping neon border to career category cards on hover
