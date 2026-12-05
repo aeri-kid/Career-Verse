@@ -199,7 +199,7 @@ const burmeseTranslations = {
     "Projected employment growth": "ခန့်မှန်း အလုပ်အကိုင် တိုးတက်မှု",
     "Flip Back": "ရှေ့ဘက်သို့ လှန်ရန်",
     "Category MBTI suggestions": "ကဏ္ဍအလိုက် MBTI အကြံပြုချက်များ",
-    "Related MBTI types": "ဆက်စပ် MBTI အမျိုးအစားများ",
+    "Suggested MBTI matches": "ကိုက်ညီနိုင်သော MBTI အမျိုးအစားများ",
     "Play Simulation": "အလုပ်အကိုင် ဂိမ်းကစားရန်",
     "Show Top 5": "ထိပ်ဆုံး ၅ ခု ပြရန်",
     "View All Rankings": "အဆင့်အားလုံး ကြည့်ရန်",

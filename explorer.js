@@ -148,7 +148,7 @@ function renderCareers() {
             .map(({ mbti_type }) => mbti_type);
         categoryMbti.textContent = explorerCatalog?.mbtiError
             ? t("MBTI suggestions could not be loaded.")
-            : `${t("Related MBTI types")}: ${relatedTypes.join(", ") || t("Not listed")}`;
+            : `${t("Suggested MBTI matches")}: ${relatedTypes.join(", ") || t("Not listed")}`;
         renderCategoryCareers();
         return;
     }
