@@ -141,6 +141,14 @@ function renderCareers() {
     document.querySelector("#category-detail").hidden = !category;
     if (category) {
         document.querySelector("#category-title").textContent = t(category.name);
+        const categoryMbti = document.querySelector("#category-mbti");
+        const relatedTypes = (explorerCatalog?.mbti || [])
+            .filter(({ category_id }) => String(category_id) === category.id)
+            .slice(0, 4)
+            .map(({ mbti_type }) => mbti_type);
+        categoryMbti.textContent = explorerCatalog?.mbtiError
+            ? t("MBTI suggestions could not be loaded.")
+            : `${t("Related MBTI types")}: ${relatedTypes.join(", ") || t("Not listed")}`;
         renderCategoryCareers();
         return;
     }
